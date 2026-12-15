@@ -136,7 +136,6 @@ aegis-men-skincare/
 ├── index.html
 ├── package.json
 ├── tsconfig.json
-├── vite.config.ts
 └── README.md
 ```
 
@@ -206,6 +205,11 @@ This project emphasizes several areas of frontend development:
 **Live Demo:**
 https://aegismen.vercel.app/
 
+## ✦ Recognition
+
+AEGIS MEN is featured in the [CSS Light website gallery](https://www.csslight.com/website/75198/AEGIS-MEN-Skincare), which showcases website designs and web design inspiration.
+
+---
 
 ## ✦ Disclaimer
 
