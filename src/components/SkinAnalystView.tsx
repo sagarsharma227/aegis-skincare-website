@@ -459,6 +459,12 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
               <p className="text-sm sm:text-base text-[#3F4540] leading-relaxed">
                 Calibrate your daily AM, PM, and post-gym protocol around your sebum profile, local climate, and shaving cadence.
               </p>
+              <div className="flex items-center gap-2.5 p-2.5 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[3px] text-[11px] font-mono-spec text-[#525F76]">
+                <ShieldCheck className="w-4 h-4 text-[#3A4A2E] shrink-0" />
+                <span>
+                  <strong>Educational Cosmetic Guidance:</strong> Formulated for everyday hygiene and barrier support. Does not constitute medical diagnosis or prescription.
+                </span>
+              </div>
             </div>
 
             {report && (
@@ -720,6 +726,14 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                 </div>
               </div>
             </section>
+
+            {/* Dermatological Clinical Guidance Notice */}
+            <div className="p-4 sm:p-5 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] flex items-start gap-3 text-xs text-[#525F76] leading-relaxed">
+              <ShieldCheck className="w-4 h-4 text-[#3A4A2E] shrink-0 mt-0.5" />
+              <div>
+                <strong className="text-[#121413]">Dermatological Formulation Notice:</strong> This profile is an educational cosmetic skincare guide based on self-reported lifestyle attributes and cosmetic formulation principles. It does not replace clinical consultation, prescription medicines, or dermatological treatments. For severe cystic acne, eczema, or active lesions, please consult a qualified dermatologist.
+              </div>
+            </div>
           </motion.div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">

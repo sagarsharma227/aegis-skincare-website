@@ -17,7 +17,10 @@
   --color-charcoal-muted: #3F4540;
 
   --color-clay: #8B715E;
-  --color-sage: #7A8B74;
+  --color-sage: #9CAF88;
+  --color-sage-soft: #9CAF88;
+  --color-bluegrey: #525F76;
+  --color-bluegrey-muted: #6E7C94;
 
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-serif: 'Playfair Display', Georgia, serif;
@@ -40,6 +43,8 @@
     --color-accent-olive-hover: #2B3821;
     --color-accent-clay: #8B715E;
     --color-accent-mineral: #7A8B74;
+    --color-accent-sage: #9CAF88;      /* Soft Sage Green Accent */
+    --color-accent-bluegrey: #525F76;  /* Muted Blue-Grey Secondary Accent */
     --color-border: #B8B2A4;           /* Sharp 1px Architectural Hairline Border */
     --color-dark-section: #181A19;     /* Dark Basalt Stage / Footer */
     --color-dark-surface: #202321;     /* Dark Basalt Elevated Card */

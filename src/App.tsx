@@ -22,6 +22,7 @@ import { CartDrawer } from './components/CartDrawer';
 import { WishlistDrawer } from './components/WishlistDrawer';
 import { SearchModal } from './components/SearchModal';
 import { CheckoutModal } from './components/CheckoutModal';
+import { TrustPolicyModal, TrustPolicyTab } from './components/TrustPolicyModal';
 import { Footer } from './components/Footer';
 import { Toast } from './components/Toast';
 import { AegisAIChatbot } from './components/AegisAIChatbot';
@@ -156,7 +157,14 @@ export function App() {
   const [isWishlistOpen, setIsWishlistOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [isTrustPolicyOpen, setIsTrustPolicyOpen] = useState(false);
+  const [trustPolicyTab, setTrustPolicyTab] = useState<TrustPolicyTab>('privacy');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const handleOpenTrustPolicy = (tab: TrustPolicyTab = 'privacy') => {
+    setTrustPolicyTab(tab);
+    setIsTrustPolicyOpen(true);
+  };
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -440,6 +448,14 @@ export function App() {
         )}
       </AnimatePresence>
 
+      {/* Accessible Skip to Content Link */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:bg-[#3A4A2E] focus:text-[#F7F5F0] focus:rounded-[3px] focus:font-mono-spec focus:text-xs focus:shadow-xl focus:outline-none"
+      >
+        Skip to main content
+      </a>
+
       {/* Top Announcement Bar */}
       <AnnouncementBar />
 
@@ -455,7 +471,7 @@ export function App() {
       />
 
       {/* Main Content Views */}
-      <main className="flex-1">
+      <main id="main-content" className="flex-1" tabIndex={-1}>
         {currentView === 'home' && (
           <div className="relative bg-[#EAE5D9] text-[#121413]">
             {/* Continuous Top-to-Bottom Synchronized Background 3D Layer */}
@@ -565,7 +581,10 @@ export function App() {
       </main>
 
       {/* Dark Editorial Footer */}
-      <Footer setCurrentView={changeView} />
+      <Footer
+        setCurrentView={changeView}
+        onOpenTrustPolicy={handleOpenTrustPolicy}
+      />
 
       {/* Cart Drawer */}
       <CartDrawer
@@ -624,6 +643,14 @@ export function App() {
         onClose={() => setIsCheckoutOpen(false)}
         items={cartItems}
         onClearCart={handleClearCart}
+      />
+
+      {/* Trust, Legal Policies & Contact Modal */}
+      <TrustPolicyModal
+        isOpen={isTrustPolicyOpen}
+        initialTab={trustPolicyTab}
+        onClose={() => setIsTrustPolicyOpen(false)}
+        onNavigateShop={() => changeView('shop')}
       />
 
       {/* Global Toast Notification */}

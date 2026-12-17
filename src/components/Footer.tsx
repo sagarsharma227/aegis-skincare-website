@@ -5,9 +5,10 @@ import { ShieldCheck, Droplets } from 'lucide-react';
 
 interface FooterProps {
   setCurrentView: (view: NavView) => void;
+  onOpenTrustPolicy?: (tab: 'privacy' | 'terms' | 'shipping' | 'returns' | 'contact') => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ setCurrentView }) => {
+export const Footer: React.FC<FooterProps> = ({ setCurrentView, onOpenTrustPolicy }) => {
   return (
     <footer className="bg-[#1A1C1B] text-[#FAF9F7] pt-20 pb-12 border-t border-[#2A2E2B] text-left">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
@@ -142,14 +143,31 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView }) => {
                 </button>
               </li>
               <li>
-                <span className="text-[#9EA59F]">
+                <button
+                  type="button"
+                  onClick={() => onOpenTrustPolicy ? onOpenTrustPolicy('shipping') : undefined}
+                  className="hover:text-[#FAF9F7] text-[#9EA59F] transition-colors cursor-pointer text-left"
+                >
                   Standard Delivery: 2–4 Business Days
-                </span>
+                </button>
               </li>
               <li>
-                <span className="text-[#9EA59F]">
+                <button
+                  type="button"
+                  onClick={() => onOpenTrustPolicy ? onOpenTrustPolicy('returns') : undefined}
+                  className="hover:text-[#FAF9F7] text-[#9EA59F] transition-colors cursor-pointer text-left"
+                >
+                  14-Day Formulation Guarantee &amp; Returns
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onOpenTrustPolicy ? onOpenTrustPolicy('contact') : undefined}
+                  className="hover:text-[#FAF9F7] text-[#9EA59F] transition-colors cursor-pointer text-left"
+                >
                   Contact: clinic@aegismen.in
-                </span>
+                </button>
               </li>
             </ul>
           </div>
@@ -158,8 +176,20 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView }) => {
         <div className="pt-8 border-t border-[#2A2E2B] flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-mono-spec text-[#7A827B] uppercase tracking-widest">
           <p>&copy; 2026 AEGIS MEN. ALL RIGHTS RESERVED. PHYSIOLOGICAL PRECISION DERMATOLOGY.</p>
           <div className="flex gap-6">
-            <span className="hover:text-[#FAF9F7] transition-colors cursor-default">Privacy Protocol</span>
-            <span className="hover:text-[#FAF9F7] transition-colors cursor-default">Terms of Formulation</span>
+            <button
+              type="button"
+              onClick={() => onOpenTrustPolicy ? onOpenTrustPolicy('privacy') : undefined}
+              className="hover:text-[#FAF9F7] transition-colors cursor-pointer uppercase"
+            >
+              Privacy Protocol
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenTrustPolicy ? onOpenTrustPolicy('terms') : undefined}
+              className="hover:text-[#FAF9F7] transition-colors cursor-pointer uppercase"
+            >
+              Terms of Formulation
+            </button>
           </div>
         </div>
       </div>
