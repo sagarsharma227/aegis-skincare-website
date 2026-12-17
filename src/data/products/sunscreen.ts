@@ -2,168 +2,57 @@ import { Product } from '../../types';
 
 export const SUNSCREEN: Product[] = [
   {
-    id: 'aegis-shield',
-    slug: 'shield-spf50-daily-sunscreen',
-    stepNumber: '04 / DEFEND',
+    id: 'aegis-shield-matte',
+    slug: 'shield-matte-spf50-oil-control',
+    stepNumber: '03 / SHIELD',
     stepCategory: 'DEFEND',
-    name: 'AEGIS SHIELD SPF 50',
-    subtitle: 'Daily Broad Spectrum Sunscreen',
-    formulaSpec: 'SPF 50+ PA++++ + 1.0% ECTOIN + GREEN TEA + MATTE SILICA',
+    name: 'AEGIS SHIELD MATTE SPF 50',
+    subtitle: 'Invisible Matte Daily Sunscreen',
+    formulaSpec: 'BROAD-SPECTRUM SPF 50 PA++++ + OIL-CONTROL POLYMER MATRIX + 1.0% ECTOIN',
     category: 'spf',
-    concerns: ['aging', 'oil', 'redness', 'sun'],
-    skinTypes: ['All Skin Types', 'Beard & Stubble Friendly', 'Normal', 'Combination'],
-    subcategory: 'Invisible Daily Fluid',
-    price: 749,
-    originalPrice: 899,
+    concerns: ['oil', 'acne', 'sun', 'aging'],
+    skinTypes: ['All Skin Types', 'Oily', 'Combination', 'Acne-Prone', 'Beard & Stubble Friendly'],
+    subcategory: 'Invisible Matte UV Fluid',
+    price: 799,
+    originalPrice: 949,
     rating: 5.0,
     reviewCount: 421,
     volume: '50 ml / 1.7 fl. oz.',
     phLevel: 'pH 6.0',
-    badges: ['BESTSELLER', '100% INVISIBLE', 'NO WHITE CAST'],
-    shortDescription: 'Zero-cast, lightweight daily sunscreen fluid offering broad-spectrum photoprotection that blends invisibly into facial hair.',
-    whyItExists: 'Most sunscreens leave chalky white streaks in facial hair or turn greasy in heat. AEGIS SHIELD was specifically engineered with modern photostable filters that absorb completely transparent in stubble and beards.',
-    whatItDoes: 'Provides high-level broad-spectrum UVA and UVB defense, shields against urban particulate pollution, and prevents premature photo-aging.',
+    badges: ['BESTSELLER', 'INVISIBLE MATTE', 'ZERO WHITE CAST'],
+    shortDescription: 'Invisible Matte Finish broad-spectrum SPF 50 PA++++ daily fluid engineered with an Oil-Control Polymer Matrix for zero white cast and all-day shine defense.',
+    whyItExists: 'Conventional sunscreens melt in humid heat or leave chalky white streaks trapped in beard stubble. AEGIS SHIELD MATTE SPF 50 combines photostable Broad-Spectrum SPF 50 PA++++ UV filters with a breathable Oil-Control Polymer Matrix that absorbs completely transparent with an Invisible Matte Finish.',
+    whatItDoes: 'Delivers high-potency Broad-Spectrum SPF 50 PA++++ photoprotection, locks down midday T-zone shine via an Oil-Control Polymer Matrix, and dries with an Invisible Matte Finish and Zero White Cast.',
     benefits: [
-      '100% transparent on all skin tones with zero white cast in beards or stubble',
-      'Weightless water-gel fluid with a clean, natural matte dry-down',
-      'Ectoin and green tea defend against urban oxidative stress and blue light'
+      'Invisible Matte Finish with zero chalky residue across deep skin tones, beards, and stubble',
+      'Broad-Spectrum SPF 50 PA++++ photoprotection against UVA, UVB, and post-blemish dark marks',
+      'Oil-Control Polymer Matrix absorbs excess sebum for up to 8 hours without clogging pores'
     ],
     keyActives: [
       {
-        name: 'Modern Photostable UV Filters',
-        concentration: 'SPF 50+ / PA++++',
-        role: 'Broad Spectrum Defense',
-        mechanism: 'High-efficacy organic filters offering photostable protection against UVA and UVB rays.'
-      },
-      {
-        name: 'Ectoin',
-        concentration: '1.0%',
-        role: 'Extremolyte Cellular Shield',
-        mechanism: 'Protects skin cells against heat shock, particulate pollution, and infrared radiation.'
-      },
-      {
-        name: 'Silica Microspheres',
-        concentration: '2.0%',
-        role: 'Shine Control',
-        mechanism: 'Porous mineral spheres that absorb excess surface oil throughout the day.'
-      }
-    ],
-    beforeYouBuy: {
-      finish: 'Completely clear, non-chalky natural matte',
-      fragrance: 'Fragrance-free',
-      skinType: 'All skin types, stubble & beard friendly',
-      routine: 'AM (Step 04 / Final Step)',
-      size: '50 ML',
-      expectedUse: 'Approximately 45–60 days'
-    },
-    howToUseTimeline: [
-      {
-        stepNumber: '01',
-        action: 'MEASURE',
-        amountOrTime: '2 finger lengths',
-        instruction: 'Dispense two full strips of sunscreen along index and middle fingers.'
-      },
-      {
-        stepNumber: '02',
-        action: 'DOT',
-        amountOrTime: 'Even distribution',
-        instruction: 'Dot evenly across forehead, nose, cheeks, ears, and neck.'
-      },
-      {
-        stepNumber: '03',
-        action: 'BLEND',
-        amountOrTime: '15 seconds',
-        instruction: 'Blend effortlessly into skin and facial hair until completely transparent.'
-      }
-    ],
-    compatibility: {
-      worksWellWith: ['Niacinamide', 'Salicylic Acid', 'Ceramides', 'All serums'],
-      useCarefullyWith: ['Apply as a separate top layer rather than pre-mixing in palms'],
-      explanation: 'Apply as the standalone final step in your morning routine to preserve the protective photofilter film.'
-    },
-    comparison: {
-      bestFor: 'Daily sun protection without white cast or shine in facial hair',
-      keyActive: 'Modern UV Filters + 1% Ectoin + Silica',
-      amUse: true,
-      pmUse: false,
-      targetSkin: 'All skin types, beard & stubble friendly'
-    },
-    completeRoutineItemIds: ['aegis-wash', 'aegis-clear', 'aegis-shield'],
-    completeRoutineDiscount: 348,
-    protocolAM: 'Apply 2 finger lengths evenly over face and neck every morning as your final step.',
-    protocolPM: 'Not required at night. Cleanse off thoroughly with AEGIS WASH.',
-    whoItsFor: 'Every man exposed to daylight, outdoor commuting, or screen time who wants effortless UV defense.',
-    fullIngredients: 'Aqua, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Ethylhexyl Triazone, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Ectoin (1.0%), Silica, Niacinamide, Camellia Sinensis Leaf Extract, Tocopherol, Propanediol, Phenoxyethanol, Ethylhexylglycerin.',
-    faqList: [
-      {
-        question: 'Will this leave white residue in my beard or stubble?',
-        answer: 'No. The clear micro-dispersion formula blends in completely clear with zero residue in facial hair.'
-      },
-      {
-        question: 'Does it sting the eyes when sweating?',
-        answer: 'It is formulated without volatile fragrances and uses water-resistant structuring agents to resist running.'
-      }
-    ],
-    image: '/images/products/aegis-shield.jpg',
-    galleryImages: [
-      'https://images.unsplash.com/photo-1529154215902-6014cd7b37cb?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=800&q=80'
-    ],
-    pairsWith: ['aegis-wash', 'aegis-clear', 'aegis-hydra']
-  },
-  {
-    id: 'aegis-shield-matte',
-    slug: 'shield-matte-spf50-oil-control',
-    stepNumber: '04 / DEFEND',
-    stepCategory: 'DEFEND',
-    name: 'AEGIS SHIELD MATTE SPF 50',
-    subtitle: 'Oil-Control Matte Sunscreen',
-    formulaSpec: 'SPF 50 PA++++ + 3% SEBUM-ABSORBING SILICA + ZINC PCA + GREEN TEA',
-    category: 'spf',
-    concerns: ['oil', 'acne', 'sun'],
-    skinTypes: ['Oily', 'Very Oily', 'Acne-Prone', 'Humid Climates'],
-    subcategory: 'Oil-Control Matte Fluid',
-    price: 799,
-    originalPrice: 949,
-    rating: 4.9,
-    reviewCount: 289,
-    volume: '50 ml / 1.7 fl. oz.',
-    phLevel: 'pH 6.0',
-    badges: ['ALL-DAY MATTE', 'SWEAT RESISTANT'],
-    shortDescription: 'Maximum shine-control matte sunscreen engineered for extremely oily skin and hot, humid Indian summers.',
-    whyItExists: 'In intense heat and humidity, standard sunscreens melt and mix with sebum to cause a greasy shine. AEGIS SHIELD MATTE features advanced oil-capturing aerogels and Zinc PCA that trap sebum throughout the day.',
-    whatItDoes: 'Provides photostable SPF 50 PA++++ defense while controlling shine for up to 8 hours without feeling powdery or dry.',
-    benefits: [
-      'Controls midday T-zone shine for up to 8 hours',
-      'Dry-touch powdery matte finish that resists high heat and humidity',
-      'Sweat-resistant, non-comedogenic, and zero white cast'
-    ],
-    keyActives: [
-      {
-        name: 'Oil-Trap Silica Aerogel',
-        concentration: '3.0%',
-        role: 'Sebum Absorption',
-        mechanism: 'Ultra-porous mineral structure that absorbs multiple times its weight in surface oil.'
-      },
-      {
-        name: 'Zinc PCA',
-        concentration: '1.0%',
-        role: 'Sebum Normalizer',
-        mechanism: 'Regulates sebaceous gland hyperactivity in hot weather.'
-      },
-      {
-        name: 'Photostable Filter Matrix',
+        name: 'Broad-Spectrum UV Filter Complex',
         concentration: 'SPF 50 PA++++',
-        role: 'Broad UVA/UVB Photoprotection',
-        mechanism: 'Advanced broad-spectrum chemical filters.'
+        role: 'Zero White Cast Defense',
+        mechanism: 'Photostable next-generation organic UV filters that absorb invisibly across all skin tones and facial hair.'
+      },
+      {
+        name: 'Oil-Control Polymer Matrix & Silica Aerogel',
+        concentration: '3.0%',
+        role: 'Invisible Matte Finish',
+        mechanism: 'Micro-porous polymer network that captures excess surface sebum without drying out the moisture barrier.'
+      },
+      {
+        name: 'Zinc PCA + Ectoin',
+        concentration: '1.0% + 1.0%',
+        role: 'Sebum & Cellular Defense',
+        mechanism: 'Regulates sebaceous hyperactivity while shielding skin cells from urban heat stress and oxidative pollution.'
       }
     ],
     beforeYouBuy: {
-      finish: 'Ultra-dry velvety matte',
+      finish: 'Invisible Matte Finish, Zero White Cast',
       fragrance: 'Fragrance-free',
-      skinType: 'Oily, very oily, acne-prone, summer heat',
-      routine: 'AM (Step 04 / Final Step)',
+      skinType: 'All skin types, oily, combination, stubble & beard friendly',
+      routine: 'AM (Step 03 / Final Step)',
       size: '50 ML',
       expectedUse: 'Approximately 45–60 days'
     },
@@ -172,50 +61,54 @@ export const SUNSCREEN: Product[] = [
         stepNumber: '01',
         action: 'SHAKE',
         amountOrTime: '5 seconds',
-        instruction: 'Shake bottle gently to disperse mattifying silica microspheres.'
+        instruction: 'Shake bottle gently to suspend the Oil-Control Polymer Matrix.'
       },
       {
         stepNumber: '02',
         action: 'APPLY',
-        amountOrTime: '2 fingers',
-        instruction: 'Apply evenly over face and neck 15 minutes before heading out.'
+        amountOrTime: '2 finger lengths',
+        instruction: 'Apply evenly across forehead, nose, cheeks, ears, and shaved neck 15 minutes before sun exposure.'
       },
       {
         stepNumber: '03',
         action: 'MATTE SET',
-        amountOrTime: '30 seconds',
-        instruction: 'Sets into an instant powder-dry matte finish.'
+        amountOrTime: '15–20 seconds',
+        instruction: 'Blends into skin and stubble with an Invisible Matte Finish and Zero White Cast.'
       }
     ],
     compatibility: {
-      worksWellWith: ['AEGIS CLEAR', 'AEGIS PURIFY', 'AEGIS HYDRA'],
-      useCarefullyWith: ['Do not apply over thick facial oils'],
-      explanation: 'Engineered specifically to lock in a dry matte feel over lightweight water-based serums.'
+      worksWellWith: ['AEGIS PURIFY', 'AEGIS CLEAR', 'AEGIS HYDRA', 'AEGIS WASH'],
+      useCarefullyWith: ['Apply as a standalone top layer rather than mixing into moisturizers'],
+      explanation: 'Engineered to set into an Invisible Matte Finish directly over lightweight serums without pilling.'
     },
     comparison: {
-      bestFor: 'Extremely oily skin, humid Indian weather, intense summer sun',
-      keyActive: 'SPF 50 + 3% Silica Aerogel + Zinc PCA',
+      bestFor: 'Zero White Cast daily SPF, shine control, stubble & humid climates',
+      keyActive: 'SPF 50 PA++++ + Oil-Control Polymer Matrix + Zinc PCA',
       amUse: true,
       pmUse: false,
-      targetSkin: 'Oily, combination, sweaty environments'
+      targetSkin: 'All skin types, oily, combination, breakout-prone'
     },
     completeRoutineItemIds: ['aegis-purify', 'aegis-clear', 'aegis-shield-matte'],
-    completeRoutineDiscount: 360,
-    protocolAM: 'Apply 2 fingers 15 minutes before outdoor exposure. Reapply after heavy sweating.',
-    protocolPM: 'Cleanse thoroughly with AEGIS PURIFY to lift sunscreen and trapped oil.',
-    whoItsFor: 'Men whose faces get oily within an hour of stepping outside in hot or humid weather.',
-    fullIngredients: 'Aqua, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Ethylhexyl Triazone, Silica, Zinc PCA (1.0%), Camellia Sinensis (Green Tea) Leaf Extract, Niacinamide, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Propanediol, Phenoxyethanol, Ethylhexylglycerin.',
+    completeRoutineDiscount: 278,
+    protocolAM: 'Apply 2 finger lengths evenly over face and neck as the final AM step. Reapply after heavy sweating.',
+    protocolPM: 'Not required at night. Cleanse thoroughly with AEGIS PURIFY or AEGIS WASH.',
+    whoItsFor: 'Men who want Broad-Spectrum SPF 50 PA++++ protection with an Invisible Matte Finish and Zero White Cast.',
+    fullIngredients: 'Aqua, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Ethylhexyl Triazone, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Silica, Acrylates/C10-30 Alkyl Acrylate Crosspolymer (Oil-Control Polymer Matrix), Zinc PCA (1.0%), Ectoin (1.0%), Niacinamide, Camellia Sinensis Leaf Extract, Propanediol, Tocopherol, Phenoxyethanol, Ethylhexylglycerin.',
     faqList: [
       {
-        question: 'Does this dry out normal skin?',
-        answer: 'It is specifically formulated for oily skin. If you have dry skin, choose regular AEGIS SHIELD instead.'
+        question: 'Will this leave white streaks in my beard or stubble?',
+        answer: 'No. AEGIS SHIELD MATTE SPF 50 delivers Zero White Cast and absorbs into an Invisible Matte Finish within 20 seconds.'
+      },
+      {
+        question: 'Does the Oil-Control Polymer Matrix feel dry or chalky?',
+        answer: 'No. It selectively binds excess surface shine while Ectoin and Niacinamide keep the underlying barrier comfortable and hydrated.'
       }
     ],
-    image: '/images/products/aegis-shield-matte.jpg',
+    image: '/aegis-shield-matte.jpg',
     galleryImages: [
-      'https://images.unsplash.com/photo-1620916297397-a4a5402a3c6c?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=800&q=80'
+      '/aegis-shield-matte.jpg',
+      '/aegis-clear-routine.jpg',
+      '/aegis-purify.jpg'
     ],
     pairsWith: ['aegis-purify', 'aegis-clear', 'aegis-hydra']
   },
@@ -322,11 +215,11 @@ export const SUNSCREEN: Product[] = [
         answer: 'No. It absorbs cleanly into a natural hydrated satin finish, not an oily reflective shine.'
       }
     ],
-    image: '/images/products/aegis-shield-hydrate.jpg',
+    image: '/aegis-shield-hydrate.jpg',
     galleryImages: [
-      'https://images.unsplash.com/photo-1571781564947-f089600e12d4?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=800&q=80'
+      '/aegis-shield-hydrate.jpg',
+      '/aegis-hydra.jpg',
+      '/aegis-repair.jpg'
     ],
     pairsWith: ['aegis-calm', 'aegis-repair', 'aegis-hydra']
   }

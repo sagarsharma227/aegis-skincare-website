@@ -1,25 +1,133 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Product } from '../types';
 import { chatService, ChatMessage } from '../services/chatService';
-import { AegisMonogram } from './AegisMonogram';
+import { AegisAIAvatar, AegisAvatarExpression } from './AegisAIAvatar';
 import { ProductPackagingView } from './ProductPackagingView';
 import {
-  Sparkles,
   X,
   Send,
   RotateCcw,
   ShoppingBag,
-  ExternalLink,
-  MessageSquare,
-  Bot,
   User,
-  ShieldAlert
+  ShieldAlert,
+  Check,
+  ArrowUpRight
 } from 'lucide-react';
 
 interface AegisAIChatbotProps {
   onSelectProduct: (productId: string) => void;
   onAddToCart: (product: Product, quantity?: number) => void;
   onOpenQuiz: () => void;
+}
+
+function renderInlineFormatting(text: string): React.ReactNode[] {
+  const parts: React.ReactNode[] = [];
+  const tokenRegex = /(\*\*[^*]+\*\*|\*[^*]+\*)/g;
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  let key = 0;
+
+  while ((match = tokenRegex.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(text.slice(lastIndex, match.index));
+    }
+    const token = match[0];
+    if (token.startsWith('**') && token.endsWith('**')) {
+      parts.push(
+        <strong key={`b-${key++}`} className="font-semibold text-[#1A1C1B]">
+          {token.slice(2, -2)}
+        </strong>
+      );
+    } else if (token.startsWith('*') && token.endsWith('*')) {
+      parts.push(
+        <em key={`i-${key++}`} className="italic">
+          {token.slice(1, -1)}
+        </em>
+      );
+    }
+    lastIndex = match.index + token.length;
+  }
+
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex));
+  }
+
+  return parts;
+}
+
+function FormattedMessageContent({
+  text,
+  isAssistant,
+  isStreaming
+}: {
+  text: string;
+  isAssistant: boolean;
+  isStreaming: boolean;
+}) {
+  if (!isAssistant) {
+    return <div className="whitespace-pre-line text-xs font-normal leading-relaxed">{text}</div>;
+  }
+
+  const cleaned = text.replace(/<<<AEGIS_META:[\s\S]*$/g, '').trimEnd();
+  const lines = cleaned.split('\n');
+
+  return (
+    <div className="text-xs font-normal leading-relaxed space-y-1.5">
+      {lines.map((rawLine, idx) => {
+        const line = rawLine.trim();
+        const isLast = idx === lines.length - 1;
+
+        if (!line) {
+          return <div key={idx} className="h-0.5" />;
+        }
+
+        if (line.startsWith('### ') || line.startsWith('## ')) {
+          const heading = line.replace(/^#{2,3}\s+/, '');
+          return (
+            <div
+              key={idx}
+              className="font-mono-spec text-[10px] font-bold uppercase tracking-wider text-[#526442] pt-1 first:pt-0"
+            >
+              {renderInlineFormatting(heading)}
+              {isStreaming && isLast && (
+                <span className="inline-block w-1.5 h-3.5 ml-1 align-middle bg-[#3A4A2E] rounded-[1px]" />
+              )}
+            </div>
+          );
+        }
+
+        const bulletMatch = line.match(/^(?:[-*•]|\d+\.)\s+(.*)$/);
+        if (bulletMatch) {
+          const marker = line.match(/^\d+\./)?.[0] || '•';
+          return (
+            <div key={idx} className="flex items-start gap-1.5 pl-0.5">
+              <span className="font-mono-spec text-[10px] text-[#526442] font-semibold shrink-0 mt-0.5">
+                {marker}
+              </span>
+              <span className="flex-1">
+                {renderInlineFormatting(bulletMatch[1])}
+                {isStreaming && isLast && (
+                  <span className="inline-block w-1.5 h-3.5 ml-1 align-middle bg-[#3A4A2E] rounded-[1px]" />
+                )}
+              </span>
+            </div>
+          );
+        }
+
+        return (
+          <p key={idx}>
+            {renderInlineFormatting(line)}
+            {isStreaming && isLast && (
+              <span className="inline-block w-1.5 h-3.5 ml-1 align-middle bg-[#3A4A2E] rounded-[1px]" />
+            )}
+          </p>
+        );
+      })}
+      {isStreaming && lines.length === 0 && (
+        <span className="inline-block w-1.5 h-3.5 align-middle bg-[#3A4A2E] rounded-[1px]" />
+      )}
+    </div>
+  );
 }
 
 export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
@@ -30,6 +138,11 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
   const [isOpen, setIsOpen] = useState(false);
   const [inputText, setInputText] = useState('');
   const [isTyping, setIsTyping] = useState(false);
+  const [streamingMessageId, setStreamingMessageId] = useState<string | null>(null);
+  const [isLauncherHovered, setIsLauncherHovered] = useState(false);
+  const [isHeaderHovered, setIsHeaderHovered] = useState(false);
+  const [headerTransientExpression, setHeaderTransientExpression] = useState<'greeting' | 'happy' | null>(null);
+  const [addedProductIds, setAddedProductIds] = useState<Record<string, boolean>>({});
 
   // Initial welcome message
   const initialMessages: ChatMessage[] = [
@@ -72,21 +185,31 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
   useEffect(() => {
     try {
       sessionStorage.setItem('aegis_ai_chat_history', JSON.stringify(messages));
-    } catch (e) {
-      console.error(e);
-    }
+    } catch {}
   }, [messages]);
 
-  // Focus input when opened
+  // Focus input and play brief greeting expression when opened
   useEffect(() => {
-    if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 150);
+    if (!isOpen) {
+      setHeaderTransientExpression(null);
+      return;
     }
+
+    setHeaderTransientExpression('greeting');
+    const focusTimer = setTimeout(() => inputRef.current?.focus(), 150);
+    const greetingTimer = setTimeout(() => {
+      setHeaderTransientExpression((prev) => (prev === 'greeting' ? null : prev));
+    }, 1600);
+
+    return () => {
+      clearTimeout(focusTimer);
+      clearTimeout(greetingTimer);
+    };
   }, [isOpen]);
 
   const handleSend = async (overrideText?: string) => {
     const textToSend = overrideText || inputText.trim();
-    if (!textToSend || isTyping) return;
+    if (!textToSend || isTyping || streamingMessageId) return;
 
     if (!overrideText) {
       setInputText('');
@@ -99,37 +222,78 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     };
 
+    const historySnapshot = [...messages];
+    const botId = `bot-${Date.now() + 1}`;
+
     setMessages((prev) => [...prev, userMessage]);
     setIsTyping(true);
 
-    // Natural typing delay for realistic interaction
-    const delay = Math.min(1000, Math.max(400, textToSend.length * 15));
+    let hasFirstToken = false;
 
-    setTimeout(async () => {
-      try {
-        const response = await chatService.sendMessage(textToSend, messages);
-        const botMessage: ChatMessage = {
-          id: `bot-${Date.now()}`,
-          sender: 'assistant',
-          text: response.message,
-          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-          recommendedProducts: response.recommendedProducts,
-          quickActions: response.suggestedPrompts
-        };
-        setMessages((prev) => [...prev, botMessage]);
-      } catch {
-        const errorMessage: ChatMessage = {
-          id: `bot-err-${Date.now()}`,
-          sender: 'assistant',
-          text: "I experienced a brief connection glitch. As a baseline, our 3-step routine (Cleanse, Treat, Protect) is the best place to start. Would you like to take the Skin Quiz?",
-          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-          quickActions: ['Take the Skin Quiz', 'Show me AEGIS WASH', 'Build my routine']
-        };
-        setMessages((prev) => [...prev, errorMessage]);
-      } finally {
-        setIsTyping(false);
-      }
-    }, delay);
+    try {
+      await chatService.sendMessageStream(textToSend, historySnapshot, {
+        onToken: (chunk) => {
+          if (!hasFirstToken) {
+            hasFirstToken = true;
+            setIsTyping(false);
+            setStreamingMessageId(botId);
+            setMessages((prev) => [
+              ...prev,
+              {
+                id: botId,
+                sender: 'assistant',
+                text: chunk,
+                timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+              }
+            ]);
+          } else {
+            setMessages((prev) =>
+              prev.map((m) => (m.id === botId ? { ...m, text: m.text + chunk } : m))
+            );
+          }
+        },
+        onDone: ({ recommendedProducts, suggestedPrompts }) => {
+          setStreamingMessageId(null);
+          setIsTyping(false);
+          setMessages((prev) =>
+            prev.map((m) =>
+              m.id === botId
+                ? {
+                    ...m,
+                    recommendedProducts,
+                    quickActions: suggestedPrompts
+                  }
+                : m
+            )
+          );
+          setHeaderTransientExpression('happy');
+          setTimeout(() => {
+            setHeaderTransientExpression((prev) => (prev === 'happy' ? null : prev));
+          }, 1800);
+        }
+      });
+    } catch {
+      setStreamingMessageId(null);
+      setIsTyping(false);
+      const safeFallbackText =
+        "Here is our baseline 3-step AEGIS MEN protocol to get started right away:\n\n" +
+        "• **01 Purify**: Wash for 30 seconds with lukewarm water using AEGIS PURIFY.\n" +
+        "• **02 Clear**: Apply AEGIS CLEAR serum on damp skin to balance oil and pores.\n" +
+        "• **03 Shield Matte SPF 50**: Lock in invisible matte UV protection with zero white marks.";
+      const errorMessage: ChatMessage = {
+        id: `bot-err-${Date.now()}`,
+        sender: 'assistant',
+        text: safeFallbackText,
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        quickActions: ['Build my routine', 'I have acne & oily skin', 'Open Skin Analyst']
+      };
+      setMessages((prev) => {
+        if (hasFirstToken) {
+          return prev.map((m) => (m.id === botId ? errorMessage : m));
+        }
+        return [...prev, errorMessage];
+      });
+    }
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -146,6 +310,18 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
     } catch {}
   };
 
+  const isStreaming = Boolean(streamingMessageId);
+
+  const headerExpression: AegisAvatarExpression = isStreaming
+    ? 'streaming'
+    : isTyping
+      ? 'thinking'
+      : headerTransientExpression
+        ? headerTransientExpression
+        : isHeaderHovered || inputText.trim().length > 0
+          ? 'hover'
+          : 'idle';
+
   return (
     <>
       {/* Floating Launcher Button */}
@@ -153,18 +329,26 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
         {!isOpen && (
           <button
             id="aegis-ai-open-btn"
-            onClick={() => setIsOpen(true)}
-            className="group flex items-center gap-3 px-4 py-3 bg-[#1A1C1B] hover:bg-[#2B3029] text-[#FAF9F7] rounded-full shadow-lg border border-[#343A33] transition-all hover:scale-105 active:scale-95 focus:outline-hidden"
+            onClick={() => {
+              setIsLauncherHovered(false);
+              setIsOpen(true);
+            }}
+            onMouseEnter={() => setIsLauncherHovered(true)}
+            onMouseLeave={() => setIsLauncherHovered(false)}
+            onFocus={() => setIsLauncherHovered(true)}
+            onBlur={() => setIsLauncherHovered(false)}
+            className="group flex items-center gap-3 pl-2.5 pr-4 py-2.5 bg-[#181A19] hover:bg-[#202523] text-[#F7F5F0] rounded-full shadow-[0_14px_30px_-6px_rgba(18,20,19,0.55),0_0_0_1px_rgba(52,211,153,0.45)] border border-[#34D399]/60 hover:border-[#5EEAD4] transition-all hover:scale-[1.03] active:scale-95 focus:outline-hidden cursor-pointer"
             aria-label="Open AEGIS AI Skincare Guide"
           >
-            <div className="w-6 h-6 rounded-full bg-[#526442] flex items-center justify-center text-[#FAF9F7]">
-              <Sparkles className="w-3.5 h-3.5" />
-            </div>
+            <AegisAIAvatar
+              size={34}
+              expression={isLauncherHovered ? 'hover' : 'idle'}
+            />
             <div className="text-left">
-              <span className="block text-xs font-mono-spec tracking-wider font-semibold uppercase text-[#FAF9F7]">
+              <span className="block text-xs font-mono-spec tracking-wider font-semibold uppercase text-[#F7F5F0]">
                 AEGIS AI
               </span>
-              <span className="block text-[9px] text-[#8C9B86] font-mono-spec">
+              <span className="block text-[9.5px] text-[#D6D1C6] font-mono-spec">
                 Skincare Guide
               </span>
             </div>
@@ -178,23 +362,28 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
           id="aegis-ai-chat-modal"
           role="dialog"
           aria-label="AEGIS AI Chat Window"
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[calc(100vw-32px)] sm:w-[420px] h-[580px] max-h-[85vh] bg-[#FAF9F7] border border-[#E2DDD5] rounded-lg shadow-2xl flex flex-col overflow-hidden text-left"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[calc(100vw-32px)] sm:w-[420px] h-[580px] max-h-[85vh] bg-[#F7F5F0] border border-[#B8B2A4] rounded-lg shadow-2xl flex flex-col overflow-hidden text-left"
         >
           {/* Header */}
-          <div className="px-4 py-3.5 bg-[#1A1C1B] text-[#FAF9F7] flex items-center justify-between border-b border-[#3E453D]">
+          <div
+            onMouseEnter={() => setIsHeaderHovered(true)}
+            onMouseLeave={() => setIsHeaderHovered(false)}
+            className="px-4 py-3.5 bg-[#181A19] text-[#F7F5F0] flex items-center justify-between border-b border-[#3E453D]"
+          >
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-[#526442] flex items-center justify-center text-[#FAF9F7] shadow-xs">
-                <AegisMonogram size={16} color="#FAF9F7" />
-              </div>
+              <AegisAIAvatar size={36} expression={headerExpression} />
               <div>
                 <div className="flex items-center gap-1.5">
                   <span className="font-serif-editorial text-sm font-semibold tracking-wide text-[#FAF9F7]">
                     AEGIS AI
                   </span>
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block" title="Online" />
                 </div>
                 <p className="text-[10px] font-mono-spec text-[#8C9B86] tracking-wider">
-                  Your skincare guide.
+                  {isStreaming
+                    ? 'Writing clinical protocol...'
+                    : isTyping
+                      ? 'Diagnosing root cause...'
+                      : 'Your skincare guide.'}
                 </p>
               </div>
             </div>
@@ -236,8 +425,11 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
                 className={`flex gap-2.5 ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 {msg.sender === 'assistant' && (
-                  <div className="w-6 h-6 rounded-full bg-[#526442] text-[#FAF9F7] flex items-center justify-center shrink-0 mt-1">
-                    <Bot className="w-3.5 h-3.5" />
+                  <div className="shrink-0 mt-1">
+                    <AegisAIAvatar
+                      size={24}
+                      expression={msg.id === streamingMessageId ? 'streaming' : 'idle'}
+                    />
                   </div>
                 )}
 
@@ -248,49 +440,91 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
                       : 'bg-[#F2EFE9] text-[#1A1C1B] border border-[#E2DDD5] rounded-bl-none shadow-2xs'
                   }`}
                 >
-                  <div className="whitespace-pre-line text-xs font-normal leading-relaxed">
-                    {msg.text}
-                  </div>
+                  <FormattedMessageContent
+                    text={msg.text}
+                    isAssistant={msg.sender === 'assistant'}
+                    isStreaming={msg.id === streamingMessageId}
+                  />
 
                   {/* Recommended Products Card Grid */}
                   {msg.recommendedProducts && msg.recommendedProducts.length > 0 && (
-                    <div className="pt-2 border-t border-[#E2DDD5]/60 space-y-2">
+                    <div className="pt-2.5 border-t border-[#E2DDD5]/70 space-y-2">
                       <span className="text-[9px] font-mono-spec font-bold uppercase tracking-wider text-[#526442] block">
                         RECOMMENDED FORMULATIONS
                       </span>
                       <div className="space-y-2">
-                        {msg.recommendedProducts.map((product) => (
-                          <div
-                            key={product.id}
-                            className="bg-[#FAF9F7] border border-[#E2DDD5] rounded-[4px] p-2.5 flex items-center gap-3 text-left"
-                          >
-                            <div className="w-12 h-12 shrink-0 rounded-[2px] overflow-hidden">
-                              <ProductPackagingView product={product} size="xs" />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <span className="text-[9px] font-mono-spec text-[#5E645F] block">
-                                {product.stepNumber}
-                              </span>
-                              <h4 className="font-semibold text-xs text-[#1A1C1B] truncate">
-                                {product.name}
-                              </h4>
-                              <span className="text-[11px] font-mono-spec font-medium text-[#526442]">
-                                ₹{product.price.toLocaleString('en-IN')}
-                              </span>
-                            </div>
+                        {msg.recommendedProducts.map((product) => {
+                          const keyActive = product.keyActives?.[0]
+                            ? `${product.keyActives[0].concentration} ${product.keyActives[0].name}`
+                            : product.formulaSpec;
+                          const isAdded = Boolean(addedProductIds[product.id]);
 
-                            <div className="flex items-center shrink-0">
-                              <button
-                                onClick={() => onAddToCart(product, 1)}
-                                className="px-3 py-1.5 bg-[#526442] hover:bg-[#3E453D] text-[#FAF9F7] text-[10px] font-mono-spec rounded-[2px] uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-colors shadow-xs"
-                                title="Add to Bag"
-                              >
-                                <ShoppingBag className="w-3 h-3" />
-                                <span>Add to Bag</span>
-                              </button>
+                          return (
+                            <div
+                              key={product.id}
+                              onClick={() => onSelectProduct(product.id)}
+                              className="group/rec bg-[#FAF9F7] hover:bg-white border border-[#E2DDD5] hover:border-[#8C9B86] rounded-[4px] p-2.5 flex items-center gap-3 text-left transition-all cursor-pointer shadow-2xs"
+                            >
+                              <div className="w-13 h-13 shrink-0 rounded-[3px] overflow-hidden border border-[#E2DDD5]">
+                                <ProductPackagingView product={product} size="xs" />
+                              </div>
+                              <div className="flex-1 min-w-0 space-y-0.5">
+                                <div className="flex items-center gap-1.5">
+                                  <span className="text-[8.5px] font-mono-spec text-[#5E645F] uppercase tracking-wider">
+                                    {product.stepNumber}
+                                  </span>
+                                </div>
+                                <h4 className="font-semibold text-xs text-[#1A1C1B] group-hover/rec:text-[#526442] transition-colors truncate flex items-center gap-1">
+                                  <span className="truncate">{product.name}</span>
+                                  <ArrowUpRight className="w-3 h-3 shrink-0 opacity-60 group-hover/rec:opacity-100" />
+                                </h4>
+                                <p className="text-[9.5px] font-mono-spec text-[#526442] truncate">
+                                  {keyActive}
+                                </p>
+                                <div className="flex items-center gap-2 pt-0.5">
+                                  <span className="text-[11px] font-mono-spec font-semibold text-[#1A1C1B]">
+                                    ₹{product.price.toLocaleString('en-IN')}
+                                  </span>
+                                  <span className="text-[9px] font-mono-spec text-[#5E645F] underline decoration-[#8C9B86]/60 group-hover/rec:text-[#526442]">
+                                    View details
+                                  </span>
+                                </div>
+                              </div>
+
+                              <div className="flex items-center shrink-0">
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    onAddToCart(product, 1);
+                                    setAddedProductIds((prev) => ({ ...prev, [product.id]: true }));
+                                    setTimeout(() => {
+                                      setAddedProductIds((prev) => ({ ...prev, [product.id]: false }));
+                                    }, 1400);
+                                  }}
+                                  className={`px-2.5 py-1.5 text-[10px] font-mono-spec rounded-[3px] uppercase tracking-wider flex items-center gap-1 cursor-pointer transition-colors shadow-xs ${
+                                    isAdded
+                                      ? 'bg-[#1A1C1B] text-[#D3C9B8]'
+                                      : 'bg-[#526442] hover:bg-[#3E453D] text-[#FAF9F7]'
+                                  }`}
+                                  title="Add to Bag"
+                                >
+                                  {isAdded ? (
+                                    <>
+                                      <Check className="w-3 h-3 text-[#8C9B86]" />
+                                      <span>Added</span>
+                                    </>
+                                  ) : (
+                                    <>
+                                      <ShoppingBag className="w-3 h-3" />
+                                      <span>Add to Bag</span>
+                                    </>
+                                  )}
+                                </button>
+                              </div>
                             </div>
-                          </div>
-                        ))}
+                          );
+                        })}
                       </div>
                     </div>
                   )}
@@ -302,7 +536,8 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
                         <button
                           key={idx}
                           onClick={() => {
-                            if (action.toLowerCase().includes('quiz')) {
+                            const lower = action.toLowerCase();
+                            if (lower.includes('quiz') || lower.includes('skin analyst')) {
                               setIsOpen(false);
                               onOpenQuiz();
                             } else {
@@ -333,9 +568,7 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
             {/* Typing Indicator */}
             {isTyping && (
               <div className="flex items-center gap-2 text-[#5E645F] text-xs font-mono-spec">
-                <div className="w-6 h-6 rounded-full bg-[#526442] text-[#FAF9F7] flex items-center justify-center shrink-0">
-                  <Bot className="w-3.5 h-3.5" />
-                </div>
+                <AegisAIAvatar size={24} expression="thinking" />
                 <div className="bg-[#F2EFE9] border border-[#E2DDD5] rounded-full px-3 py-1.5 flex items-center gap-1">
                   <span className="w-1.5 h-1.5 bg-[#526442] rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
                   <span className="w-1.5 h-1.5 bg-[#526442] rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
@@ -391,7 +624,7 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
             <button
               id="aegis-ai-send-btn"
               onClick={() => handleSend()}
-              disabled={!inputText.trim() || isTyping}
+              disabled={!inputText.trim() || isTyping || isStreaming}
               className="p-2.5 bg-[#526442] hover:bg-[#394536] disabled:opacity-40 disabled:hover:bg-[#526442] text-[#FAF9F7] rounded-[4px] transition-colors shrink-0"
               aria-label="Send message"
             >

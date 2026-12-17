@@ -9,7 +9,7 @@ export const INGREDIENTS_DATA: IngredientInfo[] = [
     bestFor: 'Oily T-zones, enlarged pores, dark marks, and barrier maintenance.',
     howToUse: 'Suitable for daily morning and evening application. Pairs seamlessly with salicylic acid, hyaluronic acid, and zinc PCA.',
     scientificInsight: 'Niacinamide acts as an essential precursor to cellular co-enzymes (NAD/NADP), aiding natural ceramide biosynthesis and down-regulating transfer of melanosomes to keratinocytes.',
-    matchedProducts: ['aegis-clear', 'aegis-even', 'aegis-hydra', 'aegis-shield']
+    matchedProducts: ['aegis-clear', 'aegis-even', 'aegis-hydra', 'aegis-shield-matte']
   },
   {
     id: 'zinc-pca',
@@ -129,7 +129,7 @@ export const INGREDIENTS_DATA: IngredientInfo[] = [
     bestFor: 'Daily outdoor commuting, screen exposure, and urban defense.',
     howToUse: 'Included in daily sunscreen formulas for all-day ambient photoprotection.',
     scientificInsight: 'Discovered in micro-organisms surviving in extreme desert environments, ectoin forms a protective hydration shell around cellular proteins and membranes.',
-    matchedProducts: ['aegis-shield', 'aegis-shield-matte']
+    matchedProducts: ['aegis-shield-matte']
   },
   {
     id: 'caffeine',

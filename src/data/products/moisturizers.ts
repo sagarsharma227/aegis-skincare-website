@@ -100,11 +100,11 @@ export const MOISTURIZERS: Product[] = [
         answer: 'No. It is 100% oil-free and dries to an invisible matte finish that actually helps control shine.'
       }
     ],
-    image: '/images/products/aegis-hydra.jpg',
+    image: '/aegis-hydra.jpg',
     galleryImages: [
-      'https://images.unsplash.com/photo-1556228720-1c2be2414d8c?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1608248593883-7d727b4074ee?auto=format&fit=crop&w=800&q=80'
+      '/aegis-hydra.jpg',
+      '/aegis-starter-bundle.jpg',
+      '/aegis-wash.jpg'
     ],
     pairsWith: ['aegis-purify', 'aegis-clear', 'aegis-shield-matte']
   },
@@ -207,11 +207,11 @@ export const MOISTURIZERS: Product[] = [
         answer: 'No. It is non-greasy and absorbs into a velvety cushion within 5 minutes.'
       }
     ],
-    image: '/images/products/aegis-recover.jpg',
+    image: '/aegis-recover.jpg',
     galleryImages: [
-      'https://images.unsplash.com/photo-1611078449492-5743b35be9bd?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1556228720-1c2be2414d8c?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1608248593883-7d727b4074ee?auto=format&fit=crop&w=800&q=80'
+      '/aegis-recover.jpg',
+      '/aegis-repair.jpg',
+      '/aegis-calm.jpg'
     ],
     pairsWith: ['aegis-wash', 'aegis-repair', 'aegis-eye']
   },
@@ -314,11 +314,11 @@ export const MOISTURIZERS: Product[] = [
         answer: 'No. Unlike alcohol-heavy astringents, AEGIS MATTE hydrates skin with hyaluronic acid while porous silica controls only surface grease.'
       }
     ],
-    image: '/images/products/aegis-matte.jpg',
+    image: '/aegis-matte.jpg',
     galleryImages: [
-      'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1611078449492-5743b35be9bd?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=800&q=80'
+      '/aegis-matte.jpg',
+      '/aegis-clear.jpg',
+      '/aegis-shield-matte.jpg'
     ],
     pairsWith: ['aegis-purify', 'aegis-clear', 'aegis-shield-matte']
   }

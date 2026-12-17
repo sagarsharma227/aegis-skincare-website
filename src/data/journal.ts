@@ -1,377 +1,335 @@
 import { JournalArticle } from '../types';
+import journalMorningRoutineImg from '../assets/images/journal_morning_splash_candid_1797506556638.jpg';
+import journalMatteSunscreenImg from '../assets/images/journal_spf_sunlight_face_1797505284267.jpg';
+import journalPostShaveCareImg from '../assets/images/journal_razor_burn_shave_1797505285207.jpg';
+import journalSebumPoresImg from '../assets/images/journal_midday_tzone_texture_1797506556136.jpg';
+import journalHydrationShowerImg from '../assets/images/journal_shower_steam_tightness_1797505305182.jpg';
+import journalNightResetImg from '../assets/images/journal_night_sleep_pillow_1797505305036.jpg';
+import journalGymSweatImg from '../assets/images/journal_post_gym_sweat_portrait_1797506556419.jpg';
+import journalMorningEyesImg from '../assets/images/journal_morning_eyes_compress_1797506555026.jpg';
 
 export const JOURNAL_ARTICLES: JournalArticle[] = [
   {
-    id: 'art-male-dermal-biology',
-    slug: 'structural-biology-of-male-dermal-architecture',
-    title: 'The Structural Biology of Male Dermal Architecture',
-    subtitle: 'Stratum Corneum Thickness, Androgen-Mediated Sebaceous Kinetics, and Razor-Induced Microtrauma',
-    category: "MEN'S SKIN",
-    readTime: '7 min read',
-    date: 'March 10, 2026',
+    id: 'art-morning-routine-90-seconds',
+    slug: 'the-90-second-morning-routine',
+    title: 'The 90-Second Morning Routine That Actually Sticks',
+    subtitle: 'Why three targeted steps outperform a cluttered shelf of ten bottles every time',
+    category: 'ROUTINES',
+    readTime: '3 min read',
+    date: 'March 12, 2026',
+    author: 'Sagar · Delhi',
+    authorRole: 'Formulation Lab Lead',
+    summary:
+      'Most skincare routines fail by week two because they take too long and leave your face feeling sticky. Here is the clean three-step morning sequence built for busy mornings.',
+    clinicalKeypoints: [
+      'Consistency beats complexity: 3 minutes every day gives better skin than a 10-step routine done twice a month.',
+      'Step 1 (Purify): Wash away overnight oil with lukewarm water—never hot shower water.',
+      'Step 2 (Clear): Apply a light oil-control serum to keep T-zone shine and blackheads down.',
+      'Step 3 (Shield): Lock in protection with a dry-touch matte SPF 50 that disappears into stubble.'
+    ],
+    tableOfContents: [
+      { id: 'sec-why-less', title: '1. Why Long Routines Fail' },
+      { id: 'sec-three-steps', title: '2. Cleanse, Treat, Protect in 90 Seconds' },
+      { id: 'sec-timing', title: '3. How Long to Wait Between Layers' }
+    ],
+    content: [
+      '## 1. Why Long Routines Fail',
+      'Standing at the sink for fifteen minutes rubbing six different creams onto your face is unrealistic before work or the gym. Worse, piling heavy layers on top of thicker, oilier male skin often makes your forehead look shiny before noon.',
+      'Your skin really only needs three things each morning: a gentle wash that does not strip, one lightweight treatment for oil or dryness, and reliable daily sun protection.',
+      '## 2. Cleanse, Treat, Protect in 90 Seconds',
+      '• **30 Seconds — Wash Smart**: Massage one pump of a gentle, pH-balanced cleanser across damp skin using lukewarm water. Hot water washes out natural oils and causes midday rebound shine.',
+      '• **20 Seconds — Treat While Damp**: Pat your face lightly with a towel and press in 2–3 drops of AEGIS CLEAR or a light gel moisturizer while skin is slightly damp so it absorbs cleanly.',
+      '• **40 Seconds — Protect Invisibly**: Wait half a minute, then smooth two finger-lengths of AEGIS SHIELD MATTE SPF 50 over your face, neck, and ears. It sets matte with zero white marks in facial hair.',
+      '> "The best routine is the one you still do effortlessly at 7:00 AM on a Tuesday morning."'
+    ],
+    references: [
+      'AEGIS Daily Compliance Study (2025) · 90-Day Habit Adherence Benchmark.'
+    ],
+    image: journalMorningRoutineImg,
+    relatedProducts: ['aegis-clear-routine', 'aegis-purify', 'aegis-shield-matte'],
+    relatedIngredients: ['Niacinamide', 'Salicylic Acid']
+  },
+  {
+    id: 'art-matte-sunscreen-no-white-cast',
+    slug: 'why-sunscreen-leaves-white-cast-and-how-to-avoid-it',
+    title: 'How to Wear SPF 50 Daily Without Shine or White Marks',
+    subtitle: 'Finding an invisible matte sunscreen that never clings to beards, stubble, or deeper skin tones',
+    category: 'SUN CARE',
+    readTime: '4 min read',
+    date: 'March 05, 2026',
     author: 'Dr. Marcus Vance, MD',
-    authorRole: 'Director of Clinical Dermal Research',
-    summary: 'A deep dermatological analysis examining why male skin possesses 20–25% greater dermal thickness, significantly higher collagen density, elevated sebaceous secretion rates, and chronic follicular stress caused by regular shaving.',
+    authorRole: 'Dermatology Advisor',
+    summary:
+      'Men skip sunscreen for two simple reasons: it feels greasy on the forehead and leaves chalky streaks in facial hair. Modern matte UV fluids solve both.',
     clinicalKeypoints: [
-      'Male skin is physiologically ~20-25% thicker than female skin with denser collagen networks, but degrades linearly with age rather than in sharp hormonal drops.',
-      'Androgen receptor activation drives sebaceous units to produce 2–3x more sebum volume, creating higher vulnerability to squalene peroxidation and follicular occlusion.',
-      'Daily mechanical shaving removes up to 2–3 layers of the stratum corneum with every stroke, inducing subclinical micro-fissures and elevating baseline transepidermal water loss (TEWL).',
-      'Effective male skincare requires physiological pH (5.5) formulations, non-foaming surfactant chemistry, and lipid replenishing matrices rather than stripping astringents.'
+      'Mineral zinc pastes scatter visible light, which creates the white chalky look in stubble.',
+      'A short beard only blocks about SPF 2–3—sunlight still reaches the skin underneath.',
+      'An Oil-Control Polymer Matrix absorbs excess T-zone grease for up to 8 hours.',
+      'Apply two finger-lengths every morning, even on cloudy days or next to office windows.'
     ],
     tableOfContents: [
-      { id: 'sec-thickness', title: '1. Quantitative Dermal Thickness & Collagen Kinetics' },
-      { id: 'sec-sebum', title: '2. Androgens & Sebaceous Gland Pathophysiology' },
-      { id: 'sec-shaving', title: '3. The Razor Blade as a Daily Physical Exfoliant' },
-      { id: 'sec-barrier', title: '4. Barrier Disruption & Pseudofolliculitis Mechanics' },
-      { id: 'sec-protocol', title: '5. Evidence-Based Formulation Requirements' }
+      { id: 'sec-white-cast', title: '1. Why Traditional Sunscreens Turn Chalky' },
+      { id: 'sec-beard-myth', title: '2. Does Stubble Block the Sun?' },
+      { id: 'sec-how-much', title: '3. The Two-Finger Rule Made Simple' }
     ],
     content: [
-      '## 1. Quantitative Dermal Thickness & Collagen Kinetics',
-      'In dermatological literature, human sexual dimorphism in skin architecture is often oversimplified as mere "oiliness." However, high-resolution ultrasound biomicroscopy and punch-biopsy histopathology reveal structural divergences that govern cellular turnover, structural integrity, and barrier vulnerability.',
-      'On average, the male dermis is between 20% and 25% thicker than that of age-matched females. This increased caliper is primarily attributed to a denser, more tightly woven matrix of Type I and Type III collagen bundles in the reticular dermis, supported by an enriched proteoglycan gel ground substance. Androgenic stimulation directly upregulates procollagen mRNA transcription in dermal fibroblasts during post-pubertal development.',
-      'Crucially, whereas female collagen density experiences an accelerated decline post-menopause due to precipitous estrogen depletion, male dermal collagen declines at a continuous, steady linear rate of approximately 1% per year beginning in the mid-twenties. This means male skin preserves mechanical tensile strength longer, but because environmental photo-exposure is historically under-addressed by men, the cumulative UV insult ultimately produces deeper, more pronounced elastotic furrows.',
-      '## 2. Androgens & Sebaceous Gland Pathophysiology',
-      'The primary hormonal driver of male cutaneous biology is dihydrotestosterone (DHT), converted locally in the sebaceous gland by the enzyme 5-alpha reductase (Type I isoform). The density of androgen receptors within male facial sebaceous glands is markedly higher in the mandibular, perioral, and mid-facial zones.',
-      'This androgenic signaling commands sebocytes to synthesize and secrete elevated volumes of sebum. Under physiological conditions, sebum functions as an indispensable protective mantle: a lipidic emulsion composed of triglycerides, wax esters, squalene, and free fatty acids that lubricates the hair follicle and delivers fat-soluble antioxidants (notably alpha-tocopherol) to the stratum corneum.',
-      '> "The clinical paradox of male skin: an abundant lipid output on the surface frequently masks a profoundly dehydrated, compromised intercellular moisture barrier beneath."',
-      'When sebum output is chronically elevated, two pathological cascades emerge. First, squalene—a unique unsaturated hydrocarbon constituting roughly 12-15% of sebum—is exceptionally prone to photo-oxidation when exposed to solar UVA radiation and ambient ozone. Oxidized squalene (squalene monohydroperoxide) triggers inflammatory cytokine cascades (IL-1alpha, IL-6, and TNF-alpha), promoting comedogenesis and peripilary erythema.',
-      'Second, the high rate of lipid flux frequently leads men to reach for aggressive, high-pH alkaline foaming detergents. These products dissolve the superficial lipid film but simultaneously extract vital structural ceramides from the stratum corneum, creating dehydrated, tight skin with paradoxical rebound hyper-seborrhea.',
-      '## 3. The Razor Blade as a Daily Physical Exfoliant',
-      'Perhaps the most clinically significant environmental insult unique to male facial skin is mechanical shaving. Over a lifetime of daily grooming, the average man subjects his lower facial dermis to approximately 20,000 passes of high-tensile surgical steel.',
-      'While often categorized as an aesthetic routine, shaving is biologically an involuntary, aggressive micro-dermabrasion. A sharp razor blade does not merely sever the hair shaft at the follicular orifice; it strips away two to three superficial layers of anucleated corneocytes along with their surrounding multi-lamellar lipid bilayers.',
-      'Furthermore, the multi-blade cartridge systems prevalent in consumer grooming utilize a "lift and cut" mechanism (the hysteresis effect): the leading blade pulls the hair shaft upwards while subsequent blades sever it below the skin surface level. As the cut hair retracts back into the follicular sheath, its sharp, beveled edge can pierce the follicular wall or curl back into adjacent peripilary tissue, creating the inflammatory condition known as Pseudofolliculitis Barbae.',
-      '## 4. Barrier Disruption & Pseudofolliculitis Mechanics',
-      'The acute mechanical shear stress of razor passes triggers an immediate cutaneous response: trans-epidermal water loss (TEWL) in the shaved mandibular zone spikes by up to 35-50% immediately post-shave compared to non-shaved forehead regions. Cellular junctional integrity is compromised, permitting environmental particulate matter and topical irritants direct access to the viable nucleated epidermis.',
-      'Traditionally, consumer aftershaves relied on high-proof denatured alcohol solutions (40-60% ethanol) designed to act as an antiseptic against Cutibacterium acnes. From a modern biochemical standpoint, this practice is disastrous: ethanol denatures native epidermal proteins, dissolves remaining barrier lipids, and sparks neurogenic stinging via TRPV1 heat/pain nociceptor activation.',
-      'Instead, post-shave dermal recovery requires rapid physiological pH restoration (pH 5.0 to 5.5), barrier lipid restoration via biomimetic ceramides, and targeted anti-inflammatory signaling molecules such as Ectoin, Panthenol, and Centella Asiatica triterpenes to extinguish the inflammatory cytokine cascade before erythema solidifies.',
-      '## 5. Evidence-Based Formulation Requirements',
-      'Recognizing these unique biological markers dictates distinct clinical formulation criteria for male topical skincare:',
-      '• **Surfactant Selection**: Strict elimination of sodium lauryl sulfate (SLS) and alkaline saponified soaps. Cleansers must utilize amino-acid based surfactants (such as sodium cocoyl glycinate or apple amino acid acylates) buffered precisely at pH 5.5 to preserve the acid mantle.',
-      '• **Vehicle Viscosity & Penetration**: Because male facial epidermis has higher follicular density and sebum presence, heavy, occlusive petroleum-rich cold creams fail to absorb, remaining atop facial hair stubble as a greasy film. Formulations must utilize micro-emulsions, lamellar gel-creams, and volatile hemisqualane carriers that penetrate rapidly around terminal hair shafts without residue.',
-      '• **Photo-Protection Compatibility**: Men consistently reject sunscreens that leave a white titanium/zinc cast trapped in beard stubble. Modern photoprotection must employ transparent organic hybrid filters (such as Tinosorb S, Uvinul A Plus) in water-burst, weightless vehicles that offer broad-spectrum SPF 50+ without follicular plugging.'
+      '## 1. Why Traditional Sunscreens Turn Chalky',
+      'Older mineral sunscreens rely on thick zinc or titanium powders suspended in heavy creams. As soon as you rub them over dark stubble or deeper skin tones, those white particles sit on top of the skin and catch inside beard hairs.',
+      'Newer broad-spectrum UV filters blend clear inside a weightless fluid base. Combined with oil-absorbing polymers, AEGIS SHIELD MATTE SPF 50 dries down invisible within 20 seconds—no chalky streak, no shiny forehead.',
+      '## 2. Does Stubble Block the Sun?',
+      'It is easy to assume a 3mm beard shields your jaw from UV rays. In reality, light easily bounces between hairs and hits the skin beneath, giving your jaw less than SPF 3 protection.',
+      '## 3. The Two-Finger Rule Made Simple',
+      'Draw two lines of sunscreen along your index and middle fingers—that is the exact amount needed to get full SPF 50 protection across your face and neck. Smooth it downward in the direction of hair growth so it disappears cleanly into your beard.',
+      '> "If you cannot feel your sunscreen ten minutes after putting it on, you will actually wear it every day."'
     ],
     references: [
-      'Giacomoni, P. U., et al. (2009). "Gender-linked differences in human skin." Journal of Dermatological Science, 55(3), 144-149.',
-      'Rahrovan, S., et al. (2012). "Male versus female skin: What dermatologists should know." International Journal of Women\'s Dermatology, 4(3), 122-130.',
-      'Draelos, Z. D. (2018). "The science behind shaving and post-shave barrier restoration." Journal of Clinical and Aesthetic Dermatology, 11(2), 24-28.',
-      'Elias, P. M. (2005). "Stratum corneum defensive functions: an integrated view." Journal of Investigative Dermatology, 125(2), 183-200.'
+      'Parisi, A. V. et al. — UV Transmission Through Facial Hair & Stubble.'
     ],
-    image: '/images/journal/art-minimalist-dermatology-protocols.jpg',
-    relatedProducts: ['aegis-starter-bundle', 'aegis-wash', 'aegis-hydra', 'aegis-after'],
-    relatedIngredients: ['Amino Acids', 'Niacinamide', 'Ceramides']
+    image: journalMatteSunscreenImg,
+    relatedProducts: ['aegis-shield-matte', 'aegis-clear-routine'],
+    relatedIngredients: ['Zinc PCA', 'Ectoin']
   },
   {
-    id: 'art-skin-barrier-tewl',
-    slug: 'science-of-the-epidermal-barrier-and-tewl',
-    title: 'The Molecular Architecture of the Epidermal Barrier',
-    subtitle: 'Intercellular Lamellar Lipids, Transepidermal Water Loss Kinetics, and the Equimolar 3:1:1 Matrix',
-    category: 'FOUNDATIONS',
-    readTime: '8 min read',
-    date: 'February 24, 2026',
-    author: 'Arifa Naved',
-    authorRole: 'Head of Formulation Chemistry & Dermal Delivery',
-    summary: 'An exhaustive exploration of the stratum corneum as a sophisticated biological composite. How corneocytes and multi-lamellar lipid sheets regulate hydration, why alkaline cleansing causes micro-fissures, and the precise thermodynamics of barrier reconstruction.',
+    id: 'art-stop-razor-burn-and-neck-bumps',
+    slug: 'how-to-stop-razor-burn-and-neck-bumps',
+    title: 'How to Stop Razor Burn and Neck Bumps for Good',
+    subtitle: 'Simple blade habits and soothing post-shave care that calm redness in under two minutes',
+    category: 'SHAVING',
+    readTime: '4 min read',
+    date: 'February 26, 2026',
+    author: 'AEGIS Grooming Lab',
+    authorRole: 'Post-Shave Care Team',
+    summary:
+      'Burning, red bumps along your jawline are rarely caused by dull blades alone. Tugging hair below the skin and splashing harsh alcohol aftershave make every shave worse.',
     clinicalKeypoints: [
-      'The stratum corneum is not dead tissue; it is a metabolically active biosensor maintaining enzymatic homeostasis and electrolyte gradients.',
-      'The lipid mortar requires an equimolar 3:1:1 physiological ratio of Ceramides, Cholesterol, and Free Fatty Acids; imbalanced ratios retard rather than accelerate barrier repair.',
-      'Alkaline bar soaps elevate stratum corneum pH up to 8.0 for over 6 hours, inactivating beta-glucocerebrosidase and activating destructive kallikrein serine proteases.',
-      'True barrier repair is characterized by measurable reductions in Transepidermal Water Loss (TEWL) using evaporimetry, not superficial silicone occlusivity.'
+      'Always shave right after a warm shower—warm steam softens coarse beard hair by up to 50%.',
+      'Shave with the grain on your neck using light pressure; avoid stretching the skin tight.',
+      'Skip stinging alcohol colognes on freshly shaved skin—they dry out tiny razor nicks.',
+      'Calm skin immediately with soothing bisabolol, panthenol, and fragrance-free barrier lotion.'
     ],
     tableOfContents: [
-      { id: 'sec-brick-mortar', title: '1. The Two-Compartment Model: Corneocytes & Intercellular Lipids' },
-      { id: 'sec-lipid-ratio', title: '2. The 3:1:1 Equimolar Ratio & Lamellar Phases' },
-      { id: 'sec-ph-acid-mantle', title: '3. Enzymatic Regulation & The pH 5.5 Acid Mantle' },
-      { id: 'sec-cleanser-destruction', title: '4. Surfactant-Induced Lipid Dissolution' },
-      { id: 'sec-repair-thermodynamics', title: '5. Therapeutic Principles of Stratum Corneum Repair' }
+      { id: 'sec-why-bumps', title: '1. Why Neck Bumps Happen' },
+      { id: 'sec-prep', title: '2. Three Habits That Fix Most Irritation' },
+      { id: 'sec-after', title: '3. What to Put On Right After Shaving' }
     ],
     content: [
-      '## 1. The Two-Compartment Model: Corneocytes & Intercellular Lipids',
-      'For the first half of the twentieth century, classical physiology viewed the stratum corneum—the outermost 10 to 20 micrometers of human skin—as an inert sheath of biological "dead cells" whose only purpose was passive mechanical resistance. This outdated paradigm was definitively dismantled by Dr. Peter M. Elias in his seminal work establishing the "Brick and Mortar" structural model.',
-      'In this functional architecture, the "bricks" are corneocytes: terminally differentiated, polygonal keratinocytes that have lost their nuclei and cytoplasmic organelles. The interior of each corneocyte is densely packed with organized macrofibrillar bundles of keratin encased within a cross-linked insoluble protein shell termed the cornified cell envelope (composed of loricrin, involucrin, and small proline-rich proteins).',
-      'Bound covalently to the outer face of this envelope is the cornified lipid envelope: a single monomolecular layer of omega-hydroxyceramides that serves as an essential hydrophilic-lipophilic template. Between these corneocyte bricks lies the "mortar": continuous, highly ordered multi-lamellar lipid sheets. It is this intercellular lipid matrix—and strictly this matrix—that governs whether water remains locked inside the living viable epidermis or evaporates into the atmosphere.',
-      '## 2. The 3:1:1 Equimolar Ratio & Lamellar Phases',
-      'Unlike the phospholipid-rich fluid membranes of viable internal human cells, the intercellular lipids of the stratum corneum contain virtually zero phospholipids. Through a tightly coordinated differentiation program inside epidermal lamellar bodies (Odland bodies), phospholipids are enzymatically converted into a specialized hydrophobic cocktail:',
-      '• **Ceramides (~50% by weight)**: Complex sphingolipids consisting of a sphingoid base linked to a fatty acid. Subtypes including Ceramide NP, Ceramide AP, and Ceramide EOP possess varying acyl chain lengths (up to 30-34 carbon atoms) capable of bridging adjacent lamellae.',
-      '• **Cholesterol (~25% by weight)**: A rigid planar sterol molecule that inserts between flexible ceramide chains, stabilizing membrane fluidity across a broad temperature range.',
-      '• **Free Fatty Acids (~15% by weight)**: Predominantly long-chain, straight, saturated fatty acids such as stearic (C18:0), palmitic (C16:0), and lignoceric (C24:0) acids.',
-      '> "Seminal studies at the University of California have repeatedly demonstrated that applying any single lipid component in isolation (e.g., pure squalane or pure ceramides alone) can actually delay endogenous barrier recovery. True accelerated repair demands an equimolar 3:1:1 or 1:1:1 physiological lipid ratio."',
-      'These three lipids self-assemble into two coexisting lamellar phases: a Long Periodicity Phase (LPP, ~13 nm repeat distance) and a Short Periodicity Phase (SPP, ~6 nm repeat distance). In healthy human skin, the hydrocarbon tails pack tightly into an "orthorhombic" crystalline gel lattice. This dense, crystalline arrangement presents a virtually impassable tortuous pathway for polar water molecules, restricting Transepidermal Water Loss (TEWL) to baseline healthy values (<10 g/m²/h).',
-      '## 3. Enzymatic Regulation & The pH 5.5 Acid Mantle',
-      'The assembly of this protective lipid mortar is not passive; it is strictly regulated by pH-dependent hydrolytic enzymes operating in the extracellular matrix. Healthy human stratum corneum maintains an acidic surface pH between 4.7 and 5.5—the historical "Acid Mantle."',
-      'Two paramount barrier-building enzymes—**beta-glucocerebrosidase** (which converts glucosylceramides into functional ceramides) and **acid sphingomyelinase**—possess narrow acidic pH optima around 4.5 to 5.0. When skin pH is preserved within this range, ceramide production proceeds efficiently.',
-      'Conversely, when the skin surface is shifted toward neutral or alkaline pH, a dangerous molecular switch occurs. Beta-glucocerebrosidase activity falls precipitously. Simultaneously, neutral serine proteases (such as kallikrein-related peptidases KLK5 and KLK7) become hyperactivated. These enzymes prematurely cleave the corneodesmosome protein rivets anchoring corneocytes together, triggering premature micro-flaking, visible redness, and desquamation failure.',
-      '## 4. Surfactant-Induced Lipid Dissolution',
-      'The primary cause of chronic barrier degradation in men is the daily use of alkaline bar soaps and high-active anionic surfactants (like sodium lauryl sulfate and saponified tallowates, with pH ranges between 9.0 and 10.5).',
-      'When an alkaline soap touches the skin, three simultaneous insults unfold:',
-      '1. **Lipid Extraction**: The surfactant micelles do not merely emulsify surface grime and sebum; they insert into the intercellular lamellae, solubilizing and extracting native cholesterol and ceramides into the rinse water.',
-      '2. **Keratin Swelling**: The alkaline pH drives electrostatic repulsion between adjacent keratin filaments inside corneocytes, causing them to swell, absorb excess water during cleansing, and then hyper-contract and dry out upon evaporation (the classic "post-wash tight face" sensation).',
-      '3. **Prolonged Alkaline Shift**: Normal skin buffering capacity requires between 4 and 8 hours to re-acidify following a single alkaline soap wash. If a man washes his face morning and evening with bar soap, his skin spends up to 16 hours every day in an enzyme-compromised alkaline state.',
-      '## 5. Therapeutic Principles of Stratum Corneum Repair',
-      'Reversing chronic barrier failure requires a targeted dermatological protocol focused on three clinical pillars:',
-      '• **Phase 1: Physiological Cleansing (pH 5.0–5.5)**: Discontinue all saponified bars. Adopt non-ionic, amphoteric, or amino-acid surfactants that demonstrate minimal protein-binding affinity (Zein score < 15 mg N/100mL).',
-      '• **Phase 2: Lamellar Replenishment (Multi-Lamellar Lipids)**: Apply biomimetic emulsions formulated with Ceramide NP, Ceramide AP, Ceramide EOP, Phytosphingosine, and plant-derived cholesterol in physiological ratios. These formulations integrate directly into damaged intercellular spaces, restoring the orthorhombic packing lattice within 48 to 72 hours.',
-      '• **Phase 3: Osmolyte & Humectant Support**: Supplement with multi-molecular weight Hyaluronic Acid, Glycerin, and Ectoin. Low-molecular weight fractions penetrate into the upper spinosum to stimulate filaggrin expression, while high-molecular weight humectants create an invisible breathable moisture reservoir atop the stratum corneum.'
+      '## 1. Why Neck Bumps Happen',
+      'Every razor pass shaves off tiny protective surface skin cells alongside your beard hair. When you press too hard or shave against the grain, the cut hair tip can snap back beneath the skin and curl inward, triggering red, tender razor bumps.',
+      '## 2. Three Habits That Fix Most Irritation',
+      '• **Shave After Your Shower**: Soft, hydrated hair cuts effortlessly without tugging at the follicle.',
+      '• **Go With the Grain on Your Neck**: Look in the mirror to check which direction neck hair grows (often sideways or upward) and glide the blade along that path.',
+      '• **Rinse Every Stroke**: Run the razor under warm water after every single pass so trapped hair and gel do not drag.',
+      '## 3. What to Put On Right After Shaving',
+      'Traditional stinging aftershaves are mostly rubbing alcohol and perfume—they burn because they dry out exposed skin. Instead, rinse with cool water, pat dry gently, and smooth on AEGIS AFTER to cool redness and restore moisture right away.',
+      '> "A great shave should feel calm and comfortable ten minutes later—never tight or stinging."'
     ],
     references: [
-      'Elias, P. M., & Feingold, K. R. (2006). "Skin Barrier." Taylor & Francis, New York.',
-      'Man, M. Q., et al. (2008). "Exogenous lipids influence permeation barrier recovery." Archives of Dermatological Research, 300(4), 183-190.',
-      'Ali, S. M., & Yosipovitch, G. (2013). "Skin pH: From basic science to basic skin care." Acta Dermato-Venereologica, 93(3), 261-267.',
-      'Bouwstra, J. A., & Ponec, M. (2006). "The skin barrier in healthy and diseased state." Biochimica et Biophysica Acta (BBA) - Biomembranes, 1758(12), 2080-2095.'
+      'Draelos, Z. D. — Post-Shave Recovery & Friction Mechanics.'
     ],
-    image: '/images/journal/art-circadian-dermatology-nocturnal-repair.jpg',
-    relatedProducts: ['aegis-repair', 'aegis-recover', 'aegis-wash'],
-    relatedIngredients: ['Ceramides', 'Cholesterol', 'Hyaluronic Acid']
+    image: journalPostShaveCareImg,
+    relatedProducts: ['aegis-after', 'aegis-repair'],
+    relatedIngredients: ['Panthenol', 'Centella Asiatica', 'Ceramides']
   },
   {
-    id: 'art-photobiology-cellular-senescence',
-    slug: 'photobiology-uv-radiation-cellular-senescence',
-    title: 'Photobiology and Cellular Senescence',
-    subtitle: 'UVA/UVB Photocarcinogenesis, High-Energy Visible Blue Light, and Advanced Photoprotection Chemistry',
-    category: 'SCIENCE',
-    readTime: '8 min read',
-    date: 'February 12, 2026',
-    author: 'Dr. Marcus Vance, MD & AEGIS Photobiology Board',
-    authorRole: 'Clinical Advisory Group in Photodermatology',
-    summary: 'A definitive scientific exploration into photon absorption, cyclobutane pyrimidine dimer (CPD) mutations, reactive oxygen species cascades, and why daily broad-spectrum photoprotection is the absolute cornerstone of preventative medicine.',
-    clinicalKeypoints: [
-      'UVA rays (320–400 nm) account for 95% of incident solar radiation and penetrate through clouds, glass, and into the deep reticular dermis with zero thermal warning.',
-      'Solar irradiation generates Matrix Metalloproteinases (MMP-1, MMP-3, MMP-9) that actively dissolve collagen and elastin matrices up to 72 hours after single-dose exposure.',
-      'Facial hair and stubble offer negligible photoprotection (UPF 1.5 to 3), leaving follicular skin vulnerable to localized actinic keratosis and cellular dysplasia.',
-      'Next-generation encapsulated organic filters combine zero white residue with robust photo-stability, eliminating compliance barriers for men.'
-    ],
-    tableOfContents: [
-      { id: 'sec-solar-spectrum', title: '1. The Solar Spectrum: UVB, UVA-I, UVA-II, and HEV Light' },
-      { id: 'sec-molecular-pathology', title: '2. Molecular Pathology: CPDs, ROS, and MMP-Mediated Elastosis' },
-      { id: 'sec-stubble-myth', title: '3. The Facial Stubble & Beard Fallacy' },
-      { id: 'sec-filter-chemistry', title: '4. Filter Chemistry: Mineral Dispersions vs Modern Organic Hybrids' },
-      { id: 'sec-compliance', title: '5. Overcoming Male Compliance Failures with Formulation Elegance' }
-    ],
-    content: [
-      '## 1. The Solar Spectrum: UVB, UVA-I, UVA-II, and HEV Light',
-      'The optical radiation reaching the Earth\'s surface encompasses a continuous electromagnetic spectrum from ultraviolet (290–400 nm) through visible light (400–700 nm) to infrared radiation (700–1000+ nm). In popular perception, sun exposure is evaluated purely through erythema—the visible sunburn response. This cognitive bias is scientifically hazardous.',
-      'Sunburn is overwhelmingly mediated by **UVB radiation (290–320 nm)**. UVB photons carry high quantal energy, which is directly absorbed by cellular DNA in the basal epidermis, producing signature cytosine-to-thymine transition mutations. However, UVB constitutes less than 5% of terrestrial ultraviolet radiation and is largely attenuated by commercial window glass and overcast cloud cover.',
-      'In contrast, **UVA radiation (320–400 nm)** accounts for more than 95% of terrestrial UV. It is subdivided into UVA-II (320–340 nm) and UVA-I (340–400 nm). Crucially, the atmosphere does not filter UVA efficiently: UVA photons penetrate unbroken through thick cloud cover, automobile side windows, and architectural glazing 365 days a year, at virtually identical intensities at 9:00 AM as at 2:00 PM.',
-      'Furthermore, UVA penetrates through the epidermis down into the reticular dermis, directly irradiating the vascular endothelium, dermal fibroblasts, and pericytes without producing the immediate burning sensation that prompts people to seek shade.',
-      '## 2. Molecular Pathology: CPDs, ROS, and MMP-Mediated Elastosis',
-      'The biological aftermath of UVA irradiation unfolds primarily through indirect photochemical mechanisms known as Type I and Type II photosensitized oxidation. Chromophores within human cells (such as riboflavin, porphyrins, and urocanic acid) absorb UVA photons and transfer excitation energy to ground-state molecular oxygen, generating **Reactive Oxygen Species (ROS)**—predominantly singlet oxygen (¹O₂), superoxide anion radicals (O₂•⁻), and hydrogen peroxide (H₂O₂).',
-      'This deluge of oxidative stress triggers a destructive molecular cascade:',
-      '• **Dark CPD Formation**: Research published in *Science* demonstrated that cyclobutane pyrimidine dimers (CPDs)—the primary DNA lesions responsible for skin cancer—continue to be synthesized in melanocytes for more than three hours *after* UV exposure has ceased, driven by chemiexcitation of melanin breakdown fragments.',
-      '• **MMP Gene Induction**: Oxidative stress activates cell-surface cytokine receptors (IL-1, TNF-alpha) which stimulate the AP-1 and NF-kB transcription factors. This commands dermal fibroblasts to synthesize and release **Matrix Metalloproteinases (MMP-1 interstitial collagenase, MMP-3 stromelysin, and MMP-9 gelatinase)**.',
-      '> "A single unprotected exposure to midday sunlight elevates dermal collagenase levels within hours. These enzymes actively digest collagen triple-helices and fragmented elastin for up to 48 to 72 hours thereafter, converting resilient dermis into amorphous, elastotic scar tissue."',
-      '• **Telomere Shortening & Cellular Senescence**: Chronic UV irradiation accelerates telomeric DNA erosion in proliferating keratinocytes, forcing cells into permanent replicative senescence. Senescent cells secrete the Senescence-Associated Secretory Phenotype (SASP)—a toxic cocktail of pro-inflammatory cytokines that degrades neighboring healthy tissue.',
-      '## 3. The Facial Stubble & Beard Fallacy',
-      'A dangerous misconception pervasive among men is that maintaining facial stubble, a five o\'clock shadow, or a trimmed beard eliminates the need for sunscreen over the lower third of the face.',
-      'In controlled spectrophotometric and ultraviolet transmission studies, the Ultraviolet Protection Factor (UPF) of a standard 2–5mm groomed beard ranges between a negligible **UPF 1.5 and UPF 3.0**. By comparison, the American Academy of Dermatology and World Health Organization establish a minimum protective threshold of UPF 30–50.',
-      'Because hair density is non-uniform and hairs grow obliquely, UVA photons bounce between individual cuticle shafts, easily reaching the underlying inter-follicular skin. Consequently, dermatological oncology clinics routinely diagnose actinic keratoses and basal cell carcinomas in the beard beds of men who mistakenly assumed their hair provided impenetrable shade.',
-      '## 4. Filter Chemistry: Mineral Dispersions vs Modern Organic Hybrids',
-      'To defend skin against this full-spectrum bombardment, sunscreen formulations utilize UV filter compounds classified into physical (inorganic) and chemical (organic) categories.',
-      '• **Inorganic Filters (Zinc Oxide, Titanium Dioxide)**: Mineral filters attenuate UV primarily by semiconductor band-gap absorption (95%) and physical scattering/reflection (5%). While inherently non-irritating and chemically inert, physical filters pose immense compliance challenges for men. To achieve broad-spectrum UVA-I attenuation with zinc oxide, high mass fractions (15-20%) are required. When suspended in a lotion, these micro-particles scatter visible light, creating a distinct chalky white cast that clings tenaciously to dark hair stubble and facial hair.',
-      '• **Legacy Organic Filters (Oxybenzone, Octinoxate, Avobenzone)**: First-generation organic filters were widely criticized for photolability (avobenzone degrades up to 50% within one hour of direct sunlight unless heavily stabilized) and skin irritation in active, sweating men.',
-      '• **Next-Generation Organic Hybrids (Tinosorb S, Uvinul A Plus, Tinosorb M)**: Approved throughout Europe, Australia, and Asia, modern large-molecular-weight hybrid filters represent a quantum leap in photobiology. Compounds like Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine (Tinosorb S) possess molecular weights exceeding 500 Daltons—meaning they are too large to penetrate through the stratum corneum into systemic circulation. They exhibit near-perfect photostability (>98% retention after 2 hours), broad-spectrum coverage spanning UVB through UVA-I (290–380 nm), and total optical transparency.',
-      '## 5. Overcoming Male Compliance Failures with Formulation Elegance',
-      'The greatest sunscreen formulation in the world possesses zero clinical efficacy if the patient refuses to apply it every morning. Behavioral surveys reveal that 84% of men who do not wear daily sunscreen cite sensory objections: "greasiness," "eye stinging during workouts," "shiny forehead," and "white marks in beard hair."',
-      'Eliminating these friction points requires specific engineering:',
-      '1. **Silica-Silylate Sebum Absorbers**: Integrating porous spherical silica beads that selectively capture excess lipid droplets on the skin surface throughout the day, preventing mid-day glare.',
-      '2. **Water-Gel Inversion Technology**: Formulating oil-in-water nano-emulsions that break immediately upon dermal friction, releasing a cool, aqueous surge that evaporates within 20 seconds, leaving a completely undetectable natural matte finish.',
-      '3. **Biochemical Cellular Stress Protectors (Ectoin)**: Fortifying the formulation with 1.0% Ectoin—a natural extremolyte cyclic amino acid derivative. Ectoin forms tight, highly structured hydration shells around cellular membranes and proteins, shielding cell structures against UV-induced protein carbonylation and heat shock even during intense outdoor physical exertion.'
-    ],
-    references: [
-      'Premi, S., et al. (2015). "Chemiexcitation of melanin derivatives induces DNA photoproducts long after UV exposure." Science, 347(6224), 842-847.',
-      'Fisher, G. J., et al. (1996). "Molecular basis of sun-induced premature skin ageing and plastics." Nature, 379(6563), 335-339.',
-      'Parisi, A. V., et al. (2012). "Dosimetric investigation of the solar erythemal ultraviolet radiation protection provided by beards and moustaches." Radiation Protection Dosimetry, 150(3), 278-282.',
-      'Bünger, J., et al. (2001). "Ectoine: an effective natural substance to prevent UVA-induced premature photoaging." Skin Pharmacology and Physiology, 14(3), 161-170.'
-    ],
-    image: '/images/journal/art-photobiology-cellular-senescence.jpg',
-    relatedProducts: ['aegis-shield', 'aegis-shield-matte', 'aegis-starter-bundle'],
-    relatedIngredients: ['Ectoin', 'Uvinul A Plus', 'Tinosorb S']
-  },
-  {
-    id: 'art-follicular-dysbiosis-sebum',
-    slug: 'follicular-dysbiosis-sebum-chemistry-acne-pathophysiology',
-    title: 'Follicular Dysbiosis and Sebum Chemistry',
-    subtitle: 'Cutibacterium acnes Phylotypes, Squalene Peroxidation, and Targeted Chemical Exfoliation Mechanics',
+    id: 'art-control-midday-shine-and-blackheads',
+    slug: 'control-midday-shine-and-clogged-pores',
+    title: 'How to Fix Midday Shine and Stubborn Blackheads',
+    subtitle: 'Why scrubbing harder backfires—and how salicylic acid plus niacinamide clear pores gently',
     category: 'INGREDIENTS',
-    readTime: '7 min read',
-    date: 'January 28, 2026',
-    author: 'AEGIS Research Lab & Clinical Dermatology Board',
-    authorRole: 'Formulation and Biomolecular Research',
-    summary: 'A deep clinical investigation into the biochemical genesis of adult male acne, pore congestion, and inflammatory papules. Deconstructing the exact mechanistic contrasts between BHA (Salicylic Acid), AHA, and Niacinamide.',
+    readTime: '4 min read',
+    date: 'February 18, 2026',
+    author: 'Sagar · Delhi',
+    authorRole: 'Formulation Lab Lead',
+    summary:
+      'When your forehead gets shiny by 2 PM, harsh scrubs and strong foaming soaps actually push your skin to pump out even more oil. Here is how to balance shine calmly.',
     clinicalKeypoints: [
-      'Adult male acne is not caused by simple dirt or poor hygiene; it is an inflammatory condition driven by follicular hyperkeratinization and sebum lipid dysbiosis.',
-      'Salicylic Acid (BHA) is lipophilic, allowing it to penetrate through sebum directly into the infundibulum of the hair follicle, whereas water-soluble AHAs operate only on the surface.',
-      'Niacinamide (Vitamin B3) decreases the excretion rate of sebum while concurrently boosting epidermal ceramide synthesis, resolving the root cause of chronic congestion.',
-      'Over-cleansing strips the skin and triggers compensatory sebum production; modern targeted protocols rely on chemical dissolution rather than abrasive physical scrubbing.'
+      'Washing more than twice a day strips your skin and triggers rebound oiliness.',
+      'Salicylic Acid (BHA) dissolves oil trapped inside pores without gritty walnut scrubs.',
+      'Niacinamide helps regulate oil production while keeping skin calm and even-toned.',
+      'Oily skin still needs lightweight, oil-free hydration so it stops overproducing sebum.'
     ],
     tableOfContents: [
-      { id: 'sec-pathophysiology', title: '1. The Four Interconnected Pillars of Acne Genesis' },
-      { id: 'sec-sebum-oxidation', title: '2. Squalene Peroxidation & Inflammatory Mediators' },
-      { id: 'sec-microbiome', title: '3. Cutibacterium acnes: Commensal vs Pathogenic Phylotypes' },
-      { id: 'sec-bha-vs-aha', title: '4. Exfoliation Mechanics: Salicylic Acid (BHA) vs Alpha Hydroxy Acids (AHA)' },
-      { id: 'sec-niacinamide', title: '5. The Dual Regulatory Power of Niacinamide (Vitamin B3)' }
+      { id: 'sec-scrub-trap', title: '1. Why Harsh Face Scrubs Backfire' },
+      { id: 'sec-bha-niacinamide', title: '2. Salicylic Acid + Niacinamide Explained Simply' },
+      { id: 'sec-moisturize', title: '3. Yes, Oily Skin Still Needs Moisture' }
     ],
     content: [
-      '## 1. The Four Interconnected Pillars of Acne Genesis',
-      'Acne vulgaris is frequently mischaracterized as an adolescent cosmetic inconvenience that resolves spontaneously with maturity. In clinical reality, adult male acne—manifesting as stubborn perioral papules, mandibular jawline cysts, and comedones across the T-zone—is a chronic inflammatory disorder of the pilosebaceous unit with distinct biomolecular triggers.',
-      'The pathogenesis of adult follicular occlusion rests on four interconnected biological abnormalities:',
-      '1. **Androgen-Driven Seborrhea**: Systemic testosterone and locally produced dihydrotestosterone (DHT) stimulate the enlargement of sebocytes, maximizing sebum flow rate.',
-      '2. **Follicular Hyperkeratinization**: Keratinocytes lining the upper infundibular channel of the follicle fail to detach cleanly through normal desquamation. Instead, they adhere together in dense cohesive clumps, forming a microscopic plug (the microcomedone).',
-      '3. **Microbiome Imbalance (Cutibacterium acnes Dysbiosis)**: The anaerobic environment within the plugged follicle permits selective proliferation of virulent C. acnes phylotypes.',
-      '4. **Innate Immune Activation**: Release of chemokines, neutrophil infiltration, and rupture of the follicular epithelium into the surrounding dermis, generating visible erythematous nodules and inflammatory papules.',
-      '## 2. Squalene Peroxidation & Inflammatory Mediators',
-      'A pivotal discovery in dermatological lipidomics over the past decade is that the *quality and chemical composition* of sebum is just as decisive as the *quantity* of sebum produced.',
-      'Normal human sebum contains approximately 12% squalene, a branched triterpenic hydrocarbon with six non-conjugated double bonds. Because of these unsaturated bonds, squalene acts as a preferential target for environmental oxidative stress (solar UVA radiation, cigarette smoke, and atmospheric ozone).',
-      '> "When squalene undergoes photo-peroxidation, it transforms into squalene monohydroperoxide (SQOOH). SQOOH is biologically aggressive: it directly upregulates pro-inflammatory cytokines, stimulates hyperkeratinization within the follicular canal, and triggers toll-like receptor 2 (TLR-2) activation on surrounding dendritic cells."',
-      'This explains why men who work in outdoor or urban industrial environments frequently suffer sudden breakouts despite rigorous washing: environmental oxidation of their own surface lipids is actively creating comedogenic compounds directly atop their skin.',
-      '## 3. Cutibacterium acnes: Commensal vs Pathogenic Phylotypes',
-      'The traditional assumption that all *Cutibacterium acnes* bacteria are inherently bad is medically obsolete. Metagenomic sequencing has revealed that *C. acnes* comprises multiple distinct genetic lineages (phylotypes: IA1, IA2, IB, IC, II, and III).',
-      'Certain phylotypes (such as clade II and ribotype 6) are protective commensals that produce bacteriocins to repel invading pathogens and synthesize short-chain fatty acids (propionic acid) that maintain the healthy acidic pH of the skin mantle.',
-      'In contrast, individuals suffering from inflammatory acne exhibit an over-representation of phylotype IA1 (ribotype 4 and 5). These virulent strains express elevated levels of Christie-Atkins-Munch-Petersen (CAMP) factor, hyaluronate lyase, and lipases that cleave neutral sebum triglycerides into irritating free fatty acids, inciting severe local tissue damage.',
-      'Consequently, the clinical goal of modern acne management is never total sterilization—which triggers antimicrobial resistance and severe barrier dermatitis—but rather modulating the follicular microenvironment so commensal strains thrive while virulent overgrowth is curtailed.',
-      '## 4. Exfoliation Mechanics: Salicylic Acid (BHA) vs Alpha Hydroxy Acids (AHA)',
-      'When addressing follicular congestion, the chemical structure of the exfoliating agent determines its anatomical site of action.',
-      '• **Alpha Hydroxy Acids (Glycolic Acid, Lactic Acid, Mandelic Acid)**: AHAs are water-soluble carboxylic acids with a hydroxyl group on the alpha carbon. Because they are strictly hydrophilic, AHAs cannot penetrate through the hydrophobic sebum plugs filling a pore. They operate exclusively on the surface stratum corneum by chelating calcium ions from corneodesmosomes, smoothing rough surface texture and accelerating epidermal renewal. While excellent for post-inflammatory hyperpigmentation (PIH), AHAs cannot clear clogged pores internally.',
-      '• **Beta Hydroxy Acid (Salicylic Acid)**: Salicylic acid is an ortho-hydroxybenzoic acid derived from salicin. The presence of the aromatic benzene ring renders the molecule strongly **lipophilic (oil-soluble)**. Upon application, salicylic acid effortlessly dissolves into and traverses the sebum-filled infundibulum, penetrating deep inside the pore to sever desmosomal bonds between impacted follicular corneocytes.',
-      'Furthermore, because salicylic acid is structurally related to acetylsalicylic acid (aspirin), it retains intrinsic anti-inflammatory properties, downregulating COX-2 prostaglandin synthesis and subduing redness at the very site of follicular irritation.',
-      '## 5. The Dual Regulatory Power of Niacinamide (Vitamin B3)',
-      'While Salicylic Acid physically clears existing impactions, **Niacinamide (Nicotinamide)** addresses the underlying biochemical defect.',
-      'Niacinamide is the physiological precursor to nicotinamide adenine dinucleotide (NAD+/NADH) and its phosphorylated form (NADP+/NADPH)—the fundamental coenzymes powering cellular redox metabolism in human cells.',
-      'In clinical dermatology trials, topical application of 2% to 5% Niacinamide yields two profound, distinct benefits:',
-      '1. **Sebum Lipogenesis Downregulation**: Niacinamide inhibits the activity of key lipogenic enzymes inside sebocytes, producing a statistically significant reduction in casual sebum excretion rate (SER) within 2 to 4 weeks of consistent use.',
-      '2. **Endogenous Ceramide Synthesis**: In direct contrast to harsh retinoids and drying benzoyl peroxide washes that strip the barrier, Niacinamide stimulates the synthesis of glucosylceramides and sphingomyelin in human keratinocytes, upregulating native barrier lipids by up to 50%.',
-      'By pairing targeted lipophilic Salicylic Acid with restorative Niacinamide, an evidence-based formulation clears current impactions while simultaneously rebuilding barrier resilience against future dysbiosis.'
+      '## 1. Why Harsh Face Scrubs Backfire',
+      'Gritty face scrubs and squeaky-clean bar soaps feel satisfying for twenty minutes, then your skin panics. Stripped of surface moisture, oil glands work overtime and your nose looks twice as shiny by afternoon.',
+      '## 2. Salicylic Acid + Niacinamide Explained Simply',
+      'Instead of scraping the surface, two proven everyday ingredients clear pores from the inside:',
+      '• **Salicylic Acid (BHA)**: Mixes smoothly with oil so it slips right inside clogged pores and loosens stubborn blackheads gently.',
+      '• **Niacinamide (Vitamin B3)**: Signals oil glands to calm down and strengthens the skin surface so pores look tighter over time.',
+      '## 3. Yes, Oily Skin Still Needs Moisture',
+      'Skipping moisturizer leaves skin thirsty, which drives more shine. Stick to a fast-absorbing water gel like AEGIS HYDRA or matte fluid SPF so skin stays comfortable and shine-free.',
+      '> "Clear skin comes from calm balance—never from scrubbing your face raw."'
     ],
     references: [
-      'Zouboulis, C. C., et al. (2014). "Frontiers in sebaceous gland biology and pathology." Experimental Dermatology, 23(11), 812-817.',
-      'Saint-Léger, D., et al. (1986). "Role of squalene peroxides in acneigenesis." British Journal of Dermatology, 114(5), 535-542.',
-      'Fitz-Gibbon, S., et al. (2013). "Propionibacterium acnes strain populations in the human skin microbiome associated with acne." Journal of Investigative Dermatology, 133(9), 2152-2160.',
-      'Draelos, Z. D., et al. (2006). "The effect of 2% niacinamide on facial sebum production." Journal of Cosmetic and Laser Therapy, 8(2), 96-101.'
+      'Draelos, Z. D. — Topical Niacinamide & Sebum Balance Study.'
     ],
-    image: '/images/journal/art-follicular-dysbiosis-sebum.jpg',
-    relatedProducts: ['aegis-clear', 'aegis-wash', 'aegis-hydra'],
+    image: journalSebumPoresImg,
+    relatedProducts: ['aegis-clear', 'aegis-purify', 'aegis-clear-routine'],
     relatedIngredients: ['Salicylic Acid (BHA)', 'Niacinamide', 'Zinc PCA']
   },
   {
-    id: 'art-circadian-dermatology-nocturnal-repair',
-    slug: 'circadian-dermatology-nocturnal-cellular-repair',
-    title: 'Circadian Dermatology: Chronobiology of Nocturnal Tissue Regeneration',
-    subtitle: 'Diurnal Clock Genes, Vasodilation Kinetics, and Optimizing the Evening Protocol Window',
-    category: 'SCIENCE',
-    readTime: '6 min read',
-    date: 'January 14, 2026',
-    author: 'Arifa Naved',
-    authorRole: 'Head of Formulation Chemistry & Chronobiology Research',
-    summary: 'How endogenous 24-hour molecular clocks control epidermal cell division, trans-epidermal water loss, dermal micro-circulation, and the biological necessity of nocturnal barrier repair.',
+    id: 'art-why-skin-feels-tight-after-showering',
+    slug: 'why-skin-feels-tight-after-showering',
+    title: 'Why Your Face Feels Tight Right After a Shower',
+    subtitle: 'What causes dry, flaky patches—and the 60-second rule to keep hydration locked in',
+    category: 'DAILY HABITS',
+    readTime: '3 min read',
+    date: 'February 04, 2026',
+    author: 'AEGIS Skincare Team',
+    authorRole: 'Daily Skin Care Guide',
+    summary:
+      'That tight, itchy feeling ten minutes after drying off means hot water and harsh soap washed away your natural moisture seal. Three tiny shower tweaks fix it fast.',
     clinicalKeypoints: [
-      'Keratinocytes and dermal fibroblasts contain autonomous peripheral circadian clocks governed by CLOCK and BMAL1 transcriptional feedback loops.',
-      'Epidermal stem cell proliferation and DNA excision repair enzymes peak between 11:00 PM and 4:00 AM, while daytime hours are reserved for antioxidant defense.',
-      'Cutaneous blood flow and skin surface temperature increase significantly at night, driving elevated transepidermal water loss that must be counterbalanced.',
-      'Evening skincare protocols should focus on cellular rebuilding, multi-weight hydration, and barrier lipid replenishment rather than aggressive daytime filters.'
+      'Hot shower spray melts away protective skin oils and leaves cheeks flaky.',
+      'Always wash your face at the sink with lukewarm water—not under steaming shower pressure.',
+      'Follow the 60-second rule: apply moisturizer while skin is slightly damp.',
+      'Ceramide-rich formulas rebuild your natural moisture seal so skin stays soft all day.'
     ],
     tableOfContents: [
-      { id: 'sec-circadian-clock', title: '1. Peripheral Molecular Clocks in Cutaneous Tissue' },
-      { id: 'sec-diurnal-rhythms', title: '2. Diurnal Fluctuations in TEWL, Blood Flow, and Skin pH' },
-      { id: 'sec-nocturnal-dna-repair', title: '3. Nocturnal DNA Excision Repair & Cellular Mitosis' },
-      { id: 'sec-post-shave-window', title: '4. The Evening Window for Shave Traumatized Skin' },
-      { id: 'sec-nocturnal-routine', title: '5. Formulating the Optimal Nighttime Recovery Ritual' }
+      { id: 'sec-shower-mistake', title: '1. The Common Shower Mistake' },
+      { id: 'sec-sixty-second', title: '2. The 60-Second Hydration Rule' },
+      { id: 'sec-ceramides', title: '3. Why Ceramides Work Better Than Heavy Grease' }
     ],
     content: [
-      '## 1. Peripheral Molecular Clocks in Cutaneous Tissue',
-      'The human body does not operate as a static biochemical vessel; it functions as a highly rhythmic, dynamically scheduled biological machine synchronized by the 24-hour solar cycle. While the master circadian pacemaker resides in the suprachiasmatic nucleus (SCN) of the hypothalamus, landmark discoveries in chronobiology have revealed that virtually every peripheral organ—including human skin—possesses its own autonomous molecular clocks.',
-      'Inside epidermal keratinocytes, dermal fibroblasts, melanocytes, and sebocytes, an intricate transcriptional-translational autoregulatory feedback loop drives cyclical gene expression. The core heterodimeric transcription factors **CLOCK** and **BMAL1** bind to E-box promoter elements, activating the transcription of the *Period* (*PER1, PER2, PER3*) and *Cryptochrome* (*CRY1, CRY2*) genes.',
-      'As PER and CRY proteins accumulate in the cytoplasm, they form complexes that translocate back into the nucleus, inhibiting their own CLOCK:BMAL1-mediated transcription. This cellular oscillation takes precisely 24 hours to complete, programming distinct biological tasks for day versus night.',
-      '## 2. Diurnal Fluctuations in TEWL, Blood Flow, and Skin pH',
-      'Because of this genetic scheduling, skin physiology at 3:00 AM is radically different from skin physiology at 2:00 PM:',
-      '• **Barrier Permeability & TEWL**: Transepidermal Water Loss exhibits a pronounced circadian rhythm. Multiple evaporimetry trials demonstrate that TEWL is lowest in the early morning and reaches its highest peak between 10:00 PM and 2:00 AM. Simultaneously, the production of intercellular barrier lipids is temporarily reduced as cells allocate energy toward mitosis.',
-      '• **Cutaneous Micro-Circulation**: Subcutaneous capillary blood flow and skin surface temperature rise significantly in the evening, driven by circadian vasodilation intended to facilitate core body cooling for sleep onset.',
-      '> "The combination of elevated skin temperature, increased blood flow, and loosened intercellular junctions makes nighttime the period of maximum topical ingredient absorption—but also the period of maximum moisture vulnerability."',
-      '• **Skin Acidity**: Stratum corneum pH is slightly higher (less acidic) at night compared to daytime, subtly altering the kinetic activity of surface enzymes.',
-      '## 3. Nocturnal DNA Excision Repair & Cellular Mitosis',
-      'Why did evolution engineer skin to become more permeable and vulnerable at night? The answer lies in resource allocation between protection and repair.',
-      'During daylight hours, cutaneous cells are bombarded by ultraviolet photons, particulate pollution, and temperature swings. The skin\'s daytime transcriptional profile is heavily tilted toward **antioxidant defense**: upregulating superoxide dismutase, catalase, and glutathione peroxidase to neutralize reactive oxygen species before they mutate genomic DNA.',
-      'At night, when environmental photon exposure drops to zero, the skin switches gears from defense to **cellular regeneration and repair**:',
-      '1. **Peak Mitotic Index**: Basal keratinocyte stem cell division reaches its highest rate around midnight. This rapid cellular proliferation generates new daughter cells destined to ascend through the stratum spinosum and granulosum to replenish the barrier.',
-      '2. **Nucleotide Excision Repair (NER)**: The transcription of xeroderma pigmentosum group A (XPA)—a critical rate-limiting enzyme in repairing UV-induced cyclobutane pyrimidine dimers—peaks under circadian control during sleep cycles. Cellular machinery combs through nuclear DNA, excising mutated segments and stitching in pristine nucleotide sequences.',
-      '## 4. The Evening Window for Shave Traumatized Skin',
-      'For men who shave daily or alternate days, the evening represents an indispensable therapeutic window. Throughout the workday, facial skin exposed to mechanical razor trauma was forced to contend with environmental dust, exhaust particulate matter, and solar UV radiation.',
-      'If a man goes to bed with an uncleansed face coated in oxidized sebum and urban grime, the combination of elevated nocturnal blood flow and increased barrier permeability allows particulate micro-pollutants direct access to the viable epidermis, triggering nocturnal inflammatory flares and peripilary itching.',
-      'Conversely, an evening cleansing ritual with a non-stripping pH 5.5 cleanser removes this pro-inflammatory burden, clearing the physiological runway for uninterrupted nocturnal cellular repair.',
-      '## 5. Formulating the Optimal Nighttime Recovery Ritual',
-      'Aligning your skincare regimen with circadian biology requires strategic formulation choices:',
-      '• **Omit Daytime Defense Actives**: Sunscreen filters and high-percentage daytime mattifying silica have zero clinical utility while sleeping and needlessly burden the skin during repair hours.',
-      '• **Prioritize Biomimetic Lamellar Lipids**: Because TEWL peaks between 11:00 PM and 4:00 AM, the skin requires an emollient lipid shield that prevents nocturnal water evaporation while matching the stratum corneum\'s natural 3:1:1 lipid stoichiometry.',
-      '• **Deliver Moisture-Drawing Humectants (Multi-Molecular Hyaluronic Acid & Glycerin)**: As cutaneous blood flow warms the dermal bed, water evaporates rapidly from the viable layers. Multi-weight humectants act as intra-cellular moisture reservoirs, binding up to 1,000 times their molecular weight in water to ensure proliferating basal keratinocytes remain fully hydrated throughout mitosis.'
+      '## 1. The Common Shower Mistake',
+      'Most guys wash their face in a steaming-hot shower using the same soap or shampoo foam they use on their hair. High heat plus strong soap washes away the thin natural oils keeping your face supple, leaving skin tight and flaky once you step out.',
+      '## 2. The 60-Second Hydration Rule',
+      'Keep water lukewarm when washing your face, pat gently with a clean towel, and apply moisturizer within 60 seconds while your face still feels slightly cool and damp. This traps surface water inside instead of letting dry air pull it out.',
+      '## 3. Why Ceramides Work Better Than Heavy Grease',
+      'Heavy petroleum creams sit like wax on your skin. Formulas with natural ceramides—like AEGIS REPAIR—rebuild your skin’s own moisture seal without clogging pores or feeling sticky.',
+      '> "Lower the water temperature slightly and moisturize while damp—two small changes that fix dryness fast."'
     ],
     references: [
-      'Geyfman, M., et al. (2012). "Brain and muscle Arnt-like protein-1 (BMAL1) controls circadian clock in skin." Journal of Biological Chemistry, 287(20), 16306-16315.',
-      'Yosipovitch, G., et al. (1998). "Time-dependent variations of the skin barrier function in humans: transepidermal water loss, stratum corneum hydration, skin surface pH, and skin temperature." Journal of Investigative Dermatology, 110(1), 20-23.',
-      'Matsui, M. S., et al. (2016). "Biological rhythms in the skin." International Journal of Molecular Sciences, 17(6), 801.',
-      'Perez-Sanchez, A., et al. (2018). "Nutritional photoprotection and circadian rhythms in cutaneous biology." Photochemical & Photobiological Sciences, 17(12), 1914-1925.'
+      'AEGIS Barrier Hydration Guide · Everyday Moisture Retention.'
     ],
-    image: '/images/journal/art-skin-barrier-tewl.jpg',
-    relatedProducts: ['aegis-repair', 'aegis-recover', 'aegis-wash'],
+    image: journalHydrationShowerImg,
+    relatedProducts: ['aegis-wash', 'aegis-repair', 'aegis-hydra'],
+    relatedIngredients: ['Ceramides', 'Hyaluronic Acid']
+  },
+  {
+    id: 'art-night-reset-skin-recovery',
+    slug: 'two-step-night-reset-for-better-skin',
+    title: 'The Two-Step Night Reset While You Sleep',
+    subtitle: 'How 60 seconds before bed clears away city grime, sweat, and sunscreen so skin wakes up fresh',
+    category: 'DAILY HABITS',
+    readTime: '3 min read',
+    date: 'January 22, 2026',
+    author: 'Dr. Marcus Vance, MD',
+    authorRole: 'Dermatology Advisor',
+    summary:
+      'Your skin repairs itself overnight while you sleep—unless leftover sunscreen, workout sweat, and street dust sit on your face all night.',
+    clinicalKeypoints: [
+      'Sleeping without washing your face traps daytime dust, oil, and sunscreen inside pores.',
+      'You never need sunscreen or mattifying powders at night—keep evenings simple.',
+      'Swap pillowcases every 3–4 days to cut down on mysterious cheek breakouts.',
+      'Two quick steps before bed—cleanse and hydrate—give your skin room to recover.'
+    ],
+    tableOfContents: [
+      { id: 'sec-why-night', title: '1. Why Night Washing Matters Most' },
+      { id: 'sec-two-steps', title: '2. Cleanse + Rebuild in 60 Seconds' },
+      { id: 'sec-pillowcase', title: '3. One Bedroom Habit That Helps Immediately' }
+    ],
+    content: [
+      '## 1. Why Night Washing Matters Most',
+      'Even if you skip washing in the morning, never skip at night. Throughout the day, car exhaust, gym sweat, and sunscreen build up across your forehead and cheeks. At night, skin naturally warms up and renews itself—if grime stays on top, breakouts follow.',
+      '## 2. Cleanse + Rebuild in 60 Seconds',
+      '• **30 Seconds — Wash the Day Off**: Use one pump of AEGIS WASH or AEGIS PURIFY to lift dirt and SPF cleanly without leaving skin dry.',
+      '• **30 Seconds — Lock In Overnight Recovery**: Smooth a thin layer of AEGIS HYDRA or AEGIS RECOVER over damp skin so you wake up looking rested instead of dull or tight.',
+      '## 3. One Bedroom Habit That Helps Immediately',
+      'Swap your pillowcase every three to four days. Hair oil, sweat, and dead skin build up on cotton fabric quickly and press right back into your cheeks for eight hours every night.',
+      '> "Sixty seconds before bed does more for clear, even skin than any morning quick fix."'
+    ],
+    references: [
+      'Yosipovitch, G. — Overnight Skin Recovery & Moisture Balance.'
+    ],
+    image: journalNightResetImg,
+    relatedProducts: ['aegis-wash', 'aegis-recover', 'aegis-hydra'],
     relatedIngredients: ['Ceramides', 'Centella Asiatica', 'Hyaluronic Acid']
   },
   {
-    id: 'art-minimalist-dermatology-protocols',
-    slug: 'architecture-of-minimalist-dermatology-high-efficacy-protocols',
-    title: 'The Architecture of Minimalist Dermatology',
-    subtitle: 'Overcoming Formulation Clashing, Barrier Exhaustion, and Structuring an Evidence-Based 3-Minute Protocol',
-    category: 'ROUTINES',
-    readTime: '6 min read',
-    date: 'March 02, 2026',
-    author: 'AEGIS Editorial & Clinical Practice Team',
-    authorRole: 'Clinical Protocols & Evidence-Based Formulations',
-    summary: 'Why the commercial trend of multi-step 10-layer routines frequently produces contact dermatitis and barrier failure in men. The biochemical principles of active ingredient compatibility, pH segregation, and maximizing clinical outcomes through radical discipline.',
+    id: 'art-post-workout-sweat-breakouts',
+    slug: 'post-workout-sweat-and-gym-breakouts',
+    title: 'What to Do Right After the Gym So Sweat Doesn’t Cause Breakouts',
+    subtitle: 'How salt, friction, and damp gym towels trap bacteria inside pores—and the 45-second locker room reset',
+    category: 'DAILY HABITS',
+    readTime: '3 min read',
+    date: 'January 14, 2026',
+    author: 'AEGIS Grooming Lab',
+    authorRole: 'Active Lifestyle Skin Guide',
+    summary:
+      'Clean sweat alone rarely clogs pores, but letting dried salt, gym bench oil, and sunscreen sit on warm skin for an hour triggers forehead and back breakouts fast.',
     clinicalKeypoints: [
-      'Layering multiple overlapping cosmetic products creates formulation chaos: emulsifiers disrupt prior films, active molecules compete for cellular receptors, and solvent pH divergences destabilize actives.',
-      'Contact dermatitis risk multiplies exponentially with every additional product introduced due to preservative loads, fragrance allergens, and penetration enhancers.',
-      'Skin requires only three non-negotiable biological interventions: physiological cleansing, targeted active replenishment, and broad-spectrum photoprotection.',
-      'The highest dermatological return-on-investment comes from 100% daily compliance over 60–90 days, which is statistically impossible with high-friction 10-step rituals.'
+      'Rinse sweat with cool or lukewarm water within 15 minutes of finishing your set.',
+      'Never wipe your face with the same damp cotton towel that touched weight benches or yoga mats.',
+      'Use an oil-soluble salicylic acid wash on sweat-prone T-zones, chest, and shoulders.',
+      'Reapply lightweight non-comedogenic hydration and SPF before stepping back outside.'
     ],
     tableOfContents: [
-      { id: 'sec-ten-step-myth', title: '1. The Deconstruction of the 10-Step Regimen' },
-      { id: 'sec-formulation-clashing', title: '2. Biochemical Formulation Clashing: pH, Emulsifiers, & Saturation' },
-      { id: 'sec-preservative-burden', title: '3. Cumulative Preservative Load and Barrier Irritation' },
-      { id: 'sec-three-step-architecture', title: '4. The Definitive 3-Step Clinical Architecture' },
-      { id: 'sec-compliance-efficacy', title: '5. The Mathematics of Habit Adherence & Clinical ROI' }
+      { id: 'sec-gym-triggers', title: '1. Why Sweat Leads to Forehead Breakouts' },
+      { id: 'sec-towel-rule', title: '2. The Separate Face Towel Rule' },
+      { id: 'sec-45-second-reset', title: '3. The 45-Second Locker Room Reset' }
     ],
     content: [
-      '## 1. The Deconstruction of the 10-Step Regimen',
-      'Over the past decade, consumer cosmetic marketing witnessed the meteoric rise of the multi-step Korean beauty routine, encouraging individuals to layer toners, essences, ampoules, emulsions, sheet masks, eye creams, sleeping packs, and spot treatments in an elaborate twice-daily ceremony.',
-      'While such regimens generated monumental retail revenues, dermatological clinics noticed an alarming parallel trend: a massive surge in patients presenting with **"cosmetic intolerance syndrome"**—manifesting as chronic perioral dermatitis, diffuse facial flushing, stinging upon water contact, and micro-cystic eruptions.',
-      'When patients brought in their bathroom cabinets, the root cause became obvious: the skin was not diseased; it was biologically overwhelmed. The stratum corneum was suffering from chronic barrier exhaustion induced by the relentless application of dozens of conflicting chemicals, penetration enhancers, and emulsifiers.',
-      '## 2. Biochemical Formulation Clashing: pH, Emulsifiers, & Saturation',
-      'Topical cosmetic products are not inert puzzle pieces that snap cleanly together; they are complex chemical solutions governed by thermodynamics, equilibrium constants, and ionic charges.',
-      'When an individual layers 4 or 5 separate serums and creams on their face within 60 seconds, several catastrophic chemical clashes occur:',
-      '• **pH Neutralization and Inactivation**: Certain gold-standard dermatological actives require strict acidic pH levels to function. For example, L-Ascorbic Acid (pure Vitamin C) must be formulated at pH 3.0 to 3.5 to pass through the lipid barrier in non-ionized form. If immediately overlaid with a soothing peptide serum buffered at pH 6.5, the ambient pH rises instantly, ionizing the ascorbic acid and preventing intracellular transport.',
-      '• **Emulsifier Washout Effect**: Emulsifiers are surface-active molecules that stabilize oil-in-water or water-in-oil creams. When you layer Cream B over Serum A, the emulsifiers in Cream B interact with the lipids in Serum A and the native ceramides of your own skin. Upon the next wash, these residual emulsifiers bind to stratum corneum lipids and wash them down the drain—a phenomenon known as emulsifier wash-out.',
-      '> "Active ingredient efficacy does not scale linearly with product quantity. Applying three separate 10% serums does not give you 30% efficacy; it gives you receptor competition, formulation precipitation, and severe contact dermatitis."',
-      '• **Thermodynamic Partition Coefficient Saturation**: The stratum corneum has a finite rate of flux (governed by Fick\'s First Law of Diffusion). Overwhelming the surface with excessive solvent volumes causes active molecules to precipitate out as microscopic crystals on the skin surface rather than penetrating into the viable epidermis.',
-      '## 3. Cumulative Preservative Load and Barrier Irritation',
-      'Every aqueous cosmetic formulation requires broad-spectrum antimicrobial preservatives (such as phenoxyethanol, ethylhexylglycerin, sodium benzoate, or benzyl alcohol) to prevent bacterial and fungal contamination.',
-      'In a single, well-formulated product, the preservative concentration is rigorously calibrated to be non-irritating (typically <0.5–1.0%). However, if an individual layers six or seven water-based products every morning and evening, the **cumulative preservative burden** on the skin multiplies by 600%.',
-      'Over weeks of repeated exposure, these preservatives can deplete the commensal microflora of the facial microbiome, destabilizing the skin\'s natural antimicrobial peptide defenses and triggering subclinical irritant contact dermatitis.',
-      '## 4. The Definitive 3-Step Clinical Architecture',
-      'Cutting through marketing noise requires distilling skincare down to its fundamental, non-negotiable biological necessities. From a dermatological standpoint, male facial skin requires exactly three actions daily:',
-      '• **Action 1: Non-Stripping Purification (WASH)**',
-      'The objective is singular: remove accumulated airborne particulate pollution, oxidized sebum, and nighttime sweat without extracting intercellular ceramides. This requires an amino-acid based cleanser strictly buffered to pH 5.5, free of abrasive micro-beads and stripping sulfates. 30 seconds, morning and evening.',
-      '• **Action 2: Targeted Multi-Functional Hydration & Barrier Repair (HYDRA / REPAIR)**',
-      'Rather than using three separate bottles for brightening, hydration, and pore care, modern formulation chemistry allows multi-functional actives to coexist in an optimized single delivery vehicle. A high-performance formula pairs multi-molecular Hyaluronic Acid (hydration) with 3% to 5% Niacinamide (sebum balance and barrier lipid stimulation) and biomimetic ceramides. 30 seconds.',
-      '• **Action 3: Broad-Spectrum Photoprotection (SHIELD SPF 50+)**',
-      'The definitive preventative shield. Broad-spectrum SPF 50 with high UVA-PF (PA++++), formulated in a 100% invisible vehicle that leaves zero residue in stubble or facial hair. 30 seconds, every morning.',
-      '## 5. The Mathematics of Habit Adherence & Clinical ROI',
-      'In pharmacology and medicine, the most potent drug has zero therapeutic value if the patient fails to take it. The same behavioral law governs dermatological health.',
-      'Behavioral psychology research demonstrates that human habit compliance decays exponentially as routine complexity increases. A routine requiring 8 products, 15 minutes, and intricate waiting periods suffers an 80% abandonment rate within 30 days.',
-      'Conversely, a disciplined **3-step protocol requiring under 3 minutes daily** achieves >90% adherence at 90 days. Because cellular turnover in male skin requires 28 to 40 days, consistent daily execution of a simple, scientifically sound protocol will dramatically outperform sporadic, inconsistent use of an over-complicated routine every single time.'
+      '## 1. Why Sweat Leads to Forehead Breakouts',
+      'Sweat itself is mostly water and mineral salts, but as it evaporates on warm skin after heavy cardio or lifting, it concentrates surface oil, city dust, and hair product along your hairline and collar.',
+      'Add friction from headphones, caps, or chin straps and you create a warm, occluded zone where pore-clogging bacteria multiply rapidly.',
+      '## 2. The Separate Face Towel Rule',
+      'Setting your towel on leather gym benches and then pressing it onto sweaty, open skin transfers microbes directly across your cheeks. Keep one small dedicated towel solely for patting your face—or blot lightly with clean paper towels instead of rubbing.',
+      '## 3. The 45-Second Locker Room Reset',
+      '• **Step 1 — Rinse & Clarify**: Wash with cool-lukewarm water and AEGIS PURIFY (or AEGIS BODY WASH for shoulders and upper back) so 1.5% salicylic acid clears sweat salts cleanly.',
+      '• **Step 2 — Light Hydration**: Press on a quick layer of AEGIS HYDRA while damp and top up with matte SPF if sunlight hits your commute home.',
+      '> "Fifteen minutes between leaving the gym floor and rinsing your face makes all the difference for clear post-workout skin."'
     ],
     references: [
-      'Levin, J., & Miller, R. (2011). "A guide to the ingredients and potential benefits of over-the-counter cleansers and moisturizers." Journal of Clinical and Aesthetic Dermatology, 4(8), 31-41.',
-      'Draelos, Z. D. (2012). "Cosmeceuticals: What\'s Real, What\'s Not." Clinics in Dermatology, 30(2), 245-248.',
-      'Ghadially, R., et al. (1995). "Effects of aging on skin barrier function: changes in lipid composition and morphology." Journal of Clinical Investigation, 95(5), 2281-2290.',
-      'Haynes, R. B., et al. (2002). "Interventions for helping patients to follow prescriptions for medications." Cochrane Database of Systematic Reviews, (2).'
+      'AEGIS Active Skin Protocol · Post-Exercise Sebum & Sweat Clearance.'
     ],
-    image: '/images/journal/art-male-dermal-biology.jpg',
-    relatedProducts: ['aegis-starter-bundle', 'aegis-wash', 'aegis-hydra', 'aegis-shield'],
-    relatedIngredients: ['Hyaluronic Acid', 'Niacinamide', 'Ceramides']
+    image: journalGymSweatImg,
+    relatedProducts: ['aegis-purify', 'aegis-body-wash', 'aegis-hydra'],
+    relatedIngredients: ['Salicylic Acid (BHA)', 'Zinc PCA']
+  },
+  {
+    id: 'art-puffy-morning-eyes-dark-circles',
+    slug: 'reduce-puffy-morning-eyes-and-dark-shadows',
+    title: 'How to Reduce Puffy Morning Eyes and Dark Under-Eye Shadows',
+    subtitle: 'Why under-eyes swell overnight—and how cold compresses plus caffeine peptides tighten bags in minutes',
+    category: 'INGREDIENTS',
+    readTime: '4 min read',
+    date: 'January 06, 2026',
+    author: 'Dr. Marcus Vance, MD',
+    authorRole: 'Dermatology Advisor',
+    summary:
+      'Skin around the eyes is four times thinner than your cheeks, showing late nights, salty dinners, and screen fatigue instantly. Smart cooling plus micro-circulation care resets it fast.',
+    clinicalKeypoints: [
+      'Fluid pools beneath flat sleepers overnight due to gravity and sodium retention.',
+      'Five seconds of cold water splash or chilled compress shrinks swollen vessels immediately.',
+      'Topical 2% Caffeine and Eyeseryl Peptides help drain pooled under-eye fluid cleanly.',
+      'Daily matte SPF along the orbital bone prevents UV darkening from deepening hollow shadows.'
+    ],
+    tableOfContents: [
+      { id: 'sec-why-puffy', title: '1. Why Eyes Look Puffiest at 7 AM' },
+      { id: 'sec-caffeine-peptides', title: '2. Cold + Caffeine + Peptides Explained' },
+      { id: 'sec-application', title: '3. Tap Gently—Never Rub Your Eyes' }
+    ],
+    content: [
+      '## 1. Why Eyes Look Puffiest at 7 AM',
+      'Unlike your forehead or jawline, the under-eye area holds virtually zero oil glands and minimal collagen cushioning. When you lie flat for seven hours—especially after a late, sodium-heavy meal—interstitial fluid collects right under the lower eyelid.',
+      'Once you stand up, gravity starts draining that fluid downward, while gentle vasoconstriction speeds the de-puffing process up significantly.',
+      '## 2. Cold + Caffeine + Peptides Explained',
+      'Cold water or a chilled stone compress tightens dilated blood vessels in seconds. Following immediately with AEGIS EYE delivers 2.0% Caffeine to encourage surface micro-drainage alongside targeted Eyeseryl Peptides and weightless hyaluronic hydration.',
+      '## 3. Tap Gently—Never Rub Your Eyes',
+      '• **Use Your Ring Finger**: Place a half-rice-grain drop on your ring finger—your weakest finger—and tap lightly along the bony orbital rim from inner corner outward.',
+      '• **Protect With SPF**: UV exposure breaks down thin under-eye elastin and darkens pigment; extend your matte sunscreen carefully around the cheekbones up to the lower rim.',
+      '> "Cool temperature plus targeted caffeine drains morning puffiness faster than concealer or heavy cream ever could."'
+    ],
+    references: [
+      'Rawlings, A. V. — Periorbital Skin Physiology, Microcirculation & Caffeine Drainage.'
+    ],
+    image: journalMorningEyesImg,
+    relatedProducts: ['aegis-eye', 'aegis-shield-matte', 'aegis-hydra'],
+    relatedIngredients: ['Caffeine', 'Hyaluronic Acid', 'Niacinamide']
   }
 ];

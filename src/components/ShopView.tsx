@@ -1,21 +1,28 @@
 import React, { useState, useMemo } from 'react';
-import { Product, ProductCategory, SkinConcern } from '../types';
+import { Product, ProductCategory, SkinConcern, PurchaseType, DeliveryFrequency } from '../types';
 import { PRODUCTS } from '../data/products';
 import { ProductCard } from './ProductCard';
 import { RecentlyViewed } from './RecentlyViewed';
 import { ProductComparisonModal } from './ProductComparisonModal';
 import { ShopFilters } from './ShopFilters';
-import { ArrowUpDown, X, RotateCcw, Layers } from 'lucide-react';
+import { ArrowUpDown, X, Layers } from 'lucide-react';
 import { AegisMonogram } from './AegisMonogram';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 
 interface ShopViewProps {
   onSelectProduct: (productId: string) => void;
-  onAddToCart: (product: Product) => void;
+  onAddToCart: (
+    product: Product,
+    quantity?: number,
+    purchaseType?: PurchaseType,
+    deliveryFrequency?: DeliveryFrequency
+  ) => void;
   onToggleWishlist: (productId: string) => void;
   wishlistIds: string[];
   recentlyViewedIds: string[];
 }
+
+const EDITORIAL_EASE = [0.16, 1, 0.3, 1] as const;
 
 export const ShopView: React.FC<ShopViewProps> = ({
   onSelectProduct,
@@ -24,44 +31,13 @@ export const ShopView: React.FC<ShopViewProps> = ({
   wishlistIds,
   recentlyViewedIds
 }) => {
+  const prefersReducedMotion = !!useReducedMotion();
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory>('all');
   const [selectedConcern, setSelectedConcern] = useState<SkinConcern>('all');
   const [selectedSkinType, setSelectedSkinType] = useState<string>('all');
   const [sortBy, setSortBy] = useState<'featured' | 'bestsellers' | 'price-low' | 'price-high'>('featured');
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [isCompareOpen, setIsCompareOpen] = useState(false);
-
-  const categories: { id: ProductCategory; label: string }[] = [
-    { id: 'all', label: 'ALL SKINCARE' },
-    { id: 'cleansers', label: 'CLEANSERS' },
-    { id: 'serums', label: 'SERUMS' },
-    { id: 'moisturizers', label: 'MOISTURIZERS' },
-    { id: 'spf', label: 'SUNSCREEN' },
-    { id: 'treatments', label: 'TARGETED CARE' },
-    { id: 'body', label: 'BODY SKINCARE' },
-    { id: 'bundles', label: 'BUNDLES' }
-  ];
-
-  const skinTypes = [
-    { id: 'all', label: 'All Skin Types' },
-    { id: 'Oily', label: 'Oily' },
-    { id: 'Dry', label: 'Dry' },
-    { id: 'Combination', label: 'Combination' },
-    { id: 'Sensitive', label: 'Sensitive' },
-    { id: 'Normal', label: 'Normal' }
-  ];
-
-  const concerns: { id: SkinConcern; label: string }[] = [
-    { id: 'all', label: 'All Concerns' },
-    { id: 'acne', label: 'Acne / Blemishes' },
-    { id: 'oil', label: 'Oil Control / Shine' },
-    { id: 'dark-spots', label: 'Dark Spots / Uneven Tone' },
-    { id: 'barrier', label: 'Barrier Repair / Redness' },
-    { id: 'dehydration', label: 'Dryness / Dehydration' },
-    { id: 'aging', label: 'Aging / Fine Lines' },
-    { id: 'sun', label: 'Sun Protection' },
-    { id: 'shaving', label: 'Razor Burn / Post-Shave' }
-  ];
 
   const toggleCompare = (productId: string) => {
     setCompareIds((prev) => {
@@ -80,13 +56,13 @@ export const ShopView: React.FC<ShopViewProps> = ({
     .filter(Boolean) as Product[];
 
   const filteredProducts = useMemo(() => {
-    let result = PRODUCTS.filter((p) => {
+    const result = PRODUCTS.filter((p) => {
       const matchCat = selectedCategory === 'all' || p.category === selectedCategory;
       const matchCon =
         selectedConcern === 'all' ||
         p.concerns.includes(selectedConcern) ||
         (selectedConcern === 'shaving' && (p.concerns.includes('barrier') || p.id.includes('after') || p.id.includes('shaving')));
-      
+
       const matchSkin =
         selectedSkinType === 'all' ||
         (p.skinTypes && p.skinTypes.some((t) => t.toLowerCase().includes(selectedSkinType.toLowerCase())));
@@ -102,7 +78,13 @@ export const ShopView: React.FC<ShopViewProps> = ({
       result.sort((a, b) => {
         const isBestSeller = (p: Product) => {
           if (p.id === 'aegis-even-routine') return false;
-          return p.status === 'best-seller' || p.id === 'aegis-repair' || p.id === 'aegis-starter-bundle' || p.id === 'aegis-after' || p.badges?.includes('MOST POPULAR');
+          return (
+            p.status === 'best-seller' ||
+            p.id === 'aegis-repair' ||
+            p.id === 'aegis-starter-bundle' ||
+            p.id === 'aegis-after' ||
+            p.badges?.includes('MOST POPULAR')
+          );
         };
         const aBest = isBestSeller(a) ? 1 : 0;
         const bBest = isBestSeller(b) ? 1 : 0;
@@ -110,11 +92,14 @@ export const ShopView: React.FC<ShopViewProps> = ({
         return b.reviewCount - a.reviewCount;
       });
     } else if (sortBy === 'featured') {
-      // Sort bundles first, then by step sequence based on original array index or category
       result.sort((a, b) => {
+        if (a.id === 'aegis-starter-bundle' && b.id !== 'aegis-starter-bundle') return -1;
+        if (b.id === 'aegis-starter-bundle' && a.id !== 'aegis-starter-bundle') return 1;
+        if (a.id === 'aegis-clear-routine' && b.id !== 'aegis-clear-routine') return -1;
+        if (b.id === 'aegis-clear-routine' && a.id !== 'aegis-clear-routine') return 1;
         if (a.isBundle && !b.isBundle) return -1;
         if (!a.isBundle && b.isBundle) return 1;
-        return 0; // maintain original relative order otherwise
+        return 0;
       });
     }
 
@@ -122,23 +107,36 @@ export const ShopView: React.FC<ShopViewProps> = ({
   }, [selectedCategory, selectedConcern, selectedSkinType, sortBy]);
 
   return (
-    <div className="bg-[#F2EFE9] min-h-screen py-12 lg:py-20 text-left">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        {/* Header Title */}
-        <div className="max-w-2xl text-left space-y-3">
-          <div className="inline-flex items-center gap-2 text-[10px] font-mono-spec tracking-[0.2em] uppercase text-[#526442] font-semibold">
-            <AegisMonogram size={14} color="#526442" />
+    <div className="relative bg-[#EAE5D9] text-[#121413] min-h-screen py-12 lg:py-20 text-left overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 opacity-[0.06] pointer-events-none"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, #121413 1px, transparent 1px), linear-gradient(to bottom, #121413 1px, transparent 1px)',
+          backgroundSize: '40px 40px'
+        }}
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.3, ease: EDITORIAL_EASE }}
+          className="max-w-2xl text-left space-y-3"
+        >
+          <div className="inline-flex items-center gap-2 text-[10px] font-mono-spec tracking-[0.2em] uppercase text-[#3A4A2E] font-semibold">
+            <AegisMonogram size={14} showWordmark={false} color="#3A4A2E" />
             <span>AEGIS FORMULATION INDEX</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-serif-editorial font-normal text-[#1A1C1B] leading-tight">
-            Shop Formulations
+          <h1 className="text-3xl sm:text-5xl font-serif-editorial font-normal text-[#121413] leading-tight">
+            Shop <span className="italic text-[#3A4A2E]">Formulations</span>
           </h1>
-          <p className="text-sm sm:text-base text-[#5E645F] leading-relaxed">
-            Purposeful formulas for the skin concerns that matter. Disclosed active concentrations at physiological pH.
+          <p className="text-sm sm:text-base text-[#3F4540] leading-relaxed">
+            Purposeful formulas for the skin concerns that matter. Disclosed active concentrations at skin-friendly pH.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Unified Clinical Filter System: Category, Concern, and Skin Type in Card Box Grid */}
         <ShopFilters
           selectedCategory={selectedCategory}
           onSelectCategory={(cat) => setSelectedCategory(cat)}
@@ -154,37 +152,35 @@ export const ShopView: React.FC<ShopViewProps> = ({
           }}
         />
 
-        {/* Toolbar: Formulation Count, Compare, and Sorting */}
-        <div className="bg-[#FAF9F7] border border-[#E2DDD5] rounded-[4px] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+        <div className="bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
           <div className="text-xs font-mono-spec">
-            <span className="font-semibold text-[#1A1C1B]">
+            <span className="font-semibold text-[#121413] tabular-nums">
               Showing {filteredProducts.length} {filteredProducts.length === 1 ? 'Formulation' : 'Formulations'}
             </span>
           </div>
 
-          {/* Compare Trigger & Sort Controls */}
           <div className="flex flex-wrap items-center gap-4 text-xs font-mono-spec">
-
-            {/* Compare Bar Trigger */}
             {compareIds.length > 0 && (
               <button
                 id="shop-compare-trigger-btn"
+                type="button"
                 onClick={() => setIsCompareOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#526442] text-[#FAF9F7] rounded-[3px] font-mono-spec font-bold text-[11px] shadow-xs cursor-pointer hover:bg-[#394536] transition-colors"
+                className="btn-liquid-olive inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#3A4A2E] text-[#F7F5F0] rounded-[3px] font-mono-spec font-semibold text-[11px] cursor-pointer hover:bg-[#2B3821] transition-colors tabular-nums"
               >
                 <span>Compare ({compareIds.length}/3)</span>
               </button>
             )}
 
-            {/* Sort Dropdown */}
             <div className="flex items-center gap-2 text-xs font-mono-spec shrink-0">
-              <ArrowUpDown className="w-3.5 h-3.5 text-[#5E645F]" />
-              <label htmlFor="shop-sort-select" className="text-[#5E645F] uppercase text-[11px]">SORT:</label>
+              <ArrowUpDown className="w-3.5 h-3.5 text-[#3A4A2E]" />
+              <label htmlFor="shop-sort-select" className="text-[#3F4540] uppercase text-[11px]">
+                SORT:
+              </label>
               <select
                 id="shop-sort-select"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
-                className="bg-[#F2EFE9] border border-[#E2DDD5] rounded-[3px] px-2.5 py-1.5 text-xs text-[#1A1C1B] focus:outline-hidden font-mono-spec cursor-pointer"
+                className="bg-[#EAE5D9] border border-[#B8B2A4] rounded-[3px] px-2.5 py-1.5 text-xs text-[#121413] focus:outline-hidden focus:border-[#3A4A2E] font-mono-spec cursor-pointer"
               >
                 <option value="featured">Featured Protocol</option>
                 <option value="bestsellers">Best Sellers</option>
@@ -195,31 +191,32 @@ export const ShopView: React.FC<ShopViewProps> = ({
           </div>
         </div>
 
-        {/* Product Grid */}
         {filteredProducts.length === 0 ? (
-          <div className="text-center py-20 bg-[#F2EFE9] border border-[#E2DDD5] rounded-[4px] space-y-4">
-            <p className="text-sm font-mono-spec text-[#5E645F] uppercase font-bold tracking-wider">
+          <div className="text-center py-20 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] space-y-4">
+            <p className="text-sm font-mono-spec text-[#3F4540] uppercase font-semibold tracking-wider">
               NOTHING MATCHED YOUR FILTERS
             </p>
             <button
+              type="button"
               onClick={() => {
                 setSelectedCategory('all');
                 setSelectedConcern('all');
+                setSelectedSkinType('all');
               }}
-              className="px-5 py-2 bg-[#526442] text-[#FAF9F7] text-xs font-mono-spec uppercase rounded-[3px]"
+              className="btn-liquid-olive px-5 py-2.5 bg-[#3A4A2E] hover:bg-[#2B3821] text-[#F7F5F0] text-xs font-mono-spec uppercase rounded-[3px] cursor-pointer transition-colors"
             >
               CLEAR FILTERS
             </button>
           </div>
         ) : (
           <motion.div
-            initial="hidden"
+            initial={prefersReducedMotion ? false : 'hidden'}
             animate="visible"
             variants={{
               hidden: { opacity: 0 },
               visible: {
                 opacity: 1,
-                transition: { staggerChildren: 0.1 }
+                transition: { staggerChildren: 0.04 }
               }
             }}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
@@ -228,8 +225,12 @@ export const ShopView: React.FC<ShopViewProps> = ({
               <motion.div
                 key={product.id}
                 variants={{
-                  hidden: { opacity: 0, y: 20 },
-                  visible: { opacity: 1, y: 0 }
+                  hidden: { opacity: 0, y: 14 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: { duration: 0.28, ease: EDITORIAL_EASE }
+                  }
                 }}
                 className="relative flex flex-col"
               >
@@ -242,11 +243,12 @@ export const ShopView: React.FC<ShopViewProps> = ({
                 />
                 <div className="mt-2 flex items-center justify-end">
                   <button
+                    type="button"
                     onClick={() => toggleCompare(product.id)}
-                    className={`text-[10px] font-mono-spec uppercase px-2 py-1 rounded-[2px] transition-colors flex items-center gap-1 ${
+                    className={`text-[10px] font-mono-spec uppercase px-2.5 py-1 rounded-[3px] border transition-colors flex items-center gap-1 cursor-pointer ${
                       compareIds.includes(product.id)
-                        ? 'bg-[#1A1C1B] text-[#FAF9F7]'
-                        : 'text-[#5E645F] hover:text-[#1A1C1B]'
+                        ? 'bg-[#3A4A2E] border-[#3A4A2E] text-[#F7F5F0]'
+                        : 'bg-[#F7F5F0] border-[#B8B2A4] text-[#3F4540] hover:border-[#3A4A2E] hover:text-[#121413]'
                     }`}
                   >
                     <Layers className="w-3 h-3" />
@@ -258,18 +260,27 @@ export const ShopView: React.FC<ShopViewProps> = ({
           </motion.div>
         )}
 
-        {/* Floating Compare Bar */}
         {compareIds.length > 0 && (
-          <aside aria-label="Product comparison bar" className="fixed bottom-6 right-6 z-40 bg-[#1A1C1B] text-[#FAF9F7] border border-[#3E453D] rounded-[4px] p-4 shadow-2xl flex items-center gap-4 animate-in fade-in slide-in-from-bottom-4">
+          <aside
+            aria-label="Product comparison bar"
+            className="fixed bottom-6 right-6 z-40 bg-[#F7F5F0] text-[#121413] border border-[#B8B2A4] rounded-[4px] p-4 shadow-2xl flex items-center gap-4"
+          >
             <div className="space-y-0.5 text-left">
-              <span className="text-[9px] font-mono-spec text-[#8C9B86] uppercase tracking-widest block">
+              <span className="text-[9px] font-mono-spec text-[#3A4A2E] uppercase tracking-widest block tabular-nums font-semibold">
                 COMPARE MATRIX ({compareIds.length}/3)
               </span>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 {comparedProducts.map((p) => (
-                  <span key={p.id} className="text-xs font-serif-editorial text-[#FAF9F7] flex items-center gap-1">
+                  <span
+                    key={p.id}
+                    className="text-xs font-serif-editorial text-[#121413] flex items-center gap-1"
+                  >
                     {p.name}
-                    <button onClick={() => toggleCompare(p.id)} className="text-[#8C9B86] hover:text-[#FAF9F7] cursor-pointer">
+                    <button
+                      type="button"
+                      onClick={() => toggleCompare(p.id)}
+                      className="text-[#3F4540] hover:text-[#121413] cursor-pointer"
+                    >
                       <X className="w-3 h-3" />
                     </button>
                   </span>
@@ -279,22 +290,21 @@ export const ShopView: React.FC<ShopViewProps> = ({
 
             <button
               id="open-compare-modal-btn"
+              type="button"
               onClick={() => setIsCompareOpen(true)}
-              className="py-2 px-4 bg-[#526442] hover:bg-[#3E453D] text-[#FAF9F7] text-xs font-mono-spec uppercase tracking-wider font-semibold rounded-[3px] transition-colors cursor-pointer"
+              className="btn-liquid-olive py-2 px-4 bg-[#3A4A2E] hover:bg-[#2B3821] text-[#F7F5F0] text-xs font-mono-spec uppercase tracking-wider font-semibold rounded-[3px] transition-colors cursor-pointer whitespace-nowrap"
             >
               Compare
             </button>
           </aside>
         )}
 
-        {/* Recently Viewed */}
         <RecentlyViewed
           viewedIds={recentlyViewedIds}
           onSelectProduct={onSelectProduct}
           onAddToCart={onAddToCart}
         />
 
-        {/* Comparison Modal */}
         {isCompareOpen && (
           <ProductComparisonModal
             products={comparedProducts}

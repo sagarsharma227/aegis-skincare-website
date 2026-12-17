@@ -98,13 +98,13 @@ export const TREATMENTS: Product[] = [
         answer: 'No. Formulated free of migrating oils and volatile scents to prevent eye irritation.'
       }
     ],
-    image: '/images/products/aegis-eye.jpg',
+    image: '/aegis-eye.jpg',
     galleryImages: [
-      'https://images.unsplash.com/photo-1599305090598-fe179d501227?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1599305090598-fe179d501227?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1608248593883-7d727b4074ee?auto=format&fit=crop&w=800&q=80'
+      '/aegis-eye.jpg',
+      '/aegis-recover.jpg',
+      '/aegis-shield-matte.jpg'
     ],
-    pairsWith: ['aegis-shield', 'aegis-recover']
+    pairsWith: ['aegis-shield-matte', 'aegis-recover']
   },
   {
     id: 'aegis-after',
@@ -183,7 +183,7 @@ export const TREATMENTS: Product[] = [
       }
     ],
     compatibility: {
-      worksWellWith: ['AEGIS WASH', 'AEGIS HYDRA', 'AEGIS SHIELD'],
+      worksWellWith: ['AEGIS WASH', 'AEGIS HYDRA', 'AEGIS SHIELD MATTE SPF 50'],
       useCarefullyWith: ['Do not follow with harsh cologne or alcohol splashes'],
       explanation: 'Use as your first post-shave step before any other cream or sunscreen.'
     },
@@ -196,7 +196,7 @@ export const TREATMENTS: Product[] = [
     },
     completeRoutineItemIds: ['aegis-wash', 'aegis-after', 'aegis-hydra'],
     completeRoutineDiscount: 350,
-    protocolAM: 'Apply 2 pumps immediately after morning shaving, followed by AEGIS SHIELD.',
+    protocolAM: 'Apply 2 pumps immediately after morning shaving, followed by AEGIS SHIELD MATTE SPF 50.',
     protocolPM: 'Apply after evening shaves or beard trims to calm skin overnight.',
     whoItsFor: 'Men who dread shaving because of red bumps, stinging, or razor burn around the collar.',
     fullIngredients: 'Aqua, Panthenol (3.0%), Glycerin, Bisabolol (1.0%), Centella Asiatica Extract, Allantoin (1.0%), Vegetable Squalane, Carbomer, Phenoxyethanol, Ethylhexylglycerin.',
@@ -206,11 +206,11 @@ export const TREATMENTS: Product[] = [
         answer: 'No! It is 100% alcohol-free and specifically engineered to deliver zero sting.'
       }
     ],
-    image: '/images/products/aegis-after.jpg',
+    image: '/aegis-after.jpg',
     galleryImages: [
-      'https://images.unsplash.com/photo-1599305090598-fe179d501227?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1599305090598-fe179d501227?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?auto=format&fit=crop&w=800&q=80'
+      '/aegis-after.jpg',
+      '/aegis-repair.jpg',
+      '/aegis-calm.jpg'
     ],
     pairsWith: ['aegis-wash', 'aegis-hydra']
   }

@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Product } from "../types";
-import { useImageStore } from "../hooks/useImageStore";
+import { resolveProductImage } from "../utils/productImages";
+import { AegisMonogram } from "./AegisMonogram";
 
 interface ProductPackagingViewProps {
   product: Product;
@@ -17,22 +18,46 @@ export const ProductPackagingView: React.FC<ProductPackagingViewProps> = ({
     .replace(/^THE AEGIS /i, "")
     .replace(/^AEGIS /i, "")
     .trim();
-  const { image } = useImageStore(product.id, product.image);
+  const resolved = resolveProductImage(product.id, product.image);
+  const [imgSrc, setImgSrc] = useState(resolved);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setImgSrc(resolved);
+    setFailed(false);
+  }, [resolved]);
+
+  const handleImgError = () => {
+    if (imgSrc !== product.image && product.image && !product.image.includes("unsplash.com")) {
+      setImgSrc(product.image);
+    } else if (imgSrc !== `/${product.id}.jpg`) {
+      setImgSrc(`/${product.id}.jpg`);
+    } else {
+      setFailed(true);
+    }
+  };
 
   // Thumbnail sizes (xs, sm)
   if (size === "xs" || size === "sm") {
     return (
       <div
-        className={`relative w-full h-full bg-[#1A1C1B] overflow-hidden group/thumb ${className}`}
+        className={`relative w-full h-full bg-[#181A19] overflow-hidden group/thumb ${className}`}
       >
-        <img
-          src={image}
-          alt={product.name}
-          className="w-full h-full object-cover"
-          referrerPolicy="no-referrer"
-        />
+        {failed ? (
+          <div className="w-full h-full flex flex-col items-center justify-center p-2 text-center bg-[#181A19] text-[#F7F5F0]">
+            <AegisMonogram size={14} showWordmark={false} color="#8C9B86" />
+          </div>
+        ) : (
+          <img
+            src={imgSrc}
+            alt={product.name}
+            onError={handleImgError}
+            className="w-full h-full object-cover"
+            referrerPolicy="no-referrer"
+          />
+        )}
         <div className="absolute inset-x-0 bottom-0 p-1.5 bg-gradient-to-t from-black/90 to-transparent flex flex-col justify-end">
-          <span className="text-[6px] font-mono-spec font-bold text-[#FAF9F7] uppercase truncate">
+          <span className="text-[6px] font-mono-spec font-bold text-[#F7F5F0] uppercase truncate">
             {cleanProductName}
           </span>
         </div>
@@ -50,15 +75,22 @@ export const ProductPackagingView: React.FC<ProductPackagingViewProps> = ({
 
   return (
     <div
-      className={`relative w-full ${containerHeight} bg-[#1A1C1B] rounded-[3px] overflow-hidden flex flex-col justify-end select-none border border-[#3E453D] shadow-inner group ${className}`}
+      className={`relative w-full ${containerHeight} bg-[#181A19] rounded-[3px] overflow-hidden flex flex-col justify-end select-none border border-[#3E453D] shadow-inner group ${className}`}
     >
-      {/* Actual Photographic Image */}
-      <img
-        src={image}
-        alt={product.name}
-        className="absolute inset-0 w-full h-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-[1.03]"
-        referrerPolicy="no-referrer"
-      />
+      {failed ? (
+        <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-[#181A19] text-[#F7F5F0]">
+          <AegisMonogram size={28} showWordmark={false} color="#8C9B86" />
+          <span className="mt-2 font-serif-editorial text-sm">{product.name}</span>
+        </div>
+      ) : (
+        <img
+          src={imgSrc}
+          alt={product.name}
+          onError={handleImgError}
+          className="absolute inset-0 w-full h-full object-cover opacity-90 transition-transform duration-300 group-hover:scale-[1.03]"
+          referrerPolicy="no-referrer"
+        />
+      )}
 
       {/* Lighting / Gradient Overlay to ensure text readability */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent pointer-events-none" />

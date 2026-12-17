@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { JournalArticle, NavView, Product } from "../types";
 import { JOURNAL_ARTICLES } from "../data/journal";
 import { PRODUCTS } from "../data/products";
@@ -6,7 +6,6 @@ import {
   Clock,
   ArrowRight,
   ArrowLeft,
-  X,
   BookOpen,
   User,
   ShieldCheck,
@@ -14,34 +13,45 @@ import {
   Share2,
   Check,
   Sparkles,
-  ExternalLink,
-  ChevronRight,
   Layers,
   ShoppingBag,
 } from "lucide-react";
-import { useImageStore } from "../hooks/useImageStore";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, LayoutGroup, useReducedMotion } from "motion/react";
 
 interface JournalViewProps {
   setCurrentView: (view: NavView) => void;
   onSelectProduct?: (productId: string) => void;
   onAddToCart?: (product: Product, quantity?: number) => void;
+  initialArticleId?: string | null;
+  onConsumeInitialArticle?: () => void;
 }
+
+const EDITORIAL_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+const EXPAND_SPRING = {
+  type: "spring" as const,
+  stiffness: 280,
+  damping: 30,
+};
 
 const JournalReadingHero: React.FC<{
   article: JournalArticle;
-}> = ({ article }) => {
-  const { image } = useImageStore(article.id, article.image);
-
+  prefersReducedMotion: boolean;
+}> = ({ article, prefersReducedMotion }) => {
   return (
-    <div className="relative aspect-16/9 bg-[#151714] rounded-[4px] overflow-hidden border border-[#E2DDD5] shadow-xs group/hero">
+    <motion.div
+      layoutId={prefersReducedMotion ? undefined : `journal-cover-${article.id}`}
+      transition={prefersReducedMotion ? { duration: 0 } : EXPAND_SPRING}
+      className="relative w-full aspect-16/9 lg:aspect-[21/9] bg-[#181A19] rounded-[4px] overflow-hidden border border-[#B8B2A4] shadow-md group/hero"
+    >
       <img
-        src={image}
+        src={article.image}
         alt={article.title}
-        className="w-full h-full object-cover transition-transform duration-700 group-hover/hero:scale-[1.01]"
-        referrerPolicy="no-referrer"
+        loading="eager"
+        className="w-full h-full object-cover object-[50%_22%] block"
       />
-    </div>
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121413]/45 via-transparent to-transparent" />
+    </motion.div>
   );
 };
 
@@ -51,54 +61,53 @@ const RelatedJournalProductCard: React.FC<{
   isAdded: boolean;
   onAddClick: (product: Product) => void;
 }> = ({ product, onSelectProduct, isAdded, onAddClick }) => {
-  const { image } = useImageStore(product.id, product.image);
-
   return (
-    <div className="bg-[#FAF9F7] border border-[#E2DDD5] rounded-[4px] p-6 space-y-4 shadow-sm text-left">
-      <div className="flex items-center justify-between text-[10px] font-mono-spec uppercase text-[#526442] font-bold pb-2 border-b border-[#E2DDD5]">
-        <span>CORRESPONDING FORMULATION</span>
+    <div className="kinetic-card-trace bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] p-5 space-y-3.5 shadow-sm text-left">
+      <div className="flex items-center justify-between text-[10px] font-mono-spec uppercase text-[#3A4A2E] font-bold pb-2 border-b border-[#B8B2A4]">
+        <span>FEATURED FORMULA</span>
         <span>{product.stepNumber}</span>
       </div>
 
+      {/* Clean Clinical Formula Specification (Zero Bottles / Clean Architecture) */}
       <div
         onClick={() => onSelectProduct && onSelectProduct(product.id)}
-        className="aspect-square bg-[#151714] rounded-[3px] overflow-hidden cursor-pointer group/rel"
+        className="p-3 bg-[#EAE5D9] rounded-[3px] border border-[#B8B2A4] space-y-1.5 cursor-pointer hover:border-[#3A4A2E] transition-colors"
       >
-        <img
-          src={image}
-          alt={product.name}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover/rel:scale-105"
-          referrerPolicy="no-referrer"
-        />
+        <div className="flex items-center justify-between text-[9px] font-mono-spec font-bold text-[#3A4A2E]">
+          <span>{product.stepCategory || 'TARGETED ACTIVE'}</span>
+          <span>{product.volume ? product.volume.split('/')[0].trim() : 'FULL SIZE'}</span>
+        </div>
+        <p className="font-mono-spec text-[10.5px] text-[#121413] font-semibold tracking-wide leading-tight">
+          {product.formulaSpec}
+        </p>
       </div>
 
       <div className="space-y-1">
         <h4
           onClick={() => onSelectProduct && onSelectProduct(product.id)}
-          className="font-serif-editorial text-lg font-medium text-[#1A1C1B] hover:text-[#526442] transition-colors cursor-pointer"
+          className="font-serif-editorial text-lg font-medium text-[#121413] hover:text-[#3A4A2E] transition-colors cursor-pointer"
         >
           {product.name}
         </h4>
-        <p className="text-xs text-[#5E645F]">
-          {product.subtitle}
-        </p>
+        <p className="text-xs text-[#3F4540]">{product.subtitle}</p>
         <div className="flex items-baseline justify-between pt-2">
-          <span className="font-mono-spec font-bold text-[#1A1C1B] text-base">
-            ₹{product.price.toLocaleString('en-IN')}
+          <span className="font-mono-spec font-bold text-[#121413] text-base tabular-nums">
+            ₹{product.price.toLocaleString("en-IN")}
           </span>
-          <span className="text-[10px] font-mono-spec text-[#526442] font-bold">
+          <span className="text-[10px] font-mono-spec text-[#3A4A2E] font-bold truncate max-w-[140px]">
             {product.formulaSpec}
           </span>
         </div>
       </div>
 
-      <div className="space-y-2 pt-2 border-t border-[#E2DDD5]">
+      <div className="space-y-2 pt-2 border-t border-[#B8B2A4]">
         <button
+          type="button"
           onClick={() => onAddClick(product)}
-          className={`w-full py-2.5 rounded-[3px] font-mono-spec text-xs uppercase tracking-wider font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+          className={`btn-liquid-olive w-full py-2.5 rounded-[3px] font-mono-spec text-xs uppercase tracking-wider font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer tabular-nums ${
             isAdded
-              ? "bg-[#1A1C1B] text-[#FAF9F7]"
-              : "bg-[#526442] hover:bg-[#3E453D] text-[#FAF9F7]"
+              ? "bg-[#181A19] text-[#F7F5F0]"
+              : "bg-[#3A4A2E] hover:bg-[#2B3821] text-[#F7F5F0]"
           }`}
         >
           {isAdded ? (
@@ -108,8 +117,8 @@ const RelatedJournalProductCard: React.FC<{
             </>
           ) : (
             <>
-              <ShoppingBag className="w-3.5 h-3.5 text-[#F2EFE9]" />
-              <span>ADD TO BAG · ₹{product.price.toLocaleString('en-IN')}</span>
+              <ShoppingBag className="w-3.5 h-3.5 text-[#F7F5F0]" />
+              <span>ADD TO BAG · ₹{product.price.toLocaleString("en-IN")}</span>
             </>
           )}
         </button>
@@ -120,66 +129,87 @@ const RelatedJournalProductCard: React.FC<{
 
 const JournalCard: React.FC<{
   article: JournalArticle;
+  index: number;
+  prefersReducedMotion: boolean;
   onSelect: (article: JournalArticle) => void;
-}> = ({ article, onSelect }) => {
-  const { image } = useImageStore(article.id, article.image);
+}> = ({ article, index, prefersReducedMotion, onSelect }) => {
+  const pointerStartRef = useRef<{ x: number; y: number } | null>(null);
 
   return (
-    <article
+    <motion.article
       id={`journal-card-${article.id}`}
-      onClick={() => onSelect(article)}
-      className="group bg-[#FAF9F7] border border-[#E2DDD5] rounded-[4px] overflow-hidden flex flex-col justify-between hover:border-[#526442] transition-all duration-300 shadow-xs hover:shadow-md text-left cursor-pointer"
+      onPointerDown={(e) => {
+        pointerStartRef.current = { x: e.clientX, y: e.clientY };
+      }}
+      onClick={(e) => {
+        const start = pointerStartRef.current;
+        pointerStartRef.current = null;
+        if (start) {
+          const dist = Math.hypot(e.clientX - start.x, e.clientY - start.y);
+          if (dist > 12) return;
+        }
+        onSelect(article);
+      }}
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{
+        type: "spring",
+        stiffness: 250,
+        damping: 26,
+        delay: prefersReducedMotion ? 0 : (index % 3) * 0.05,
+      }}
+      className="kinetic-card-trace group bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] overflow-hidden flex flex-col justify-between hover:border-[#3A4A2E] transition-colors duration-200 shadow-[0_14px_30px_-22px_rgba(18,20,19,0.2)] text-left cursor-pointer"
     >
       <div className="space-y-4">
-        {/* Cover Image */}
-        <div
-          className="aspect-16/9 bg-[#1F221E] overflow-hidden relative group/img"
+        {/* Shared-Layout Expandable Cover Image */}
+        <motion.div
+          layoutId={prefersReducedMotion ? undefined : `journal-cover-${article.id}`}
+          transition={prefersReducedMotion ? { duration: 0 } : EXPAND_SPRING}
+          className="aspect-16/9 bg-[#181A19] overflow-hidden relative group/img border-b border-[#B8B2A4]"
         >
           <img
-            src={image}
+            src={article.image}
             alt={article.title}
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-            referrerPolicy="no-referrer"
+            loading="lazy"
+            className="w-full h-full object-cover object-[50%_22%] block pointer-events-none"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#121413]/70 via-transparent to-transparent pointer-events-none" />
 
-          {/* Category & Read Time Badges */}
-          <div className="absolute top-3 left-3 flex items-center gap-2 z-10">
-            <span className="px-2.5 py-1 bg-[#1A1C1B]/90 text-[#FAF9F7] text-[9px] font-mono-spec tracking-wider font-bold rounded-[2px] backdrop-blur-xs uppercase">
+          {/* Category & Read Time Tags */}
+          <div className="pointer-events-none absolute top-3 left-3 flex items-center gap-2 z-10">
+            <span className="px-2.5 py-1 bg-[#181A19]/92 text-[#F7F5F0] text-[9px] font-mono-spec tracking-wider font-bold rounded-[2px] border border-[#3E453D] uppercase">
               {article.category}
             </span>
-            <span className="px-2 py-1 bg-[#526442] text-[#FAF9F7] text-[9px] font-mono-spec font-bold rounded-[2px] flex items-center gap-1 backdrop-blur-xs">
+            <span className="px-2 py-1 bg-[#3A4A2E] text-[#F7F5F0] text-[9px] font-mono-spec font-bold rounded-[2px] flex items-center gap-1">
               <Clock className="w-2.5 h-2.5" />
               {article.readTime}
             </span>
           </div>
-        </div>
+        </motion.div>
 
         {/* Article Summary & Details */}
         <div className="p-6 sm:p-7 space-y-3">
-          <div className="text-[11px] font-mono-spec text-[#7A8279] flex items-center gap-2">
+          <div className="text-[11px] font-mono-spec text-[#3F4540] flex items-center gap-2">
             <span>{article.date}</span>
             <span>·</span>
-            <span className="text-[#526442] font-medium">In-Depth Clinical Guide</span>
+            <span className="text-[#3A4A2E] font-semibold">Everyday Skin Guide</span>
           </div>
 
-          <h3
-            className="font-serif-editorial text-xl sm:text-2xl font-normal text-[#1A1C1B] group-hover:text-[#526442] transition-colors leading-snug"
-          >
+          <h3 className="font-serif-editorial text-xl sm:text-2xl font-normal text-[#121413] group-hover:text-[#3A4A2E] transition-colors leading-snug">
             {article.title}
           </h3>
 
-          <p className="text-xs sm:text-sm text-[#5E645F] leading-relaxed pt-1">
+          <p className="text-xs sm:text-sm text-[#3F4540] leading-relaxed pt-1">
             {article.summary}
           </p>
 
-          {/* Key Clinical Takeaways Preview */}
           {article.clinicalKeypoints && article.clinicalKeypoints.length > 0 && (
-            <div className="mt-3 p-3 bg-[#F2EFE9] rounded-[3px] border border-[#E2DDD5]/60 space-y-1.5">
-              <span className="text-[9px] font-mono-spec text-[#526442] font-bold uppercase tracking-wider block">
-                CORE CLINICAL INSIGHT
+            <div className="mt-3 p-3.5 bg-[#EAE5D9] rounded-[3px] border border-[#B8B2A4] space-y-1.5">
+              <span className="text-[9px] font-mono-spec text-[#3A4A2E] font-bold uppercase tracking-wider block">
+                ESSENTIALS TAKEAWAY
               </span>
-              <p className="text-[11px] text-[#1A1C1B] leading-relaxed font-medium">
+              <p className="text-[11px] text-[#121413] leading-relaxed font-medium">
                 {article.clinicalKeypoints[0]}
               </p>
             </div>
@@ -188,21 +218,19 @@ const JournalCard: React.FC<{
       </div>
 
       {/* Footer / Author & Read Action */}
-      <div className="p-6 sm:p-7 pt-0 border-t border-[#E2DDD5]/40 mt-4 flex items-center justify-between text-[11px] font-mono-spec text-[#5E645F]">
+      <div className="p-6 sm:p-7 pt-4 border-t border-[#B8B2A4]/70 mt-2 flex items-center justify-between text-[11px] font-mono-spec text-[#3F4540]">
         <div className="flex items-center gap-1.5">
-          <User className="w-3.5 h-3.5 text-[#526442]" />
-          <span className="text-[#1A1C1B] font-medium">{article.author}</span>
+          <User className="w-3.5 h-3.5 text-[#3A4A2E]" />
+          <span className="text-[#121413] font-medium">{article.author}</span>
         </div>
         <div className="flex items-center gap-2">
-          <span
-            className="text-[#526442] font-bold group-hover:translate-x-1 transition-transform flex items-center gap-1.5"
-          >
-            <span>Read Article</span>
+          <span className="text-[#3A4A2E] font-bold group-hover:translate-x-1 transition-transform flex items-center gap-1.5">
+            <span>Read Guide</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </span>
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 };
 
@@ -210,19 +238,35 @@ export const JournalView: React.FC<JournalViewProps> = ({
   setCurrentView,
   onSelectProduct,
   onAddToCart,
+  initialArticleId,
+  onConsumeInitialArticle,
 }) => {
+  const prefersReducedMotion = !!useReducedMotion();
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
-  const [readingArticle, setReadingArticle] = useState<JournalArticle | null>(null);
+  const [readingArticle, setReadingArticle] = useState<JournalArticle | null>(() => {
+    if (!initialArticleId) return null;
+    return JOURNAL_ARTICLES.find((a) => a.id === initialArticleId) || null;
+  });
   const [copiedLink, setCopiedLink] = useState(false);
   const [addedProductId, setAddedProductId] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (initialArticleId) {
+      const target = JOURNAL_ARTICLES.find((a) => a.id === initialArticleId);
+      if (target) {
+        setReadingArticle(target);
+      }
+      onConsumeInitialArticle?.();
+    }
+  }, [initialArticleId, onConsumeInitialArticle]);
+
   const categories = [
     "ALL",
-    "MEN'S SKIN",
-    "FOUNDATIONS",
-    "SCIENCE",
-    "INGREDIENTS",
     "ROUTINES",
+    "SUN CARE",
+    "SHAVING",
+    "INGREDIENTS",
+    "DAILY HABITS",
   ];
 
   const filteredArticles =
@@ -230,7 +274,6 @@ export const JournalView: React.FC<JournalViewProps> = ({
       ? JOURNAL_ARTICLES
       : JOURNAL_ARTICLES.filter((a) => a.category === selectedCategory);
 
-  // Scroll to top when opening an article
   useEffect(() => {
     if (readingArticle) {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -238,11 +281,11 @@ export const JournalView: React.FC<JournalViewProps> = ({
   }, [readingArticle]);
 
   const handleCopyCitation = (article: JournalArticle) => {
-    const citation = `${article.author}. "${article.title}." AEGIS Clinical Journal (${article.date}). https://aegis-men.com/journal/${article.slug}`;
+    const citation = `${article.author}. "${article.title}." AEGIS Journal (${article.date}). https://aegis-men.com/journal/${article.slug}`;
     if (navigator.clipboard) {
       navigator.clipboard.writeText(citation);
       setCopiedLink(true);
-      setTimeout(() => setCopiedLink(false), 2200);
+      setTimeout(() => setCopiedLink(false), 2000);
     }
   };
 
@@ -250,130 +293,129 @@ export const JournalView: React.FC<JournalViewProps> = ({
     if (onAddToCart) {
       onAddToCart(product, 1);
       setAddedProductId(product.id);
-      setTimeout(() => setAddedProductId(null), 2000);
+      setTimeout(() => setAddedProductId(null), 1800);
     }
   };
 
   return (
-    <div id="aegis-journal-root" className="min-h-screen bg-[#FAF9F7] pb-24">
+    <div id="aegis-journal-root" className="min-h-screen bg-[#EAE5D9] text-[#121413] pb-24">
       {/* Editorial Journal Top Ribbon */}
-      <div className="bg-[#1A1C1B] text-[#FAF9F7] py-2.5 px-4 text-center border-b border-[#3E453D]">
+      <div className="bg-[#181A19] text-[#F7F5F0] py-2.5 px-4 text-center border-b border-[#3E453D]">
         <div className="max-w-7xl mx-auto flex items-center justify-between text-[11px] font-mono-spec">
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#8C9B86] animate-pulse" />
+            <BookOpen className="w-3.5 h-3.5 text-[#8C9B86]" />
             <span className="font-semibold tracking-wider uppercase">
-              THE AEGIS JOURNAL OF DERMATOLOGICAL PRECISION
+              THE AEGIS JOURNAL · CLEAR HABITS. BETTER SKIN.
             </span>
           </div>
-          <span className="hidden sm:inline text-[#E2DDD5] tracking-widest text-[10px]">
-            PEER-REVIEWED ACTIVE INGREDIENT DOSSIERS
+          <span className="hidden sm:inline text-[#D6D1C6] tracking-widest text-[10px]">
+            PRACTICAL DAILY GROOMING GUIDES
           </span>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14">
-        <AnimatePresence mode="wait">
-          {/* VIEW 1: Full Article Reading View */}
+        <LayoutGroup id="aegis-journal-layout-group">
           {readingArticle ? (
             <motion.div
               key={`article-${readingArticle.id}`}
-              initial={{ opacity: 0, y: 12 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.3 }}
-              className="space-y-10"
+              transition={{ duration: prefersReducedMotion ? 0 : 0.24, ease: EDITORIAL_EASE }}
+              className="space-y-8 sm:space-y-10"
             >
               {/* Back to Index Navigation */}
-              <div className="flex items-center justify-between border-b border-[#E2DDD5] pb-4">
+              <div className="flex items-center justify-between border-b border-[#B8B2A4] pb-4">
                 <button
                   id="journal-back-btn"
+                  type="button"
                   onClick={() => setReadingArticle(null)}
-                  className="flex items-center gap-2 text-xs font-mono-spec text-[#526442] font-bold uppercase tracking-wider hover:text-[#1A1C1B] transition-colors cursor-pointer"
+                  className="flex items-center gap-2 text-xs font-mono-spec text-[#3A4A2E] font-bold uppercase tracking-wider hover:text-[#121413] transition-colors cursor-pointer"
                 >
                   <ArrowLeft className="w-4 h-4" />
-                  <span>Back to Journal Index</span>
+                  <span>Back to All Guides</span>
                 </button>
 
                 <div className="flex items-center gap-2">
                   <button
+                    type="button"
                     onClick={() => handleCopyCitation(readingArticle)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-[#F2EFE9] hover:bg-[#DDD0BC] text-[#1A1C1B] text-[11px] font-mono-spec uppercase rounded-[2px] transition-colors cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 bg-[#F7F5F0] hover:bg-[#E2DCD0] border border-[#B8B2A4] text-[#121413] text-[11px] font-mono-spec uppercase rounded-[3px] transition-colors cursor-pointer"
                   >
                     {copiedLink ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-[#526442]" />
-                        <span>Citation Copied</span>
+                        <Check className="w-3.5 h-3.5 text-[#3A4A2E]" />
+                        <span>Link Copied</span>
                       </>
                     ) : (
                       <>
-                        <Share2 className="w-3.5 h-3.5 text-[#5E645F]" />
-                        <span>Cite Article</span>
+                        <Share2 className="w-3.5 h-3.5 text-[#3F4540]" />
+                        <span>Share Guide</span>
                       </>
                     )}
                   </button>
                 </div>
               </div>
 
+              {/* Full-Width Expanded Cover Photo Hero Banner */}
+              <JournalReadingHero
+                article={readingArticle}
+                prefersReducedMotion={prefersReducedMotion}
+              />
+
               {/* Main Reading Frame */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-                {/* Left: Article Narrative Body (8 cols) */}
-                <div className="lg:col-span-8 space-y-10">
-                  {/* Article Masthead */}
+                <div className="lg:col-span-8 space-y-10 text-left">
                   <div className="space-y-4">
-                    <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono-spec font-bold uppercase text-[#526442]">
-                      <span className="px-2 py-0.5 bg-[#F2EFE9] rounded-[2px]">
+                    <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono-spec font-bold uppercase text-[#3A4A2E]">
+                      <span className="px-2 py-0.5 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[2px]">
                         {readingArticle.category}
                       </span>
                       <span>·</span>
                       <span>{readingArticle.date}</span>
                       <span>·</span>
-                      <span className="px-2 py-0.5 bg-[#526442] text-[#FAF9F7] rounded-[2px]">
+                      <span className="px-2 py-0.5 bg-[#3A4A2E] text-[#F7F5F0] rounded-[2px]">
                         {readingArticle.readTime}
                       </span>
                     </div>
 
-                    <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif-editorial text-[#1A1C1B] leading-[1.12] tracking-tight">
+                    <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif-editorial text-[#121413] leading-[1.12] tracking-tight">
                       {readingArticle.title}
                     </h1>
 
                     {readingArticle.subtitle && (
-                      <p className="text-base sm:text-lg font-serif-editorial italic text-[#5E645F] leading-relaxed">
+                      <p className="text-base sm:text-lg font-serif-editorial italic text-[#3F4540] leading-relaxed">
                         {readingArticle.subtitle}
                       </p>
                     )}
 
-                    <div className="pt-2 flex items-center gap-3 border-t border-[#E2DDD5]/60 text-xs font-mono-spec text-[#5E645F]">
-                      <div className="w-8 h-8 rounded-full bg-[#526442] text-[#FAF9F7] flex items-center justify-center font-bold">
+                    <div className="pt-3 flex items-center gap-3 border-t border-[#B8B2A4] text-xs font-mono-spec text-[#3F4540]">
+                      <div className="w-8 h-8 rounded-[3px] bg-[#3A4A2E] text-[#F7F5F0] flex items-center justify-center font-bold">
                         {readingArticle.author.charAt(0)}
                       </div>
                       <div>
-                        <strong className="text-[#1A1C1B] block">{readingArticle.author}</strong>
+                        <strong className="text-[#121413] block">{readingArticle.author}</strong>
                         {readingArticle.authorRole && (
-                          <span className="text-[11px] text-[#7A8279]">{readingArticle.authorRole}</span>
+                          <span className="text-[11px] text-[#3F4540]">{readingArticle.authorRole}</span>
                         )}
                       </div>
                     </div>
                   </div>
 
-                  {/* Hero Cover Image */}
-                  <JournalReadingHero
-                    article={readingArticle}
-                  />
-
-                  {/* Executive Summary & Clinical Keypoints Box */}
+                  {/* Key Takeaways Box (Full 1px Architectural Border, No Left Accent Bar) */}
                   {readingArticle.clinicalKeypoints && (
-                    <div className="p-6 sm:p-7 bg-[#FAF9F7] border-l-4 border-[#526442] border-y border-r border-[#E2DDD5] rounded-[3px] space-y-4 shadow-xs">
-                      <div className="flex items-center gap-2 text-[#526442] text-xs font-mono-spec font-bold uppercase tracking-wider">
+                    <div className="p-6 sm:p-7 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] space-y-4 shadow-xs">
+                      <div className="flex items-center gap-2 text-[#3A4A2E] text-xs font-mono-spec font-bold uppercase tracking-wider">
                         <Sparkles className="w-4 h-4" />
-                        <span>CLINICAL SUMMARY &amp; KEY PROTOCOL FINDINGS</span>
+                        <span>WHAT YOU WILL LEARN</span>
                       </div>
-                      <p className="text-sm font-medium text-[#1A1C1B] leading-relaxed">
+                      <p className="text-sm font-medium text-[#121413] leading-relaxed">
                         {readingArticle.summary}
                       </p>
-                      <ul className="space-y-2.5 pt-2 border-t border-[#E2DDD5]/60">
+                      <ul className="space-y-2.5 pt-2 border-t border-[#B8B2A4]">
                         {readingArticle.clinicalKeypoints.map((point, i) => (
-                          <li key={i} className="flex items-start gap-2.5 text-xs text-[#5E645F]">
-                            <CheckCircle2 className="w-4 h-4 text-[#526442] shrink-0 mt-0.5" />
+                          <li key={i} className="flex items-start gap-2.5 text-xs text-[#3F4540]">
+                            <CheckCircle2 className="w-4 h-4 text-[#3A4A2E] shrink-0 mt-0.5" />
                             <span>{point}</span>
                           </li>
                         ))}
@@ -382,54 +424,59 @@ export const JournalView: React.FC<JournalViewProps> = ({
                   )}
 
                   {/* Multi-Section Narrative */}
-                  <div className="space-y-8 text-[#1A1C1B] font-serif-editorial leading-relaxed">
-                    {readingArticle.content && readingArticle.content.map((block, idx) => {
-                      if (block.startsWith('## ')) {
+                  <div className="space-y-7 text-[#121413] font-serif-editorial leading-relaxed">
+                    {readingArticle.content &&
+                      readingArticle.content.map((block, idx) => {
+                        if (block.startsWith("## ")) {
+                          return (
+                            <h2
+                              key={idx}
+                              className="text-2xl font-serif-editorial text-[#121413] font-semibold tracking-tight pt-4 border-b border-[#B8B2A4] pb-2"
+                            >
+                              {block.replace("## ", "")}
+                            </h2>
+                          );
+                        }
+                        if (block.startsWith("> ")) {
+                          return (
+                            <blockquote
+                              key={idx}
+                              className="p-5 my-4 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] italic text-[#121413] font-serif-editorial text-base sm:text-lg leading-relaxed"
+                            >
+                              “{block.replace("> ", "").replace(/^"|"$/g, "")}”
+                            </blockquote>
+                          );
+                        }
+                        if (block.startsWith("• ")) {
+                          return (
+                            <div
+                              key={idx}
+                              className="flex items-start gap-2.5 text-sm sm:text-base text-[#3F4540] font-sans leading-relaxed pl-2"
+                            >
+                              <span className="text-[#3A4A2E] font-bold mt-0.5">•</span>
+                              <p>{block.replace("• ", "")}</p>
+                            </div>
+                          );
+                        }
                         return (
-                          <h2
+                          <p
                             key={idx}
-                            className="text-2xl font-serif-editorial text-[#1A1C1B] font-semibold tracking-tight pt-4 border-b border-[#E2DDD5]/50 pb-2"
+                            className="text-sm sm:text-base text-[#3F4540] font-sans leading-relaxed"
                           >
-                            {block.replace('## ', '')}
-                          </h2>
+                            {block}
+                          </p>
                         );
-                      }
-                      if (block.startsWith('> ')) {
-                        return (
-                          <blockquote
-                            key={idx}
-                            className="p-4 sm:p-5 my-3 bg-[#F2EFE9]/70 border-l-3 border-[#526442] rounded-[2px] italic text-[#1A1C1B] font-serif-editorial text-base sm:text-lg leading-relaxed"
-                          >
-                            {block.replace('> ', '').replace(/^"|"$/g, '')}
-                          </blockquote>
-                        );
-                      }
-                      if (block.startsWith('• ')) {
-                        return (
-                          <div key={idx} className="flex items-start gap-2.5 text-sm sm:text-base text-[#464D44] font-sans font-light leading-relaxed pl-2">
-                            <span className="text-[#526442] font-bold mt-1">•</span>
-                            <p>{block.replace('• ', '')}</p>
-                          </div>
-                        );
-                      }
-                      return (
-                        <p
-                          key={idx}
-                          className="text-sm sm:text-base text-[#464D44] font-sans font-light leading-relaxed"
-                        >
-                          {block}
-                        </p>
-                      );
-                    })}
+                      })}
                   </div>
 
-                  {/* INCI Clinical Footnotes & Studies / References */}
-                  {((readingArticle.references && readingArticle.references.length > 0) || (readingArticle.studies && readingArticle.studies.length > 0)) && (
-                    <div className="pt-6 border-t border-[#E2DDD5] space-y-3">
-                      <h3 className="text-xs font-mono-spec uppercase text-[#526442] font-bold tracking-wider">
-                        REFERENCED CLINICAL LITERATURE
+                  {/* Further Reading / References */}
+                  {((readingArticle.references && readingArticle.references.length > 0) ||
+                    (readingArticle.studies && readingArticle.studies.length > 0)) && (
+                    <div className="pt-6 border-t border-[#B8B2A4] space-y-3">
+                      <h3 className="text-xs font-mono-spec uppercase text-[#3A4A2E] font-bold tracking-wider">
+                        SOURCES &amp; FURTHER READING
                       </h3>
-                      <ul className="space-y-1.5 text-xs font-mono-spec text-[#7A8279]">
+                      <ul className="space-y-1.5 text-xs font-mono-spec text-[#3F4540]">
                         {(readingArticle.references || readingArticle.studies || []).map((ref, idx) => (
                           <li key={idx} className="flex items-start gap-2">
                             <span>[{idx + 1}]</span>
@@ -441,11 +488,12 @@ export const JournalView: React.FC<JournalViewProps> = ({
                   )}
                 </div>
 
-                {/* Right: Formulation Synergies & Author Credentialing (4 cols) */}
+                {/* Right: Recommended Formulas */}
                 <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
-                  {/* Related Clinical Formulation Cards */}
                   {(() => {
-                    const productIds = readingArticle.relatedProducts || (readingArticle.relatedProductId ? [readingArticle.relatedProductId] : []);
+                    const productIds =
+                      readingArticle.relatedProducts ||
+                      (readingArticle.relatedProductId ? [readingArticle.relatedProductId] : []);
                     const matchedProducts = productIds
                       .map((id) => PRODUCTS.find((p) => p.id === id))
                       .filter((p): p is Product => !!p);
@@ -454,9 +502,9 @@ export const JournalView: React.FC<JournalViewProps> = ({
 
                     return (
                       <div className="space-y-4">
-                        <div className="text-xs font-mono-spec uppercase text-[#526442] font-bold tracking-wider flex items-center gap-1.5">
+                        <div className="text-xs font-mono-spec uppercase text-[#3A4A2E] font-bold tracking-wider flex items-center gap-1.5">
                           <Layers className="w-3.5 h-3.5" />
-                          <span>REFERENCED FORMULATIONS ({matchedProducts.length})</span>
+                          <span>MENTIONED IN THIS GUIDE ({matchedProducts.length})</span>
                         </div>
                         {matchedProducts.map((relatedProduct) => (
                           <RelatedJournalProductCard
@@ -471,57 +519,56 @@ export const JournalView: React.FC<JournalViewProps> = ({
                     );
                   })()}
 
-                  {/* Dermatological Standard Guarantee */}
-                  <div className="p-5 bg-[#F2EFE9]/60 border border-[#E2DDD5] rounded-[3px] space-y-2.5 text-xs font-mono-spec text-[#5E645F] text-left">
-                    <div className="flex items-center gap-2 text-[#1A1C1B] font-bold uppercase text-[11px]">
-                      <ShieldCheck className="w-4 h-4 text-[#526442]" />
-                      <span>THE AEGIS CLINICAL STANDARD</span>
+                  <div className="p-5 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] space-y-2.5 text-xs font-mono-spec text-[#3F4540] text-left">
+                    <div className="flex items-center gap-2 text-[#121413] font-bold uppercase text-[11px]">
+                      <ShieldCheck className="w-4 h-4 text-[#3A4A2E]" />
+                      <span>PLAIN-ENGLISH PROMISE</span>
                     </div>
-                    <p className="text-[11px] text-[#5E645F] leading-relaxed">
-                      All articles are authored by cosmetic chemists, board-certified dermatologists, and clinical researchers. We cite randomized double-blind placebo trials.
+                    <p className="text-[11px] text-[#3F4540] leading-relaxed">
+                      Every guide is reviewed for practical accuracy so you know exactly what each ingredient does without deciphering lab jargon.
                     </p>
-                    <div className="pt-2 border-t border-[#E2DDD5]/60 flex items-center justify-between text-[10px] text-[#526442] font-bold uppercase">
-                      <span>100% INDEPENDENT RESEARCH</span>
-                      <span>NO SPONSORED BIAS</span>
+                    <div className="pt-2 border-t border-[#B8B2A4] flex items-center justify-between text-[10px] text-[#3A4A2E] font-bold uppercase">
+                      <span>CLEAR GUIDANCE</span>
+                      <span>ZERO FLUFF</span>
                     </div>
                   </div>
                 </div>
               </div>
             </motion.div>
           ) : (
-            /* VIEW 2: Journal Directory / Catalog Index */
             <motion.div
               key="catalog-index"
-              initial={{ opacity: 0 }}
+              initial={prefersReducedMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+              transition={{ duration: 0.24 }}
               className="space-y-12"
             >
-              {/* Journal Masthead / Editorial Header */}
+              {/* Masthead */}
               <div className="text-left space-y-4 max-w-3xl">
-                <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#F2EFE9] border border-[#E2DDD5] rounded-[3px] text-[10px] font-mono-spec uppercase font-bold text-[#526442]">
+                <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[3px] text-[10px] font-mono-spec uppercase font-bold text-[#3A4A2E]">
                   <BookOpen className="w-3.5 h-3.5" />
-                  <span>CLINICAL ARCHIVES · DERMATOLOGICAL SCIENCE FOR MEN</span>
+                  <span>CLEAR HABITS. BETTER SKIN.</span>
                 </div>
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif-editorial font-normal text-[#1A1C1B] leading-[1.08] tracking-tight">
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif-editorial font-normal text-[#121413] leading-[1.08] tracking-tight">
                   THE AEGIS JOURNAL
                 </h1>
-                <p className="text-base sm:text-lg text-[#5E645F] font-light leading-relaxed">
-                  Skin science, without the noise.
+                <p className="text-base sm:text-lg text-[#3F4540] leading-relaxed">
+                  Straightforward guides to daily skin care.
                 </p>
               </div>
 
-              {/* Category Filter Pills */}
-              <div className="flex flex-wrap items-center gap-2 pb-2 border-b border-[#E2DDD5]">
+              {/* Category Filter Tabs */}
+              <div className="flex flex-wrap items-center gap-2 pb-3 border-b border-[#B8B2A4]">
                 {categories.map((cat) => (
                   <button
                     key={cat}
+                    type="button"
                     onClick={() => setSelectedCategory(cat)}
-                    className={`px-3.5 py-1.5 rounded-[3px] text-[11px] font-mono-spec uppercase font-medium transition-all cursor-pointer ${
+                    className={`px-3.5 py-1.5 rounded-[3px] text-[11px] font-mono-spec uppercase font-semibold transition-colors cursor-pointer ${
                       selectedCategory === cat
-                        ? "bg-[#1A1C1B] text-[#FAF9F7] font-bold shadow-xs"
-                        : "bg-[#F2EFE9] text-[#5E645F] hover:text-[#1A1C1B] hover:bg-[#F2EFE9] border border-[#E2DDD5]"
+                        ? "bg-[#3A4A2E] text-[#F7F5F0]"
+                        : "bg-[#F7F5F0] text-[#3F4540] hover:text-[#121413] hover:border-[#3A4A2E] border border-[#B8B2A4]"
                     }`}
                   >
                     {cat}
@@ -531,43 +578,46 @@ export const JournalView: React.FC<JournalViewProps> = ({
 
               {/* Journal Articles Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {filteredArticles.map((article) => (
+                {filteredArticles.map((article, idx) => (
                   <JournalCard
                     key={article.id}
                     article={article}
+                    index={idx}
+                    prefersReducedMotion={prefersReducedMotion}
                     onSelect={(a) => setReadingArticle(a)}
                   />
                 ))}
               </div>
 
               {/* Personalized Routine Diagnostic Prompt */}
-              <div className="p-8 sm:p-10 bg-[#1A1C1B] text-[#FAF9F7] rounded-[4px] border border-[#3E453D] relative overflow-hidden text-left shadow-md">
+              <div className="p-8 sm:p-10 bg-[#181A19] text-[#F7F5F0] rounded-[4px] border border-[#3E453D] relative overflow-hidden text-left shadow-md">
                 <div className="max-w-2xl space-y-3 relative z-10">
                   <span className="text-[10px] font-mono-spec uppercase tracking-[0.2em] text-[#8C9B86] block font-bold">
-                    SYSTEM FORMULATION ENGINE
+                    60-SECOND ROUTINE CHECK
                   </span>
-                  <h3 className="text-2xl sm:text-3xl font-serif-editorial text-[#FAF9F7]">
-                    Unsure which clinical active matches your skin barrier?
+                  <h3 className="text-2xl sm:text-3xl font-serif-editorial text-[#F7F5F0]">
+                    Not sure where to start?
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#E2DDD5] font-light leading-relaxed">
-                    Take our 60-second physiological diagnostic to receive a tailored routine matched to your sebum level, shave frequency, and environment.
+                  <p className="text-xs sm:text-sm text-[#D6D1C6] leading-relaxed">
+                    Answer five quick questions about your oiliness, shaving schedule, and sun exposure to get a tailored 3-step routine.
                   </p>
                   <div className="pt-2">
                     <button
+                      type="button"
                       onClick={() => {
-                        setCurrentView("quiz");
+                        setCurrentView("skin-analyst");
                         window.scrollTo({ top: 0, behavior: "smooth" });
                       }}
-                      className="px-6 py-3 bg-[#FAF9F7] hover:bg-[#F2EFE9] text-[#1A1C1B] text-xs font-mono-spec uppercase font-bold tracking-wider rounded-[3px] transition-colors cursor-pointer"
+                      className="btn-liquid-olive px-6 py-3 bg-[#3A4A2E] hover:bg-[#2B3821] text-[#F7F5F0] text-xs font-mono-spec uppercase font-bold tracking-wider rounded-[3px] transition-colors cursor-pointer"
                     >
-                      START SKIN DIAGNOSTIC
+                      OPEN SKIN ANALYST
                     </button>
                   </div>
                 </div>
               </div>
             </motion.div>
           )}
-        </AnimatePresence>
+        </LayoutGroup>
       </div>
     </div>
   );

@@ -1,48 +1,58 @@
 @import "tailwindcss";
 
 @theme {
-  --color-olive: #526442;
-  --color-olive-hover: #3E453D;
-  --color-olive-muted: #8C9B86;
+  --color-olive: #3A4A2E;
+  --color-olive-hover: #2B3821;
+  --color-olive-muted: #526442;
 
-  --color-cream: #F2EFE9;
-  --color-cream-canvas: #F2EFE9;
-  --color-cream-surface: #FAF9F7;
-  --color-cream-border: #E2DDD5;
-  --color-cream-container: #EAE5DD;
+  --color-cream: #EAE5D9;
+  --color-cream-canvas: #EAE5D9;
+  --color-cream-surface: #F7F5F0;
+  --color-cream-border: #B8B2A4;
+  --color-cream-container: #E2DCD0;
 
-  --color-charcoal: #1A1C1B;
-  --color-charcoal-surface: #222523;
+  --color-charcoal: #121413;
+  --color-charcoal-surface: #181A19;
   --color-charcoal-border: #3E453D;
-  --color-charcoal-muted: #5E645F;
+  --color-charcoal-muted: #3F4540;
 
-  --color-clay: #9A806C;
-  --color-sage: #8C9B86;
+  --color-clay: #8B715E;
+  --color-sage: #7A8B74;
 
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-serif: 'Playfair Display', Georgia, serif;
   --font-mono: 'JetBrains Mono', monospace;
 }
 
 @layer base {
   :root {
-    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-serif: 'Playfair Display', Georgia, serif;
     --font-mono: 'JetBrains Mono', monospace;
 
-    /* Canonical Single Source of Truth Color Palette */
-    --color-bg-primary: #F2EFE9;       /* Warm Mineral Canvas */
-    --color-bg-secondary: #F2EFE9;     /* Soft Limestone */
-    --color-surface: #FAF9F7;          /* Warm Ivory Card Surface */
-    --color-text-primary: #1A1C1B;     /* Deep Charcoal */
-    --color-text-muted: #5E645F;       /* Muted Charcoal */
-    --color-accent-olive: #526442;     /* Deep Olive Primary */
-    --color-accent-clay: #9A806C;      /* Muted Clay */
-    --color-accent-mineral: #8C9B86;   /* Botanical Sage Tone */
-    --color-border: #E2DDD5;           /* Soft Stone Border */
-    --color-dark-section: #1A1C1B;     /* Deep Charcoal Section */
-    --color-dark-surface: #222523;     /* Dark Card Surface */
-    --color-dark-border: #3E453D;      /* Dark Card Border */
+    /* High-Contrast Warm Stone-Ivory & Basalt Architectural Design System */
+    --color-bg-primary: #EAE5D9;       /* Warm Stone-Ivory Canvas */
+    --color-bg-secondary: #E2DCD0;     /* Recessed Stone Surface */
+    --color-surface: #F7F5F0;          /* Crisp Elevated Mineral Card */
+    --color-text-primary: #121413;     /* Obsidian-Charcoal Ink */
+    --color-text-muted: #3F4540;       /* High-Contrast Muted Slate */
+    --color-accent-olive: #3A4A2E;     /* Deep Forest Olive Primary */
+    --color-accent-olive-hover: #2B3821;
+    --color-accent-clay: #8B715E;
+    --color-accent-mineral: #7A8B74;
+    --color-border: #B8B2A4;           /* Sharp 1px Architectural Hairline Border */
+    --color-dark-section: #181A19;     /* Dark Basalt Stage / Footer */
+    --color-dark-surface: #202321;     /* Dark Basalt Elevated Card */
+    --color-dark-border: #3E453D;      /* Dark Hairline Border */
+  }
+
+  html.dark {
+    --color-bg-primary: #121413;
+    --color-bg-secondary: #181A19;
+    --color-surface: #1E2220;
+    --color-text-primary: #F7F5F0;
+    --color-text-muted: #A3ACA7;
+    --color-border: #3E453D;
   }
 
   html {
@@ -50,16 +60,19 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    background-color: var(--color-bg-primary, #EAE5D9);
+    color-scheme: light dark;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: var(--color-bg-primary);
-    color: var(--color-text-primary);
+    background-color: var(--color-bg-primary, #EAE5D9);
+    color: var(--color-text-primary, #121413);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overscroll-behavior-y: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 }
 
@@ -73,63 +86,201 @@
   letter-spacing: 0.06em;
 }
 
-/* Subtle Mineral Surface Styles */
+/* Warm Stone-Ivory Surface Utilities */
 .bg-mineral {
-  background-color: #F2EFE9;
+  background-color: #EAE5D9;
 }
 
 .bg-limestone {
-  background-color: #F2EFE9;
+  background-color: #E2DCD0;
 }
 
 .bg-ivory {
-  background-color: #FAF9F7;
+  background-color: #F7F5F0;
 }
 
 .bg-charcoal {
-  background-color: #1A1C1B;
+  background-color: #181A19;
 }
 
 .bg-olive {
-  background-color: #526442;
+  background-color: #3A4A2E;
 }
 
 .text-charcoal {
-  color: #1A1C1B;
+  color: #121413;
 }
 
 .text-olive {
-  color: #526442;
+  color: #3A4A2E;
 }
 
 .text-clay {
-  color: #9A806C;
+  color: #8B715E;
 }
 
 .border-stone-custom {
-  border-color: #E2DDD5;
+  border-color: #B8B2A4;
 }
 
-/* Luxury button styling */
+/* Liquid-Fill Forest-Olive Button Kinetics */
+.btn-liquid-olive {
+  position: relative;
+  overflow: hidden;
+  background-color: #3A4A2E;
+  color: #F7F5F0;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 240ms ease, box-shadow 240ms ease;
+}
+
+.btn-liquid-olive::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.14) 50%, transparent 100%);
+  transform: translateX(-110%);
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-liquid-olive:hover {
+  background-color: #2B3821;
+}
+
+.btn-liquid-olive:hover::before {
+  transform: translateX(110%);
+}
+
+.btn-liquid-olive:active {
+  transform: scale(0.98);
+}
+
+/* Tactile Architectural Card Border Light-Trace */
+.kinetic-card-trace {
+  position: relative;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease, box-shadow 280ms ease;
+}
+
+.kinetic-card-trace:hover {
+  border-color: #3A4A2E;
+  box-shadow: 0 18px 38px -22px rgba(18, 20, 19, 0.28);
+}
+
 .btn-primary-olive {
-  background-color: #526442;
-  color: #FAF9F7;
-  transition: all 0.2s ease-in-out;
+  background-color: #3A4A2E;
+  color: #F7F5F0;
+  transition: all 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .btn-primary-olive:hover {
-  background-color: #3E453D;
+  background-color: #2B3821;
 }
 
 .btn-secondary-stone {
   background-color: transparent;
-  border: 1px solid #E2DDD5;
-  color: #1A1C1B;
-  transition: all 0.2s ease-in-out;
+  border: 1px solid #B8B2A4;
+  color: #121413;
+  transition: all 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .btn-secondary-stone:hover {
-  background-color: rgba(226, 221, 213, 0.35);
-  border-color: #1A1C1B;
+  background-color: rgba(226, 220, 208, 0.65);
+  border-color: #121413;
 }
+
+/* Synchronized GPU-composited glass sheen sweep for Hero product cards */
+@keyframes aegis-glass-sheen {
+  0%, 58% {
+    transform: translate3d(-155%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  65% {
+    opacity: 0.9;
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(265%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.aegis-glass-sheen {
+  animation: aegis-glass-sheen 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* Crisp 0.46s specular light-sweep re-triggered on active focus/hover */
+@keyframes aegis-glass-sheen-sweep {
+  0% {
+    transform: translate3d(-130%, 0, 0) skewX(-24deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.92;
+  }
+  78% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(280%, 0, 0) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+.aegis-glass-sheen-sweep {
+  animation: aegis-glass-sheen-sweep 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aegis-glass-sheen,
+  .aegis-glass-sheen-sweep {
+    animation: none;
+    opacity: 0;
+  }
+
+  .aegis-hero-heading-reveal,
+  .aegis-heading-reveal-pending,
+  .aegis-heading-reveal-visible,
+  .font-serif-editorial {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Smooth GPU-composited fade-in + 12px upward slide for Hero heading with zero blank flash */
+@keyframes aegisHeroEntrance {
+  0% {
+    opacity: 0.78;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.aegis-hero-heading-reveal {
+  animation: aegisHeroEntrance 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.aegis-heading-reveal-pending {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.aegis-heading-reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 
 /* Custom subtle vertical scrollbar */
 ::-webkit-scrollbar {
@@ -140,15 +291,14 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #526442;
+  background: #3A4A2E;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3E453D;
+  background: #2B3821;
 }
 
-/* Firefox scrollbar */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #526442 transparent;
+  scrollbar-color: #3A4A2E transparent;
 }

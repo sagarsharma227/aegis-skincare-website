@@ -88,7 +88,7 @@ export const CLEANSERS: Product[] = [
       pmUse: true,
       targetSkin: 'All skin types, oily/combination'
     },
-    completeRoutineItemIds: ['aegis-wash', 'aegis-clear', 'aegis-shield'],
+    completeRoutineItemIds: ['aegis-wash', 'aegis-clear', 'aegis-shield-matte'],
     completeRoutineDiscount: 348,
     protocolAM: 'Lather 1 pump in palms with water. Massage over face for 30 seconds, then rinse.',
     protocolPM: 'Use nightly to remove daytime sunscreen, sweat, and city pollution.',
@@ -104,13 +104,13 @@ export const CLEANSERS: Product[] = [
         answer: 'No. Formulated at physiological pH 5.5 with Pro-Vitamin B5 to protect the acid mantle.'
       }
     ],
-    image: '/images/products/aegis-wash.jpg',
+    image: '/aegis-wash.jpg',
     galleryImages: [
-      'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=800&q=80'
+      '/aegis-wash.jpg',
+      '/aegis-starter-bundle.jpg',
+      '/aegis-hydra.jpg'
     ],
-    pairsWith: ['aegis-clear', 'aegis-shield', 'aegis-hydra']
+    pairsWith: ['aegis-clear', 'aegis-shield-matte', 'aegis-hydra']
   },
   {
     id: 'aegis-purify',
@@ -211,11 +211,11 @@ export const CLEANSERS: Product[] = [
         answer: 'Mild initial purging can occur during the first 1-2 weeks as trapped pore debris clears.'
       }
     ],
-    image: '/images/products/aegis-purify.jpg',
+    image: '/aegis-purify.jpg',
     galleryImages: [
-      'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1615397323058-29a393fbab93?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=800&q=80'
+      '/aegis-purify.jpg',
+      '/aegis-clear-routine.jpg',
+      '/aegis-clear.jpg'
     ],
     pairsWith: ['aegis-clear', 'aegis-shield-matte', 'aegis-hydra']
   },
@@ -318,12 +318,12 @@ export const CLEANSERS: Product[] = [
         answer: 'No. It is a non-foaming lotion cleanser designed specifically to avoid barrier disruption.'
       }
     ],
-    image: '/images/products/aegis-calm.jpg',
+    image: '/aegis-calm.jpg',
     galleryImages: [
-      'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?auto=format&fit=crop&w=800&q=80'
+      '/aegis-calm.jpg',
+      '/aegis-repair.jpg',
+      '/aegis-recover.jpg'
     ],
-    pairsWith: ['aegis-repair', 'aegis-recover', 'aegis-shield']
+    pairsWith: ['aegis-repair', 'aegis-recover', 'aegis-shield-matte']
   }
 ];

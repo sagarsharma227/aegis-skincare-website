@@ -100,11 +100,11 @@ export const SERUMS: Product[] = [
         answer: 'No. Formulated free of drying alcohols, fragrance, and essential oils to provide instant relief.'
       }
     ],
-    image: '/images/products/aegis-repair.jpg',
+    image: '/aegis-repair.jpg',
     galleryImages: [
-      'https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=800&q=80'
+      '/aegis-repair.jpg',
+      '/aegis-calm.jpg',
+      '/aegis-recover.jpg'
     ],
     pairsWith: ['aegis-calm', 'aegis-recover', 'aegis-after']
   },
@@ -195,9 +195,9 @@ export const SERUMS: Product[] = [
       pmUse: true,
       targetSkin: 'Oily, combination, acne-prone'
     },
-    completeRoutineItemIds: ['aegis-wash', 'aegis-clear', 'aegis-shield'],
-    completeRoutineDiscount: 348,
-    protocolAM: 'Apply 2 drops before AEGIS SHIELD to maintain matte skin throughout the day.',
+    completeRoutineItemIds: ['aegis-purify', 'aegis-clear', 'aegis-shield-matte'],
+    completeRoutineDiscount: 278,
+    protocolAM: 'Apply 2 drops before AEGIS SHIELD MATTE SPF 50 to maintain an invisible matte finish throughout the day.',
     protocolPM: 'Apply 3 drops after cleansing to work on pore clearance overnight.',
     whoItsFor: 'Men with persistent blackheads, midday oily shine, or razor bumps.',
     fullIngredients: 'Aqua, Niacinamide (10.0%), Salicylic Acid (2.0%), Glycerin, Zinc PCA (1.0%), Centella Asiatica Extract, Sodium Hyaluronate, Allantoin, Propanediol, Phenoxyethanol, Ethylhexylglycerin.',
@@ -207,13 +207,13 @@ export const SERUMS: Product[] = [
         answer: 'No. Formulated as a fast-absorbing water-gel that dries completely weightless and matte.'
       }
     ],
-    image: '/images/products/aegis-clear.jpg',
+    image: '/aegis-clear.jpg',
     galleryImages: [
-      'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1580870059805-47c63be3db94?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=800&q=80'
+      '/aegis-clear.jpg',
+      '/aegis-clear-routine.jpg',
+      '/aegis-purify.jpg'
     ],
-    pairsWith: ['aegis-wash', 'aegis-shield', 'aegis-repair']
+    pairsWith: ['aegis-purify', 'aegis-shield-matte', 'aegis-repair']
   },
   {
     id: 'aegis-even',
@@ -291,7 +291,7 @@ export const SERUMS: Product[] = [
       }
     ],
     compatibility: {
-      worksWellWith: ['AEGIS WASH', 'AEGIS HYDRA', 'AEGIS SHIELD'],
+      worksWellWith: ['AEGIS WASH', 'AEGIS HYDRA', 'AEGIS SHIELD MATTE SPF 50'],
       useCarefullyWith: ['Do not layer with high-strength peeling acids on the same morning'],
       explanation: 'Gentle enough for daily use even on skin prone to flushing or post-shave redness.'
     },
@@ -318,12 +318,12 @@ export const SERUMS: Product[] = [
         answer: 'Yes, but if you have open razor nicks, use AEGIS AFTER first and apply AEGIS EVEN the following day.'
       }
     ],
-    image: '/images/products/aegis-even.jpg',
+    image: '/aegis-even.jpg',
     galleryImages: [
-      'https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1629198688000-71f23e745b6e?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1608248593883-7d727b4074ee?auto=format&fit=crop&w=800&q=80'
+      '/aegis-even.jpg',
+      '/aegis-even-routine.jpg',
+      '/aegis-wash.jpg'
     ],
-    pairsWith: ['aegis-wash', 'aegis-hydra', 'aegis-shield']
+    pairsWith: ['aegis-wash', 'aegis-hydra', 'aegis-shield-matte']
   }
 ];

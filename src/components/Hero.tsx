@@ -1,297 +1,680 @@
-import React, { useState, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { NavView, Product } from '../types';
-import { HeroCanvas } from './HeroCanvas';
-import { ArrowRight, Sparkles, ShieldCheck, Star, Check, ShoppingBag } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
-import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
-import { useImageStore } from '../hooks/useImageStore';
+import { resolveProductImage } from '../utils/productImages';
 import { AegisImage } from './AegisImage';
+import { ArrowRight, Check, Minus, Plus, ShoppingBag } from 'lucide-react';
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform
+} from 'motion/react';
 
 interface HeroProps {
   setCurrentView: (view: NavView) => void;
   onSelectProduct?: (productId: string) => void;
   onAddToCart?: (product: Product, quantity?: number) => void;
+  isCarouselPaused?: boolean;
 }
 
-const showcaseContainerVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.8,
-      ease: [0.16, 1, 0.3, 1],
-      staggerChildren: 0.09,
-      delayChildren: 0.12
-    }
-  }
+const CINEMATIC_ORBIT_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const CINEMATIC_ORBIT_TRANSITION = {
+  duration: 0.38,
+  ease: CINEMATIC_ORBIT_EASE
 };
+const HERO_SHUFFLE_INTERVAL_MS = 2200;
+const HERO_ENTRANCE_DURATION = 0.36;
+const HERO_ENTRANCE_STAGGER = 0.065;
 
-const showcaseItemVariants = {
-  hidden: { opacity: 0, y: 15 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.55,
-      ease: [0.16, 1, 0.3, 1]
-    }
+interface TriadBottleSlot {
+  id: 'aegis-purify' | 'aegis-clear' | 'aegis-shield-matte';
+  step: string;
+}
+
+const TRIAD_SLOTS: TriadBottleSlot[] = [
+  {
+    id: 'aegis-purify',
+    step: '01 PURIFY'
+  },
+  {
+    id: 'aegis-clear',
+    step: '02 CLEAR'
+  },
+  {
+    id: 'aegis-shield-matte',
+    step: '03 SHIELD'
   }
-};
+];
 
-export const Hero: React.FC<HeroProps> = ({ setCurrentView, onSelectProduct, onAddToCart }) => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const afterProduct = PRODUCTS.find((p) => p.id === 'aegis-after') || PRODUCTS.find((p) => p.name.includes('AFTER')) || PRODUCTS[0];
-  const [isAdded, setIsAdded] = useState(false);
+interface HeroPedestalCardProps {
+  slot: TriadBottleSlot;
+  index: number;
+  activeSpotlightIndex: number;
+  isDesktop: boolean;
+  canHoverPointer: boolean;
+  product: Product;
+  prefersReducedMotion: boolean;
+  onFocusBottle: (index: number) => void;
+  onSelectProduct?: (productId: string) => void;
+  onHoverChange: (hovered: boolean) => void;
+}
 
-  // Parallax scroll effect for hero depth
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"]
+const HeroPedestalCard: React.FC<HeroPedestalCardProps> = ({
+  slot,
+  index,
+  activeSpotlightIndex,
+  isDesktop,
+  canHoverPointer,
+  product,
+  prefersReducedMotion,
+  onFocusBottle,
+  onSelectProduct,
+  onHoverChange
+}) => {
+  const image = resolveProductImage(product.id, product.image);
+  const pointerStartRef = useRef<{ x: number; y: number } | null>(null);
+  const [hoverSheenKey, setHoverSheenKey] = useState(0);
+
+  const station = (index - activeSpotlightIndex + 3) % 3;
+  const isSpotlight = station === 0;
+  const horizontalSpread = isDesktop ? '110%' : '46%';
+  const enableCardTilt = canHoverPointer && !prefersReducedMotion && isSpotlight;
+
+  // Desktop-only responsive 3D pointer tilt (max +/-4deg) strictly on active center bottle
+  const cardPointerX = useMotionValue(0);
+  const cardPointerY = useMotionValue(0);
+  const cardTiltY = useSpring(useTransform(cardPointerX, [-0.5, 0.5], [-4, 4]), {
+    stiffness: 380,
+    damping: 24,
+    mass: 0.6
   });
-  const parallaxY = useTransform(scrollYProgress, [0, 1], [0, 36]);
+  const cardTiltX = useSpring(useTransform(cardPointerY, [-0.5, 0.5], [4, -4]), {
+    stiffness: 380,
+    damping: 24,
+    mass: 0.6
+  });
 
-  const displayedProduct = afterProduct;
-  const { image: storedHeroImage } = useImageStore(displayedProduct.id, displayedProduct.image);
-  const heroImage = storedHeroImage || '/aegis-after.jpg';
+  useEffect(() => {
+    if (!enableCardTilt) {
+      cardPointerX.set(0);
+      cardPointerY.set(0);
+    }
+  }, [enableCardTilt, cardPointerX, cardPointerY]);
 
-  const handleQuickAdd = () => {
-    if (onAddToCart) {
-      onAddToCart(displayedProduct, 1);
-      setIsAdded(true);
-      setTimeout(() => setIsAdded(false), 2400);
+  const handleCardPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!enableCardTilt) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    cardPointerX.set(nx);
+    cardPointerY.set(ny);
+  };
+
+  const handleCardPointerLeave = () => {
+    onHoverChange(false);
+    cardPointerX.set(0);
+    cardPointerY.set(0);
+  };
+
+  const targetTransform = prefersReducedMotion
+    ? {
+        x: station === 0 ? '0%' : station === 1 ? horizontalSpread : `-${horizontalSpread}`,
+        y: station === 0 ? 0 : 16,
+        scale: station === 0 ? 1 : 0.86,
+        rotateY: 0,
+        opacity: station === 0 ? 1 : 0.78,
+        zIndex: station === 0 ? 30 : 15
+      }
+    : station === 0
+      ? {
+          x: '0%',
+          y: 0,
+          scale: 1,
+          rotateY: 0,
+          opacity: 1,
+          zIndex: 30
+        }
+      : station === 1
+        ? {
+            x: horizontalSpread,
+            y: isDesktop ? 22 : 16,
+            scale: 0.86,
+            rotateY: isDesktop ? -12 : -5,
+            opacity: 0.78,
+            zIndex: 18
+          }
+        : {
+            x: `-${horizontalSpread}`,
+            y: isDesktop ? 22 : 16,
+            scale: 0.86,
+            rotateY: isDesktop ? 12 : 5,
+            opacity: 0.78,
+            zIndex: 12
+          };
+
+  return (
+    <motion.div
+      animate={targetTransform}
+      transition={prefersReducedMotion ? { duration: 0.16 } : CINEMATIC_ORBIT_TRANSITION}
+      onMouseEnter={() => {
+        onHoverChange(true);
+        if (canHoverPointer && !prefersReducedMotion && isSpotlight) {
+          setHoverSheenKey((k) => k + 1);
+        }
+      }}
+      onMouseLeave={handleCardPointerLeave}
+      onPointerMove={handleCardPointerMove}
+      onPointerDown={() => onHoverChange(true)}
+      className="absolute left-1/2 top-4 sm:top-6 -translate-x-1/2 w-[184px] sm:w-[228px] md:w-[248px] lg:w-[282px] flex flex-col items-center will-change-transform"
+    >
+      {/* Brisk, subtle 4px vertical breathing float strictly on centered focal bottle */}
+      <motion.div
+        animate={
+          isSpotlight && !prefersReducedMotion
+            ? { y: [0, -4, 0] }
+            : { y: 0 }
+        }
+        transition={
+          isSpotlight && !prefersReducedMotion
+            ? { duration: 2.6, repeat: Infinity, ease: 'easeInOut' }
+            : { duration: 0.2 }
+        }
+        style={
+          enableCardTilt
+            ? { rotateX: cardTiltX, rotateY: cardTiltY, transformPerspective: 1000 }
+            : undefined
+        }
+        className="w-full will-change-transform"
+      >
+        <button
+          type="button"
+          onPointerDown={(e) => {
+            onHoverChange(true);
+            pointerStartRef.current = { x: e.clientX, y: e.clientY };
+          }}
+          onClick={(e) => {
+            const start = pointerStartRef.current;
+            pointerStartRef.current = null;
+            if (start) {
+              const dist = Math.hypot(e.clientX - start.x, e.clientY - start.y);
+              if (dist > 12) return;
+            }
+            if (!isSpotlight) {
+              onFocusBottle(index);
+              return;
+            }
+            onSelectProduct?.(product.id);
+          }}
+          aria-label={
+            isSpotlight
+              ? `Inspect ${product.name} (${slot.step})`
+              : `Bring ${product.name} into center focus`
+          }
+          className={`group relative w-full [isolation:isolate] overflow-hidden rounded-t-[5px] rounded-b-[2px] border bg-[#141615] transition-[border-color,box-shadow,filter] duration-300 ease-out cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A4A2E] ${
+            isSpotlight
+              ? 'aspect-[4/4.65] border-[#A7B69F] brightness-100 shadow-[0_32px_68px_-16px_rgba(8,10,9,0.85)]'
+              : 'aspect-[4/4.5] border-[#3E453D] brightness-[0.88] hover:brightness-100 hover:border-[#8C9B86] shadow-[0_20px_44px_-20px_rgba(8,10,9,0.55)]'
+          }`}
+        >
+          <AegisImage
+            src={image}
+            alt={product.name}
+            priority={true}
+            containerClassName="w-full h-full pointer-events-none"
+            className="w-full h-full object-cover transition-transform duration-350 ease-out group-hover:scale-[1.03]"
+            fallbackSrc={`/${product.id}.jpg`}
+          />
+
+          {/* Crisp Hover-Only Inspect Cue */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-3 right-3 z-20 px-2.5 py-1 rounded-[2px] bg-[#0B0D0C]/80 border border-[#8C9B86]/60 text-[10px] font-mono-spec uppercase tracking-[0.14em] text-[#F7F5F0] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200"
+          >
+            {isSpotlight ? 'Inspect →' : 'Focus →'}
+          </span>
+
+          {/* Single Brisk Diagonal Specular Sheen on Active Card Focus/Hover */}
+          {!prefersReducedMotion && isSpotlight && (
+            <div
+              key={`sheen-${activeSpotlightIndex}-${hoverSheenKey}-${slot.id}`}
+              aria-hidden="true"
+              className="aegis-glass-sheen-sweep pointer-events-none absolute inset-y-0 -left-1/2 w-2/3 bg-gradient-to-r from-transparent via-white/45 to-transparent"
+            />
+          )}
+
+          {/* Clean Bottom-Edge Gradient Scrim: Product Name + Price ONLY */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 p-3 sm:p-4 bg-gradient-to-t from-[#0B0D0C]/92 via-[#0B0D0C]/62 to-transparent flex items-baseline justify-between gap-2 text-left">
+            <motion.span
+              initial={prefersReducedMotion ? false : { opacity: 0.82, y: 5 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.32,
+                delay: prefersReducedMotion ? 0 : 0.08 + index * 0.045,
+                ease: CINEMATIC_ORBIT_EASE
+              }}
+              className="font-serif-editorial text-xs sm:text-base text-[#F7F5F0] leading-tight truncate"
+            >
+              {product.name}
+            </motion.span>
+            <motion.span
+              initial={prefersReducedMotion ? false : { opacity: 0.82, y: 5 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.32,
+                delay: prefersReducedMotion ? 0 : 0.14 + index * 0.045,
+                ease: CINEMATIC_ORBIT_EASE
+              }}
+              className="text-[10.5px] sm:text-xs font-mono-spec text-[#F7F5F0] font-semibold tabular-nums shrink-0"
+            >
+              ₹{product.price.toLocaleString('en-IN')}
+            </motion.span>
+          </div>
+        </button>
+
+        {/* Architectural Floating Glass-Slab Plinth */}
+        <div
+          aria-hidden="true"
+          className={`mx-auto h-2.5 sm:h-3 w-[94%] rounded-b-[4px] border-x border-b backdrop-blur-md transition-colors duration-250 ${
+            isSpotlight
+              ? 'bg-gradient-to-b from-[#A7B69F]/45 to-[#1F2320]/90 border-[#A7B69F]/70'
+              : 'bg-gradient-to-b from-[#3E453D]/45 to-[#181A19]/90 border-[#3E453D]'
+          }`}
+        />
+      </motion.div>
+
+      {/* Grounded Contact Shadow Pool */}
+      <motion.div
+        aria-hidden="true"
+        animate={{
+          scaleX: isSpotlight ? 1.08 : 0.82,
+          opacity: isSpotlight ? 0.58 : 0.25
+        }}
+        transition={CINEMATIC_ORBIT_TRANSITION}
+        className="mt-3 h-3 w-3/4 rounded-full bg-[#090B0A] blur-md"
+      />
+    </motion.div>
+  );
+};
+
+export const Hero: React.FC<HeroProps> = ({
+  setCurrentView,
+  onSelectProduct,
+  onAddToCart,
+  isCarouselPaused = false
+}) => {
+  const heroRef = useRef<HTMLElement>(null);
+  const prefersReducedMotion = !!useReducedMotion();
+  const [quantity, setQuantity] = useState(1);
+  const [justAdded, setJustAdded] = useState(false);
+
+  const [activeSpotlightIndex, setActiveSpotlightIndex] = useState(1);
+  const [manualResetNonce, setManualResetNonce] = useState(0);
+  const [isStageHovered, setIsStageHovered] = useState(false);
+  const [isStageFocused, setIsStageFocused] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 768 : true
+  );
+  const [canHoverPointer, setCanHoverPointer] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(hover: hover) and (pointer: fine)').matches
+      : false
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const widthMq = window.matchMedia('(min-width: 768px)');
+    const pointerMq = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+    const update = () => {
+      setIsDesktop(widthMq.matches);
+      setCanHoverPointer(pointerMq.matches);
+    };
+
+    update();
+    widthMq.addEventListener('change', update);
+    pointerMq.addEventListener('change', update);
+    return () => {
+      widthMq.removeEventListener('change', update);
+      pointerMq.removeEventListener('change', update);
+    };
+  }, []);
+
+  // Auto-advance carousel with clean pause-on-hover, pause-on-focus, pause-while-modal-open, and timer reset on manual selection
+  useEffect(() => {
+    if (
+      prefersReducedMotion ||
+      isStageHovered ||
+      isStageFocused ||
+      isCarouselPaused
+    ) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      setActiveSpotlightIndex((prev) => (prev + 1) % TRIAD_SLOTS.length);
+    }, HERO_SHUFFLE_INTERVAL_MS);
+
+    return () => window.clearInterval(timer);
+  }, [
+    prefersReducedMotion,
+    isStageHovered,
+    isStageFocused,
+    isCarouselPaused,
+    activeSpotlightIndex,
+    manualResetNonce
+  ]);
+
+  const handleManualSelectIndex = (idx: number) => {
+    setActiveSpotlightIndex(idx);
+    setManualResetNonce((n) => n + 1);
+  };
+
+  const clearRoutineProduct =
+    PRODUCTS.find((p) => p.id === 'aegis-clear-routine') || PRODUCTS[0];
+  const purifyProduct = PRODUCTS.find((p) => p.id === 'aegis-purify') || PRODUCTS[0];
+  const clearSerumProduct = PRODUCTS.find((p) => p.id === 'aegis-clear') || PRODUCTS[0];
+  const shieldMatteProduct =
+    PRODUCTS.find((p) => p.id === 'aegis-shield-matte') || PRODUCTS[0];
+
+  const triadProducts: Record<TriadBottleSlot['id'], Product> = {
+    'aegis-purify': purifyProduct,
+    'aegis-clear': clearSerumProduct,
+    'aegis-shield-matte': shieldMatteProduct
+  };
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start']
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 280,
+    damping: 26,
+    mass: 0.24
+  });
+
+  const washY = useTransform(smoothProgress, [0, 1], [0, -48]);
+  const ringScale = useTransform(smoothProgress, [0, 1], [0.94, 1.32]);
+  const ringRotate = useTransform(smoothProgress, [0, 1], [0, 56]);
+  const stageY = useTransform(smoothProgress, [0, 1], [0, -28]);
+
+  const handleAddClearRoutine = () => {
+    if (!onAddToCart) return;
+    onAddToCart(clearRoutineProduct, quantity);
+    setJustAdded(true);
+    setTimeout(() => setJustAdded(false), 1600);
+  };
+
+  const handleExploreFormulations = () => {
+    const target = document.getElementById('aegis-home-formulations');
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      setCurrentView('shop');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
   return (
-    <section ref={sectionRef} id="aegis-hero" className="relative pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden border-b border-[#E2DDD5]">
-      {/* Background Interactive WebGL/Canvas Particle Mesh */}
-      <HeroCanvas />
+    <section
+      ref={heroRef}
+      id="aegis-hero"
+      aria-label="AEGIS CLEAR ROUTINE Flagship Hero Showcase"
+      className="relative bg-transparent text-[#0B0D0C] border-b border-[#B8B2A4] pt-14 sm:pt-16 lg:pt-20 pb-16 sm:pb-22 lg:pb-24 overflow-hidden select-none"
+    >
+      {/* Subtle Radial Olive Depth Aura Behind Hero Copy */}
+      <motion.div
+        aria-hidden="true"
+        style={prefersReducedMotion ? undefined : { y: washY }}
+        className="absolute inset-0 z-0 pointer-events-none"
+      >
+        <div
+          className="w-full h-full"
+          style={{
+            background:
+              'radial-gradient(ellipse 80% 62% at 50% 68%, rgba(58, 74, 46, 0.14) 0%, rgba(122, 139, 116, 0.06) 46%, rgba(234, 229, 217, 0) 78%)'
+          }}
+        />
+      </motion.div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-          
-          {/* Left Column: Clinical Philosophy & Value Proposition */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
+      {/* FOREGROUND HERO COPY (Fast Snappy Mount + Zero Blank Flash) + 3-PRODUCT PEDESTAL STAGE */}
+      <div className="relative z-20 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-12 lg:space-y-14">
+        <div className="max-w-3xl mx-auto text-center space-y-4 sm:space-y-5 opacity-100">
+          <motion.h1
+            data-hero-immediate="true"
+            initial={prefersReducedMotion ? false : { opacity: 0.78, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="lg:col-span-7 space-y-8 text-left"
+            transition={{
+              duration: prefersReducedMotion ? 0 : HERO_ENTRANCE_DURATION,
+              ease: CINEMATIC_ORBIT_EASE
+            }}
+            className="font-serif-editorial text-4xl sm:text-5xl lg:text-[4rem] text-[#0B0D0C] font-normal leading-[1.05] tracking-tight text-balance opacity-100 will-change-transform"
           >
-            {/* Subtle Clinical Eyebrow */}
-            <div className="inline-flex items-center gap-2.5 px-3 py-1 bg-[#F2EFE9] border border-[#E2DDD5] rounded-[3px] text-[11px] font-mono-spec tracking-[0.2em] uppercase text-[#526442]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#526442] animate-pulse" />
-              <span>PHYSIOLOGICAL PRECISION DERMATOLOGY FOR MEN</span>
-            </div>
+            AEGIS CLEAR ROUTINE
+          </motion.h1>
 
-            {/* Main Headline */}
-            <div className="space-y-4">
-              <motion.h1
-                initial={{ opacity: 0, y: 15 }}
+          <motion.p
+            initial={prefersReducedMotion ? false : { opacity: 0.78, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: prefersReducedMotion ? 0 : HERO_ENTRANCE_DURATION,
+              delay: prefersReducedMotion ? 0 : HERO_ENTRANCE_STAGGER,
+              ease: CINEMATIC_ORBIT_EASE
+            }}
+            className="text-sm sm:text-base text-[#232724] max-w-xl mx-auto leading-relaxed font-medium opacity-100 will-change-transform"
+          >
+            Purify pores, balance oil, and lock down matte SPF 50 all day.
+          </motion.p>
+
+          {/* Primary Purchase Control + Secondary Formulations Link */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0.82, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: prefersReducedMotion ? 0 : HERO_ENTRANCE_DURATION,
+              delay: prefersReducedMotion ? 0 : HERO_ENTRANCE_STAGGER * 2,
+              ease: CINEMATIC_ORBIT_EASE
+            }}
+            className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 opacity-100 will-change-transform"
+          >
+            <div className="flex flex-wrap items-center justify-center gap-2.5">
+              <div className="inline-flex items-center rounded-[3px] bg-[#F7F5F0] border border-[#8E8879] p-0.5 shadow-2xs">
+                <button
+                  id="hero-qty-decrease"
+                  type="button"
+                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                  disabled={quantity <= 1}
+                  aria-label="Decrease routine quantity"
+                  className="w-10 h-10 rounded-[2px] flex items-center justify-center text-[#0B0D0C] hover:bg-[#E2DCD0] disabled:opacity-40 transition-colors cursor-pointer"
+                >
+                  <Minus className="w-3.5 h-3.5" />
+                </button>
+                <span className="w-9 text-center text-xs font-mono-spec font-bold text-[#0B0D0C] tabular-nums">
+                  {quantity}
+                </span>
+                <button
+                  id="hero-qty-increase"
+                  type="button"
+                  onClick={() => setQuantity((q) => Math.min(10, q + 1))}
+                  disabled={quantity >= 10}
+                  aria-label="Increase routine quantity"
+                  className="w-10 h-10 rounded-[2px] flex items-center justify-center text-[#0B0D0C] hover:bg-[#E2DCD0] disabled:opacity-40 transition-colors cursor-pointer"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                </button>
+              </div>
+
+              <motion.button
+                id="hero-add-clear-routine-btn"
+                type="button"
+                onClick={handleAddClearRoutine}
+                initial={prefersReducedMotion ? false : { opacity: 0.84, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl text-[#1A1C1B] font-normal leading-[1.08] tracking-tight"
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.32,
+                  delay: prefersReducedMotion ? 0 : HERO_ENTRANCE_STAGGER * 2.5,
+                  ease: CINEMATIC_ORBIT_EASE
+                }}
+                className="btn-liquid-olive px-6 py-3 rounded-[3px] text-[#F7F5F0] font-mono-spec text-xs uppercase tracking-[0.12em] font-semibold transition-colors shadow-sm flex items-center gap-2.5 cursor-pointer tabular-nums whitespace-nowrap bg-[#3A4A2E] hover:bg-[#2B3821] opacity-100"
               >
-                Your skin isn't complicated. <br className="hidden sm:inline" />
-                <span className="italic text-[#526442]">Your skincare shouldn't be.</span>
-              </motion.h1>
-              <p className="font-sans text-base sm:text-lg text-[#5E645F] max-w-2xl font-light leading-relaxed">
-                Science-backed formulas designed around your skin, your concerns, and your everyday routine.
-              </p>
+                {justAdded ? (
+                  <>
+                    <Check className="w-4 h-4" />
+                    <span>Added Clear Routine to Bag</span>
+                  </>
+                ) : (
+                  <>
+                    <ShoppingBag className="w-4 h-4" />
+                    <span>
+                      Add Hero 3-Step Kit — ₹
+                      {(clearRoutineProduct.price * quantity).toLocaleString('en-IN')}
+                    </span>
+                  </>
+                )}
+              </motion.button>
             </div>
 
-            {/* Core Proof Pillars */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-              <motion.div
-                whileHover={{ scale: 1.02 }}
-                transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                className="p-3.5 bg-[#FAF9F7] border border-[#E2DDD5] rounded-[3px] space-y-1 hover:border-[#526442] hover:shadow-xs transition-colors"
-              >
-                <span className="text-[10px] font-mono-spec text-[#526442] uppercase tracking-wider block font-bold">
-                  ABSORPTION
-                </span>
-                <p className="text-xs text-[#1A1C1B] font-serif-editorial font-medium">
-                  Rapid Penetration
-                </p>
-                <p className="text-[11px] text-[#5E645F] leading-tight">
-                  No greasy film or heavy beard residue.
-                </p>
-              </motion.div>
-
-              <motion.div
-                whileHover={{ scale: 1.02 }}
-                transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                className="p-3.5 bg-[#FAF9F7] border border-[#E2DDD5] rounded-[3px] space-y-1 hover:border-[#526442] hover:shadow-xs transition-colors"
-              >
-                <span className="text-[10px] font-mono-spec text-[#526442] uppercase tracking-wider block font-bold">
-                  TRANSPARENCY
-                </span>
-                <p className="text-xs text-[#1A1C1B] font-serif-editorial font-medium">
-                  100% INCI Disclosure
-                </p>
-                <p className="text-[11px] text-[#5E645F] leading-tight">
-                  Exact percentage disclosures on every carton.
-                </p>
-              </motion.div>
-            </div>
-
-            {/* Primary Calls to Action */}
-            <motion.div 
-              initial={{ opacity: 0, y: 10 }}
+            <motion.button
+              id="hero-explore-formulations-btn"
+              type="button"
+              onClick={handleExploreFormulations}
+              initial={prefersReducedMotion ? false : { opacity: 0.84, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.5 }}
-              className="flex flex-wrap items-center gap-4 pt-2"
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.32,
+                delay: prefersReducedMotion ? 0 : HERO_ENTRANCE_STAGGER * 3,
+                ease: CINEMATIC_ORBIT_EASE
+              }}
+              className="px-4 py-3 text-xs font-mono-spec uppercase tracking-[0.14em] font-bold text-[#0B0D0C] hover:text-[#2B3821] inline-flex items-center gap-1.5 underline underline-offset-4 decoration-[#0B0D0C]/70 hover:decoration-[#2B3821] transition-colors cursor-pointer whitespace-nowrap opacity-100"
             >
-              
-              <button
-                id="hero-quiz-cta"
-                onClick={() => {
-                  setCurrentView('quiz');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className="w-full sm:w-auto px-7 py-3.5 rounded-[4px] bg-[#1A1C1B] hover:bg-[#3E453D] text-[#FAF9F7] font-mono-spec text-xs uppercase tracking-widest font-semibold transition-all shadow-sm flex items-center justify-center gap-2.5 cursor-pointer"
-              >
-                <span>TAKE THE 60-SECOND SKIN ASSESSMENT</span>
-              </button>
-              <button
-                id="hero-shop-all-cta"
-                onClick={() => {
-                  setCurrentView('shop');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className="w-full sm:w-auto px-6 py-3.5 rounded-[4px] bg-transparent hover:bg-[#F2EFE9] text-[#1A1C1B] border border-[#E2DDD5] hover:border-[#1A1C1B] font-mono-spec text-xs uppercase tracking-widest font-medium transition-all flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>SHOP PRODUCTS &rarr;</span>
-              </button>
+              <span>Explore Formulations</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </motion.button>
+          </motion.div>
+        </div>
 
-            </motion.div>
+        {/* 3-BOTTLE INTERACTIVE 3D GLASS-SLAB PEDESTAL SHOWCASE */}
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0.86, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: prefersReducedMotion ? 0 : HERO_ENTRANCE_DURATION,
+            delay: prefersReducedMotion ? 0 : HERO_ENTRANCE_STAGGER * 3.5,
+            ease: CINEMATIC_ORBIT_EASE
+          }}
+          style={prefersReducedMotion ? undefined : { y: stageY }}
+          onMouseEnter={() => setIsStageHovered(true)}
+          onMouseLeave={() => setIsStageHovered(false)}
+          onFocusCapture={() => setIsStageFocused(true)}
+          onBlurCapture={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+              setIsStageFocused(false);
+            }
+          }}
+          className="relative rounded-[4px] border border-[#3E453D] bg-[#181A19] px-4 sm:px-8 pt-6 sm:pt-7 pb-6 sm:pb-7 shadow-[0_32px_72px_-24px_rgba(18,20,19,0.52)] overflow-hidden will-change-transform"
+        >
+          {/* Deep Forest-Olive Radial Illumination & Subtle Architectural Grid */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                'radial-gradient(ellipse 68% 66% at 50% 52%, rgba(58, 74, 46, 0.72) 0%, rgba(32, 35, 33, 0.92) 55%, #181A19 100%)'
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 opacity-[0.09] pointer-events-none"
+            style={{
+              backgroundImage:
+                'linear-gradient(to right, #F7F5F0 1px, transparent 1px), linear-gradient(to bottom, #F7F5F0 1px, transparent 1px)',
+              backgroundSize: '40px 40px'
+            }}
+          />
+
+          {/* Clean Compact Stage Top Label */}
+          <div className="relative z-20 flex items-center justify-between pb-4 border-b border-[#3E453D]/80 text-[10px] font-mono-spec uppercase tracking-[0.2em]">
+            <span className="text-[#8C9B86] font-semibold">DAILY SYSTEM</span>
+          </div>
+
+          {/* Scroll-Linked Concentric Architectural Drafting Rings Behind Floating Pedestals */}
+          <motion.div
+            aria-hidden="true"
+            style={
+              prefersReducedMotion
+                ? undefined
+                : { scale: ringScale, rotate: ringRotate }
+            }
+            className="pointer-events-none absolute left-1/2 top-[52%] -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] sm:w-[520px] sm:h-[520px] lg:w-[660px] lg:h-[660px] flex items-center justify-center z-0 will-change-transform"
+          >
+            <div className="w-full h-full rounded-full border border-[#8C9B86]/32" />
+            <div className="absolute w-[74%] h-[74%] rounded-full border border-dashed border-[#8C9B86]/40" />
+            <div className="absolute w-[48%] h-[48%] rounded-full border border-[#F7F5F0]/22 bg-[#3A4A2E]/22" />
           </motion.div>
 
-          {/* Right Campaign Interactive Hero Formulation Spotlight - AEGIS AFTER with Staggered Viewport Entrance */}
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: false, amount: 0.15 }}
-            variants={showcaseContainerVariants}
-            className="lg:col-span-5"
-          >
-            <div className="relative group">
-              {/* Architectural Surface Frame */}
-              <motion.div
-                whileHover={{ scale: 1.02 }}
-                transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                className="bg-[#FAF9F7] border border-[#E2DDD5] rounded-[4px] p-6 sm:p-7 space-y-4 shadow-sm hover:shadow-md hover:border-[#526442]/60 transition-colors"
-              >
-                
-                {/* Header with Star Rating and Inventory Context Badge */}
-                <motion.div variants={showcaseItemVariants} className="flex items-center justify-between text-[11px] font-mono-spec pb-3 border-b border-[#E2DDD5]">
-                  <div className="flex items-center gap-1.5 text-[#526442] font-bold tracking-wider uppercase">
-                    <Star className="w-3.5 h-3.5 fill-[#526442]" />
-                    <span>5.0 (312 CLINICAL REVIEWS)</span>
-                  </div>
-                  
-                  {/* Subtle Inventory Context Badge */}
-                  <div className="flex items-center gap-1.5">
-                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[2px] bg-[#EFE9DF] text-[#7A5826] border border-[#D5C7B2] text-[9.5px] font-bold tracking-wider uppercase">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#A87B32] animate-pulse" />
-                      Hero Formula
-                    </span>
-                  </div>
-                </motion.div>
+          {/* Horizontal Glass Shelf Horizon Line Behind Bottles */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-8 bottom-[132px] sm:bottom-[140px] h-px bg-gradient-to-r from-transparent via-[#8C9B86]/45 to-transparent z-0"
+          />
 
-                {/* Product Image Area with Subtle Parallax Effect */}
-                <motion.div 
-                  variants={showcaseItemVariants}
-                  id="hero-featured-product"
-                  className="aspect-4/3 bg-[#EAE5DD] rounded-[3px] overflow-hidden flex items-center justify-center border border-[#E2DDD5] relative group/img"
-                >
-                  <AegisImage
-                    src={heroImage}
-                    alt={displayedProduct.name}
-                    priority={true}
-                    containerClassName="w-full h-full"
-                    className="scale-105"
-                    fallbackSrc="https://images.unsplash.com/photo-1599305090598-fe179d501227?auto=format&fit=crop&w=800&q=80"
-                  />
-                </motion.div>
+          {/* Interactive 3-Product Floating Pedestal Stage */}
+          <div className="relative z-10 max-w-5xl mx-auto h-[290px] sm:h-[345px] md:h-[375px] lg:h-[415px] [perspective:1400px]">
+            {TRIAD_SLOTS.map((slot, index) => (
+              <HeroPedestalCard
+                key={slot.id}
+                slot={slot}
+                index={index}
+                activeSpotlightIndex={activeSpotlightIndex}
+                isDesktop={isDesktop}
+                canHoverPointer={canHoverPointer}
+                product={triadProducts[slot.id]}
+                prefersReducedMotion={prefersReducedMotion}
+                onFocusBottle={handleManualSelectIndex}
+                onSelectProduct={onSelectProduct}
+                onHoverChange={setIsStageHovered}
+              />
+            ))}
+          </div>
 
-                {/* Product Copy and Pricing */}
-                <motion.div variants={showcaseItemVariants} className="space-y-1.5 text-left">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <div>
-                      <span className="text-[10px] font-mono-spec uppercase text-[#526442] font-bold block tracking-wider">
-                        POST-SHAVE SOOTHING & RAZOR HEAT RELIEF
-                      </span>
-                      <h3 className="font-serif-editorial text-xl font-medium text-[#1A1C1B]">
-                        {displayedProduct.name}
-                      </h3>
-                    </div>
-                    <div className="text-right">
-                      <div className="flex items-baseline gap-1.5">
-                        {displayedProduct.originalPrice && (
-                          <span className="text-xs font-mono-spec text-[#7A8279] line-through">
-                            ₹{displayedProduct.originalPrice.toLocaleString('en-IN')}
-                          </span>
-                        )}
-                        <span className="font-mono-spec font-bold text-[#1A1C1B] text-base">
-                          ₹{displayedProduct.price.toLocaleString('en-IN')}
-                        </span>
-                      </div>
-                      <span className="text-[9px] font-mono-spec text-[#526442] font-bold block">
-                        −92% RAZOR BURN IN 60 SEC
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="text-[10.5px] font-mono-spec text-[#526442] font-medium bg-[#F2EFE9]/60 px-2 py-1 rounded-[2px]">
-                    Actives: 1.0% Bisabolol · 3.0% Panthenol · Centella · Allantoin
-                  </div>
-                  
-                  <p className="text-xs text-[#5E645F] leading-relaxed line-clamp-2">
-                    100% alcohol-free soothing serum that instantly extinguishes razor burn, seals microscopic nicks, and eliminates post-shave redness with zero sting.
-                  </p>
-                </motion.div>
-
-                {/* Single Add to Bag Action Button */}
-                <motion.div variants={showcaseItemVariants} className="pt-1">
-                  <motion.button 
-                    id="hero-quick-add-btn"
-                    whileTap={{ scale: 0.98 }}
-                    onClick={handleQuickAdd}
-                    className={`w-full py-3.5 rounded-[3px] font-mono-spec text-xs uppercase tracking-wider font-bold transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer ${
-                      isAdded 
-                        ? 'bg-[#1A1C1B] text-[#FAF9F7]' 
-                        : 'bg-[#526442] hover:bg-[#3E453D] text-[#FAF9F7]'
+          {/* Bottom-Left Step Selector Only */}
+          <div className="relative z-20 mt-4 pt-4 border-t border-[#3E453D] flex items-center justify-start">
+            <div className="flex flex-wrap items-center gap-5 sm:gap-7 text-[10px] font-mono-spec uppercase tracking-[0.16em]">
+              {TRIAD_SLOTS.map((slot, idx) => {
+                const isCurrent = idx === activeSpotlightIndex;
+                return (
+                  <button
+                    key={slot.id}
+                    type="button"
+                    onClick={() => handleManualSelectIndex(idx)}
+                    className={`relative pb-2 transition-colors cursor-pointer ${
+                      isCurrent
+                        ? 'text-[#F7F5F0] font-bold'
+                        : 'text-[#B8B2A4] hover:text-[#F7F5F0]'
                     }`}
                   >
-                    {isAdded ? (
-                      <>
-                        <Check className="w-4 h-4 text-[#8C9B86]" />
-                        <span>ADDED {displayedProduct.name} TO BAG</span>
-                      </>
-                    ) : (
-                      <>
-                        <ShoppingBag className="w-3.5 h-3.5 text-[#F2EFE9]" />
-                        <span>ADD TO BAG · ₹{displayedProduct.price.toLocaleString('en-IN')}</span>
-                      </>
+                    <span>{slot.step}</span>
+                    {isCurrent && (
+                      <motion.span
+                        layoutId="heroActiveStepBar"
+                        transition={
+                          prefersReducedMotion
+                            ? { duration: 0.1 }
+                            : { duration: 0.36, ease: CINEMATIC_ORBIT_EASE }
+                        }
+                        aria-hidden="true"
+                        className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-[#8C9B86]"
+                      />
                     )}
-                  </motion.button>
-                </motion.div>
-              </motion.div>
-
-              {/* Floating Architectural Badge */}
-              <motion.div 
-                animate={{ y: [0, -4, 0] }}
-                transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute -bottom-3 -right-3 hidden sm:flex items-center gap-2 bg-[#1A1C1B] text-[#FAF9F7] px-3.5 py-1.5 rounded-[2px] text-[10px] font-mono-spec shadow-md border border-[#3E453D]"
-              >
-                <ShieldCheck className="w-3.5 h-3.5 text-[#8C9B86]" />
-                <span>CLINICAL EFFICACY · DERMATOLOGIST FORMULATED</span>
-              </motion.div>
+                  </button>
+                );
+              })}
             </div>
-          </motion.div>
-
-        </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

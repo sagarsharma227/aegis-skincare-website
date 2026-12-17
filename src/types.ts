@@ -2,10 +2,10 @@ export type NavView =
   | 'home'
   | 'shop'
   | 'product'
+  | 'skin-analyst'
   | 'quiz'
   | 'routines'
   | 'ingredients'
-  | 'science'
   | 'journal'
   | 'about';
 
@@ -131,9 +131,14 @@ export interface Product {
   subcategory?: string;
 }
 
+export type PurchaseType = 'one-time' | 'subscription';
+export type DeliveryFrequency = 30 | 45 | 60;
+
 export interface CartItem {
   product: Product;
   quantity: number;
+  purchaseType?: PurchaseType;
+  deliveryFrequency?: DeliveryFrequency;
 }
 
 export interface IngredientInfo {
@@ -154,7 +159,7 @@ export interface JournalArticle {
   slug: string;
   title: string;
   subtitle?: string;
-  category: 'FOUNDATIONS' | 'INGREDIENTS' | 'ROUTINES' | "MEN'S SKIN" | 'SCIENCE';
+  category: 'DAILY HABITS' | 'INGREDIENTS' | 'ROUTINES' | 'SHAVING' | 'SUN CARE' | 'FOUNDATIONS' | "MEN'S SKIN" | 'SCIENCE';
   readTime: string;
   date: string;
   author: string;
@@ -207,4 +212,58 @@ export interface RoutineCheckStatus {
   score: number;
   missingItems: { category: string; prompt: string; recommendedProductId: string }[];
   conflictWarning?: string;
+}
+
+export type SkinTypeOption =
+  | 'oily'
+  | 'combination'
+  | 'normal'
+  | 'dry'
+  | 'sensitive';
+
+export type SkinConcernOption =
+  | 'midday-shine'
+  | 'post-gym-breakouts'
+  | 'razor-burn'
+  | 'puffy-eyes'
+  | 'uneven-texture'
+  | 'uv-matte';
+
+export interface SkinAnalystInput {
+  skinType: SkinTypeOption;
+  concerns: SkinConcernOption[];
+  sunExposure: 'indoors' | 'moderate' | 'high';
+  climate: 'humid' | 'temperate' | 'dry';
+  shavingFrequency: 'daily' | '2-3x-week' | 'rare';
+  routineAdherence: 'none' | 'basic' | 'consistent';
+  hasSelfieReference?: boolean;
+}
+
+export interface SkinDimensionScores {
+  clarity: number;
+  oilControl: number;
+  hydrationBarrier: number;
+  texturePores: number;
+  underEyeFreshness: number;
+}
+
+export interface RoutineStepPrescription {
+  productId: string;
+  stepLabel: string;
+  instruction: string;
+  reason: string;
+}
+
+export interface SkinAnalystReport {
+  headline: string;
+  skinStateSummary: string;
+  keyTriggers: string[];
+  timelineExpectation: string;
+  scores: SkinDimensionScores;
+  amProtocol: RoutineStepPrescription[];
+  pmProtocol: RoutineStepPrescription[];
+  postGymProtocol: RoutineStepPrescription[];
+  timingTips: string[];
+  matchedJournalIds: string[];
+  generatedAt: string;
 }

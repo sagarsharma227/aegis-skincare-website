@@ -14,6 +14,20 @@ export const resolveImageUrl = (path: string): string => {
   return cleanPath;
 };
 
+const isValidImageValue = (val: string | null): val is string => {
+  if (!val) return false;
+  const trimmed = val.trim();
+  if (
+    !trimmed ||
+    trimmed.includes('unsplash.com') ||
+    trimmed.includes('/art-') ||
+    trimmed.includes('gift_')
+  ) {
+    return false;
+  }
+  return /^(\/|https?:\/\/|data:image\/|blob:)/i.test(trimmed);
+};
+
 export const getStoredImage = (id: string, fallback: string): string => {
   if (!id) return resolveImageUrl(fallback);
 
@@ -21,7 +35,7 @@ export const getStoredImage = (id: string, fallback: string): string => {
     return memoryImageStore.get(id)!;
   }
 
-  // Normalization keys to check for uploaded custom images
+  // Normalization keys to check for uploaded custom images (explicit custom_image_ prefix only)
   const cleanId = id.toLowerCase().trim();
   const strippedId = cleanId.replace(/^aegis-/, '');
 
@@ -32,9 +46,6 @@ export const getStoredImage = (id: string, fallback: string): string => {
     `custom_image_aegis-${strippedId}`,
     `custom_image_${cleanId.replace(/-/g, '_')}`,
     `custom_image_${strippedId.replace(/-/g, '_')}`,
-    id,
-    cleanId,
-    strippedId,
     ...(cleanId.includes('starter') || cleanId.includes('bundle')
       ? [
           'custom_image_starter',
@@ -54,7 +65,12 @@ export const getStoredImage = (id: string, fallback: string): string => {
       ? ['custom_image_hydra', 'custom_image_aegis_hydra', 'custom_image_aegis-hydra']
       : []),
     ...(cleanId.includes('shield')
-      ? ['custom_image_shield', 'custom_image_aegis_shield', 'custom_image_aegis-shield']
+      ? [
+          'custom_image_shield_matte',
+          'custom_image_shield-matte',
+          'custom_image_aegis_shield_matte',
+          'custom_image_aegis-shield-matte'
+        ]
       : [])
   ];
 
@@ -62,7 +78,7 @@ export const getStoredImage = (id: string, fallback: string): string => {
     if (typeof sessionStorage !== 'undefined') {
       for (const key of possibleKeys) {
         const sessionVal = sessionStorage.getItem(key);
-        if (sessionVal && sessionVal.trim().length > 0) {
+        if (isValidImageValue(sessionVal)) {
           memoryImageStore.set(id, sessionVal);
           return sessionVal;
         }
@@ -74,7 +90,7 @@ export const getStoredImage = (id: string, fallback: string): string => {
     if (typeof localStorage !== 'undefined') {
       for (const key of possibleKeys) {
         const localVal = localStorage.getItem(key);
-        if (localVal && localVal.trim().length > 0) {
+        if (isValidImageValue(localVal)) {
           memoryImageStore.set(id, localVal);
           return localVal;
         }
@@ -83,7 +99,7 @@ export const getStoredImage = (id: string, fallback: string): string => {
   } catch {}
 
   // Default image resolution
-  if (fallback) {
+  if (fallback && !fallback.includes('unsplash.com')) {
     return resolveImageUrl(fallback);
   }
   return `/${id}.jpg`;
@@ -123,9 +139,7 @@ export const useImageStore = (id: string, defaultImage: string) => {
     } catch {}
     try {
       localStorage.setItem(`custom_image_${id}`, dataUrl);
-    } catch (e) {
-      console.warn("Storage quota limit reached for localStorage. Using in-memory & session storage.", e);
-    }
+    } catch {}
     setImage(dataUrl);
 
     // Sync to server so it becomes available across browsers
@@ -134,7 +148,7 @@ export const useImageStore = (id: string, defaultImage: string) => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ images: [{ id, dataUrl }] })
-      }).catch((err) => console.warn('Background image sync error:', err));
+      }).catch(() => {});
     } catch {}
 
     if (typeof window !== 'undefined') {

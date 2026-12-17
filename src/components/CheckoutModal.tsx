@@ -50,8 +50,17 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
   if (!isOpen) return null;
 
-  const subtotal = items.reduce((acc, item) => acc + item.product.price * item.quantity, 0);
-  const shipping = subtotal >= 999 ? 0 : 99;
+  const subscriptionDiscount = items.reduce((acc, item) => {
+    if (item.purchaseType === 'subscription') {
+      const discountedUnit = Math.round(item.product.price * 0.85);
+      return acc + (item.product.price - discountedUnit) * item.quantity;
+    }
+    return acc;
+  }, 0);
+  const rawTotal = items.reduce((acc, item) => acc + item.product.price * item.quantity, 0);
+  const subtotal = rawTotal - subscriptionDiscount;
+  const hasSubscribed = items.some((item) => item.purchaseType === 'subscription');
+  const shipping = hasSubscribed || subtotal >= 999 ? 0 : 99;
   const total = subtotal + shipping;
 
   const handleInputChange = (field: string, value: string) => {
@@ -95,19 +104,19 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#1A1C1B]/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 animate-in fade-in" onClick={onClose}>
-      <div className="bg-[#FAF9F7] border border-[#E2DDD5] rounded-[4px] w-full max-w-3xl overflow-hidden shadow-2xl relative my-6 text-left" onClick={(e) => e.stopPropagation()}>
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#121413]/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6" onClick={onClose}>
+      <div className="bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] w-full max-w-3xl overflow-hidden shadow-2xl relative my-6 text-left" onClick={(e) => e.stopPropagation()}>
         {/* Header */}
-        <div className="p-6 bg-[#F2EFE9] border-b border-[#E2DDD5] flex items-center justify-between">
+        <div className="p-6 bg-[#EAE5D9] border-b border-[#B8B2A4] flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded bg-[#526442] text-[#FAF9F7] flex items-center justify-center">
-              <AegisMonogram size={16} color="#FAF9F7" />
+            <div className="w-8 h-8 rounded bg-[#3A4A2E] text-[#F7F5F0] flex items-center justify-center">
+              <AegisMonogram size={16} showWordmark={false} color="#F7F5F0" />
             </div>
             <div>
-              <h2 className="font-serif-editorial text-xl font-medium text-[#1A1C1B]">
+              <h2 className="font-serif-editorial text-xl font-medium text-[#121413]">
                 Secure Checkout
               </h2>
-              <span className="text-[10px] font-mono-spec text-[#5E645F]">
+              <span className="text-[10px] font-mono-spec text-[#3F4540]">
                 STEP {step} OF 4 · 256-BIT SSL ENCRYPTED
               </span>
             </div>
@@ -115,8 +124,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
           {step !== 4 && (
             <button
+              type="button"
               onClick={onClose}
-              className="p-2 rounded-full hover:bg-[#F2EFE9] text-[#1A1C1B] border border-transparent hover:border-[#E2DDD5]"
+              className="p-2 rounded-full hover:bg-[#E2DCD0] text-[#121413] border border-transparent hover:border-[#B8B2A4] cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -124,17 +134,17 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         </div>
 
         {/* Step Indicator Bar */}
-        <div className="grid grid-cols-4 border-b border-[#E2DDD5] text-[10px] font-mono-spec text-center">
-          <div className={`py-2 ${step >= 1 ? 'bg-[#526442] text-[#FAF9F7] font-bold' : 'bg-[#FAF9F7] text-[#5E645F]'}`}>
+        <div className="grid grid-cols-4 border-b border-[#B8B2A4] text-[10px] font-mono-spec text-center">
+          <div className={`py-2 ${step >= 1 ? 'bg-[#3A4A2E] text-[#F7F5F0] font-bold' : 'bg-[#F7F5F0] text-[#3F4540]'}`}>
             1. ADDRESS
           </div>
-          <div className={`py-2 ${step >= 2 ? 'bg-[#526442] text-[#FAF9F7] font-bold' : 'bg-[#FAF9F7] text-[#5E645F]'}`}>
+          <div className={`py-2 ${step >= 2 ? 'bg-[#3A4A2E] text-[#F7F5F0] font-bold' : 'bg-[#F7F5F0] text-[#3F4540]'}`}>
             2. DELIVERY
           </div>
-          <div className={`py-2 ${step >= 3 ? 'bg-[#526442] text-[#FAF9F7] font-bold' : 'bg-[#FAF9F7] text-[#5E645F]'}`}>
+          <div className={`py-2 ${step >= 3 ? 'bg-[#3A4A2E] text-[#F7F5F0] font-bold' : 'bg-[#F7F5F0] text-[#3F4540]'}`}>
             3. PAYMENT
           </div>
-          <div className={`py-2 ${step >= 4 ? 'bg-[#526442] text-[#FAF9F7] font-bold' : 'bg-[#FAF9F7] text-[#5E645F]'}`}>
+          <div className={`py-2 ${step >= 4 ? 'bg-[#3A4A2E] text-[#F7F5F0] font-bold' : 'bg-[#F7F5F0] text-[#3F4540]'}`}>
             4. CONFIRM
           </div>
         </div>
@@ -241,13 +251,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#E2DDD5] flex justify-between items-center">
-                <span className="text-xs font-mono-spec text-[#5E645F]">
-                  Order Total: <strong className="text-[#1A1C1B]">₹{total.toLocaleString('en-IN')}</strong>
+              <div className="pt-4 border-t border-[#B8B2A4] flex justify-between items-center">
+                <span className="text-xs font-mono-spec text-[#3F4540] tabular-nums">
+                  Order Total: <strong className="text-[#121413]">₹{total.toLocaleString('en-IN')}</strong>
                 </span>
                 <button
                   type="submit"
-                  className="px-6 py-3 bg-[#526442] hover:bg-[#394536] text-[#FAF9F7] font-mono-spec text-xs uppercase tracking-wider font-semibold rounded-[3px] flex items-center gap-2"
+                  className="btn-liquid-olive px-6 py-3 bg-[#3A4A2E] text-[#F7F5F0] font-mono-spec text-xs uppercase tracking-wider font-semibold rounded-[3px] flex items-center gap-2 cursor-pointer"
                 >
                   <span>Continue to Payment</span>
                   <ArrowRight className="w-4 h-4" />
@@ -260,12 +270,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           {step === 3 && (
             <div className="space-y-6">
               <div className="flex items-center justify-between">
-                <h3 className="font-serif-editorial text-lg text-[#1A1C1B]">
+                <h3 className="font-serif-editorial text-lg text-[#121413]">
                   Select Payment Method
                 </h3>
                 <button
+                  type="button"
                   onClick={() => setStep(1)}
-                  className="text-xs font-mono-spec text-[#5E645F] hover:text-[#1A1C1B] flex items-center gap-1"
+                  className="text-xs font-mono-spec text-[#3F4540] hover:text-[#121413] flex items-center gap-1 cursor-pointer"
                 >
                   <ArrowLeft className="w-3 h-3" />
                   <span>Edit Address</span>
@@ -277,10 +288,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setPaymentMethod('upi')}
-                  className={`p-3 rounded-[3px] border text-xs font-mono-spec flex flex-col items-center gap-2 transition-all ${
+                  className={`p-3 rounded-[3px] border text-xs font-mono-spec flex flex-col items-center gap-2 transition-all cursor-pointer ${
                     paymentMethod === 'upi'
-                      ? 'bg-[#526442] text-[#FAF9F7] border-[#526442] font-semibold'
-                      : 'bg-[#F2EFE9] text-[#1A1C1B] border-[#E2DDD5]'
+                      ? 'bg-[#3A4A2E] text-[#F7F5F0] border-[#3A4A2E] font-semibold'
+                      : 'bg-[#EAE5D9] text-[#121413] border-[#B8B2A4]'
                   }`}
                 >
                   <Smartphone className="w-4 h-4" />
@@ -290,10 +301,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setPaymentMethod('card')}
-                  className={`p-3 rounded-[3px] border text-xs font-mono-spec flex flex-col items-center gap-2 transition-all ${
+                  className={`p-3 rounded-[3px] border text-xs font-mono-spec flex flex-col items-center gap-2 transition-all cursor-pointer ${
                     paymentMethod === 'card'
-                      ? 'bg-[#526442] text-[#FAF9F7] border-[#526442] font-semibold'
-                      : 'bg-[#F2EFE9] text-[#1A1C1B] border-[#E2DDD5]'
+                      ? 'bg-[#3A4A2E] text-[#F7F5F0] border-[#3A4A2E] font-semibold'
+                      : 'bg-[#EAE5D9] text-[#121413] border-[#B8B2A4]'
                   }`}
                 >
                   <CreditCard className="w-4 h-4" />
@@ -303,10 +314,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setPaymentMethod('netbanking')}
-                  className={`p-3 rounded-[3px] border text-xs font-mono-spec flex flex-col items-center gap-2 transition-all ${
+                  className={`p-3 rounded-[3px] border text-xs font-mono-spec flex flex-col items-center gap-2 transition-all cursor-pointer ${
                     paymentMethod === 'netbanking'
-                      ? 'bg-[#526442] text-[#FAF9F7] border-[#526442] font-semibold'
-                      : 'bg-[#F2EFE9] text-[#1A1C1B] border-[#E2DDD5]'
+                      ? 'bg-[#3A4A2E] text-[#F7F5F0] border-[#3A4A2E] font-semibold'
+                      : 'bg-[#EAE5D9] text-[#121413] border-[#B8B2A4]'
                   }`}
                 >
                   <Building className="w-4 h-4" />
@@ -316,10 +327,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setPaymentMethod('cod')}
-                  className={`p-3 rounded-[3px] border text-xs font-mono-spec flex flex-col items-center gap-2 transition-all ${
+                  className={`p-3 rounded-[3px] border text-xs font-mono-spec flex flex-col items-center gap-2 transition-all cursor-pointer ${
                     paymentMethod === 'cod'
-                      ? 'bg-[#526442] text-[#FAF9F7] border-[#526442] font-semibold'
-                      : 'bg-[#F2EFE9] text-[#1A1C1B] border-[#E2DDD5]'
+                      ? 'bg-[#3A4A2E] text-[#F7F5F0] border-[#3A4A2E] font-semibold'
+                      : 'bg-[#EAE5D9] text-[#121413] border-[#B8B2A4]'
                   }`}
                 >
                   <Truck className="w-4 h-4" />
@@ -328,10 +339,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               </div>
 
               {/* Dynamic Payment Input Form */}
-              <div className="p-5 bg-[#F2EFE9] border border-[#E2DDD5] rounded-[4px] space-y-4">
+              <div className="p-5 bg-[#EAE5D9] border border-[#B8B2A4] rounded-[4px] space-y-4">
                 {paymentMethod === 'upi' && (
                   <div className="space-y-3">
-                    <label className="text-[11px] font-mono-spec text-[#5E645F] uppercase block">
+                    <label className="text-[11px] font-mono-spec text-[#3F4540] uppercase block">
                       Enter UPI ID (Google Pay, PhonePe, Paytm, BHIM)
                     </label>
                     <input
@@ -339,9 +350,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       placeholder="e.g. mobile@upi or name@okhdfcbank"
                       value={upiId}
                       onChange={(e) => setUpiId(e.target.value)}
-                      className="w-full px-3 py-2 bg-[#FAF9F7] border border-[#E2DDD5] rounded-[3px] text-xs font-mono-spec text-[#1A1C1B] focus:outline-hidden"
+                      className="w-full px-3 py-2 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[3px] text-xs font-mono-spec text-[#121413] focus:outline-hidden focus:border-[#3A4A2E]"
                     />
-                    <p className="text-[10px] font-mono-spec text-[#5E645F]">
+                    <p className="text-[10px] font-mono-spec text-[#3F4540]">
                       A payment request will be sent to your UPI app for instant approval.
                     </p>
                   </div>
@@ -350,7 +361,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 {paymentMethod === 'card' && (
                   <div className="space-y-3">
                     <div className="space-y-1">
-                      <label className="text-[11px] font-mono-spec text-[#5E645F] uppercase block">
+                      <label className="text-[11px] font-mono-spec text-[#3F4540] uppercase block">
                         Card Number
                       </label>
                       <input
@@ -359,12 +370,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                         maxLength={19}
                         value={cardNumber}
                         onChange={(e) => setCardNumber(e.target.value)}
-                        className="w-full px-3 py-2 bg-[#FAF9F7] border border-[#E2DDD5] rounded-[3px] text-xs font-mono-spec text-[#1A1C1B] focus:outline-hidden"
+                        className="w-full px-3 py-2 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[3px] text-xs font-mono-spec text-[#121413] focus:outline-hidden focus:border-[#3A4A2E]"
                       />
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <div className="space-y-1">
-                        <label className="text-[11px] font-mono-spec text-[#5E645F] uppercase block">
+                        <label className="text-[11px] font-mono-spec text-[#3F4540] uppercase block">
                           Expiry (MM/YY)
                         </label>
                         <input
@@ -373,11 +384,11 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                           maxLength={5}
                           value={cardExpiry}
                           onChange={(e) => setCardExpiry(e.target.value)}
-                          className="w-full px-3 py-2 bg-[#FAF9F7] border border-[#E2DDD5] rounded-[3px] text-xs font-mono-spec text-[#1A1C1B] focus:outline-hidden"
+                          className="w-full px-3 py-2 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[3px] text-xs font-mono-spec text-[#121413] focus:outline-hidden focus:border-[#3A4A2E]"
                         />
                       </div>
                       <div className="space-y-1">
-                        <label className="text-[11px] font-mono-spec text-[#5E645F] uppercase block">
+                        <label className="text-[11px] font-mono-spec text-[#3F4540] uppercase block">
                           CVV
                         </label>
                         <input
@@ -386,7 +397,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                           maxLength={4}
                           value={cardCvv}
                           onChange={(e) => setCardCvv(e.target.value)}
-                          className="w-full px-3 py-2 bg-[#FAF9F7] border border-[#E2DDD5] rounded-[3px] text-xs font-mono-spec text-[#1A1C1B] focus:outline-hidden"
+                          className="w-full px-3 py-2 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[3px] text-xs font-mono-spec text-[#121413] focus:outline-hidden focus:border-[#3A4A2E]"
                         />
                       </div>
                     </div>
@@ -395,10 +406,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
                 {paymentMethod === 'netbanking' && (
                   <div className="space-y-2">
-                    <label className="text-[11px] font-mono-spec text-[#5E645F] uppercase block">
+                    <label className="text-[11px] font-mono-spec text-[#3F4540] uppercase block">
                       Select Your Bank
                     </label>
-                    <select className="w-full px-3 py-2 bg-[#FAF9F7] border border-[#E2DDD5] rounded-[3px] text-xs font-mono-spec text-[#1A1C1B]">
+                    <select className="w-full px-3 py-2 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[3px] text-xs font-mono-spec text-[#121413]">
                       <option>HDFC Bank</option>
                       <option>ICICI Bank</option>
                       <option>State Bank of India (SBI)</option>
@@ -410,8 +421,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 )}
 
                 {paymentMethod === 'cod' && (
-                  <div className="space-y-1 text-xs text-[#5E645F]">
-                    <strong className="text-[#1A1C1B] block font-mono-spec uppercase">
+                  <div className="space-y-1 text-xs text-[#3F4540]">
+                    <strong className="text-[#121413] block font-mono-spec uppercase">
                       Cash on Delivery Available
                     </strong>
                     <p className="text-[11px]">
@@ -422,16 +433,17 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               </div>
 
               {/* Order Summary Line */}
-              <div className="p-4 bg-[#F2EFE9] rounded-[3px] border border-[#E2DDD5] flex justify-between items-center text-xs font-mono-spec">
+              <div className="p-4 bg-[#EAE5D9] rounded-[3px] border border-[#B8B2A4] flex justify-between items-center text-xs font-mono-spec tabular-nums">
                 <span>Total Payable Amount:</span>
-                <span className="text-base font-bold text-[#1A1C1B]">₹{total.toLocaleString('en-IN')}</span>
+                <span className="text-base font-bold text-[#121413]">₹{total.toLocaleString('en-IN')}</span>
               </div>
 
               {/* Pay Action */}
               <button
                 id="checkout-pay-btn"
+                type="button"
                 onClick={handleCompleteOrder}
-                className="w-full py-4 bg-[#526442] hover:bg-[#394536] text-[#FAF9F7] font-mono-spec text-xs uppercase tracking-widest font-semibold rounded-[3px] transition-colors shadow-sm"
+                className="btn-liquid-olive w-full py-4 bg-[#3A4A2E] text-[#F7F5F0] font-mono-spec text-xs uppercase tracking-widest font-semibold rounded-[3px] shadow-sm cursor-pointer tabular-nums"
               >
                 Place Order · ₹{total.toLocaleString('en-IN')}
               </button>
@@ -440,46 +452,47 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
           {/* STEP 4: Order Confirmation */}
           {step === 4 && (
-            <div className="py-8 text-center space-y-6 animate-in zoom-in-95">
-              <div className="w-16 h-16 rounded-full bg-[#526442] text-[#FAF9F7] flex items-center justify-center mx-auto shadow-md">
+            <div className="py-8 text-center space-y-6">
+              <div className="w-16 h-16 rounded-full bg-[#3A4A2E] text-[#F7F5F0] flex items-center justify-center mx-auto shadow-md">
                 <Check className="w-8 h-8" />
               </div>
 
               <div className="space-y-2">
-                <span className="text-[10px] font-mono-spec text-[#526442] font-bold uppercase tracking-widest block">
+                <span className="text-[10px] font-mono-spec text-[#3A4A2E] font-bold uppercase tracking-widest block">
                   ORDER PLACED SUCCESSFULLY
                 </span>
-                <h3 className="text-2xl sm:text-3xl font-serif-editorial font-medium text-[#1A1C1B]">
+                <h3 className="text-2xl sm:text-3xl font-serif-editorial font-medium text-[#121413]">
                   Thank You, {formData.fullName.split(' ')[0] || 'Customer'}
                 </h3>
-                <p className="text-xs text-[#5E645F] font-mono-spec">
-                  Order Reference: <strong className="text-[#1A1C1B]">{orderNumber}</strong>
+                <p className="text-xs text-[#3F4540] font-mono-spec">
+                  Order Reference: <strong className="text-[#121413]">{orderNumber}</strong>
                 </p>
               </div>
 
-              <div className="max-w-md mx-auto p-4 bg-[#F2EFE9] border border-[#E2DDD5] rounded-[3px] text-xs font-mono-spec text-[#5E645F] space-y-2 text-left">
-                <div className="flex justify-between border-b border-[#E2DDD5]/60 pb-1">
+              <div className="max-w-md mx-auto p-4 bg-[#EAE5D9] border border-[#B8B2A4] rounded-[3px] text-xs font-mono-spec text-[#3F4540] space-y-2 text-left">
+                <div className="flex justify-between border-b border-[#B8B2A4]/60 pb-1">
                   <span>DELIVERING TO:</span>
-                  <span className="text-[#1A1C1B] font-semibold">{formData.city || 'India'} ({formData.pincode || 'Verified'})</span>
+                  <span className="text-[#121413] font-semibold">{formData.city || 'India'} ({formData.pincode || 'Verified'})</span>
                 </div>
-                <div className="flex justify-between border-b border-[#E2DDD5]/60 pb-1">
+                <div className="flex justify-between border-b border-[#B8B2A4]/60 pb-1">
                   <span>PAYMENT STATUS:</span>
-                  <span className="text-[#526442] font-semibold">Confirmed ({paymentMethod.toUpperCase()})</span>
+                  <span className="text-[#3A4A2E] font-semibold">Confirmed ({paymentMethod.toUpperCase()})</span>
                 </div>
                 <div className="flex justify-between">
                   <span>ESTIMATED DISPATCH:</span>
-                  <span className="text-[#1A1C1B] font-semibold">Tomorrow, 11:00 AM</span>
+                  <span className="text-[#121413] font-semibold">Tomorrow, 11:00 AM</span>
                 </div>
               </div>
 
-              <p className="text-xs text-[#5E645F] max-w-sm mx-auto">
+              <p className="text-xs text-[#3F4540] max-w-sm mx-auto">
                 A confirmation receipt and tracking link have been dispatched to <strong>{formData.email || 'your email'}</strong>.
               </p>
 
               <button
                 id="checkout-finish-btn"
+                type="button"
                 onClick={onClose}
-                className="px-8 py-3.5 bg-[#526442] hover:bg-[#394536] text-[#FAF9F7] font-mono-spec text-xs uppercase tracking-widest font-semibold rounded-[3px]"
+                className="btn-liquid-olive px-8 py-3.5 bg-[#3A4A2E] text-[#F7F5F0] font-mono-spec text-xs uppercase tracking-widest font-semibold rounded-[3px] cursor-pointer"
               >
                 Return to Home
               </button>

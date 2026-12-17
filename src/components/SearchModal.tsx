@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Product, IngredientInfo, NavView } from '../types';
+import { NavView } from '../types';
 import { PRODUCTS } from '../data/products';
 import { INGREDIENTS_DATA } from '../data/ingredients';
 import { Search, X, ArrowRight, Dna, Package } from 'lucide-react';
@@ -26,8 +26,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
     'SPF 50',
     'Ceramides',
     'Razor Burn',
-    'Cleanser',
-    'Zinc PCA'
+    'Cleanser'
   ];
 
   const filteredResults = useMemo(() => {
@@ -56,11 +55,10 @@ export const SearchModal: React.FC<SearchModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#1A1C1B]/70 backdrop-blur-xs flex items-start justify-center pt-16 sm:pt-24 p-4 animate-in fade-in" onClick={onClose}>
-      <div className="bg-[#FAF9F7] border border-[#E2DDD5] rounded-[4px] w-full max-w-2xl overflow-hidden shadow-2xl space-y-6 p-6 sm:p-8 text-left" onClick={(e) => e.stopPropagation()}>
-        {/* Search Input Bar */}
-        <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#E2DDD5]">
-          <Search className="w-5 h-5 text-[#526442] shrink-0" />
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#121413]/75 backdrop-blur-xs flex items-start justify-center pt-16 sm:pt-24 p-4" onClick={onClose}>
+      <div className="bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] w-full max-w-2xl overflow-hidden shadow-2xl space-y-6 p-6 sm:p-8 text-left" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#B8B2A4]">
+          <Search className="w-5 h-5 text-[#3A4A2E] shrink-0" />
           <input
             id="search-main-input"
             type="text"
@@ -68,28 +66,29 @@ export const SearchModal: React.FC<SearchModalProps> = ({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             autoFocus
-            className="flex-1 bg-transparent text-sm sm:text-base font-serif-editorial text-[#1A1C1B] placeholder:text-[#5E645F] focus:outline-hidden"
+            className="flex-1 bg-transparent text-sm sm:text-base font-serif-editorial text-[#121413] placeholder:text-[#3F4540]/70 focus:outline-hidden"
           />
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-full hover:bg-[#F2EFE9] text-[#1A1C1B] border border-transparent hover:border-[#E2DDD5]"
+            className="p-1.5 rounded-[3px] hover:bg-[#EAE5D9] text-[#121413] border border-transparent hover:border-[#B8B2A4] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Suggested Keywords */}
         {!query && (
           <div className="space-y-3">
-            <span className="text-[10px] font-mono-spec text-[#5E645F] font-bold uppercase tracking-wider block">
+            <span className="text-[10px] font-mono-spec text-[#3F4540] font-bold uppercase tracking-wider block">
               SUGGESTED SEARCHES:
             </span>
             <div className="flex flex-wrap gap-2">
               {suggestedTerms.map((term) => (
                 <button
                   key={term}
+                  type="button"
                   onClick={() => setQuery(term)}
-                  className="px-3 py-1 bg-[#F2EFE9] hover:bg-[#F2EFE9] text-[#1A1C1B] text-xs font-mono-spec rounded-[3px] border border-[#E2DDD5] transition-colors"
+                  className="px-3 py-1 bg-[#EAE5D9] hover:bg-[#E2DCD0] text-[#121413] text-xs font-mono-spec rounded-[3px] border border-[#B8B2A4] transition-colors cursor-pointer"
                 >
                   {term}
                 </button>
@@ -98,13 +97,11 @@ export const SearchModal: React.FC<SearchModalProps> = ({
           </div>
         )}
 
-        {/* Search Results */}
         {query && (
           <div className="space-y-6 max-h-[60vh] overflow-y-auto">
-            {/* Matched Products */}
             {filteredResults.products.length > 0 && (
               <div className="space-y-3">
-                <span className="text-[10px] font-mono-spec text-[#526442] font-bold uppercase tracking-widest flex items-center gap-1.5">
+                <span className="text-[10px] font-mono-spec text-[#3A4A2E] font-bold uppercase tracking-widest flex items-center gap-1.5">
                   <Package className="w-3 h-3" />
                   <span>FORMULATIONS ({filteredResults.products.length})</span>
                 </span>
@@ -116,31 +113,30 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                         onClose();
                         onSelectProduct(p.id);
                       }}
-                      className="cursor-pointer p-3 bg-[#F2EFE9] hover:bg-[#F2EFE9] rounded-[3px] border border-[#E2DDD5] flex items-center justify-between transition-colors"
+                      className="cursor-pointer p-3 bg-[#EAE5D9] hover:bg-[#E2DCD0] rounded-[3px] border border-[#B8B2A4] flex items-center justify-between transition-colors"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 shrink-0 rounded-[2px] overflow-hidden">
+                        <div className="w-10 h-10 shrink-0 rounded-[2px] overflow-hidden border border-[#B8B2A4]">
                           <ProductPackagingView product={p} size="xs" />
                         </div>
                         <div>
-                          <span className="text-[9px] font-mono-spec text-[#526442] uppercase font-bold block">
+                          <span className="text-[9px] font-mono-spec text-[#3A4A2E] uppercase font-bold block">
                             {p.stepNumber}
                           </span>
-                          <h4 className="text-xs font-bold text-[#1A1C1B]">{p.name}</h4>
-                          <span className="text-[11px] font-mono-spec text-[#5E645F]">₹{p.price.toLocaleString('en-IN')}</span>
+                          <h4 className="text-xs font-bold text-[#121413]">{p.name}</h4>
+                          <span className="text-[11px] font-mono-spec text-[#3F4540] tabular-nums">₹{p.price.toLocaleString('en-IN')}</span>
                         </div>
                       </div>
-                      <ArrowRight className="w-4 h-4 text-[#5E645F]" />
+                      <ArrowRight className="w-4 h-4 text-[#3F4540]" />
                     </div>
                   ))}
                 </div>
               </div>
             )}
 
-            {/* Matched Ingredients */}
             {filteredResults.ingredients.length > 0 && (
               <div className="space-y-3">
-                <span className="text-[10px] font-mono-spec text-[#526442] font-bold uppercase tracking-widest flex items-center gap-1.5">
+                <span className="text-[10px] font-mono-spec text-[#3A4A2E] font-bold uppercase tracking-widest flex items-center gap-1.5">
                   <Dna className="w-3 h-3" />
                   <span>INGREDIENTS ({filteredResults.ingredients.length})</span>
                 </span>
@@ -152,13 +148,13 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                         onClose();
                         setCurrentView('ingredients');
                       }}
-                      className="cursor-pointer p-3 bg-[#F2EFE9] hover:bg-[#F2EFE9] rounded-[3px] border border-[#E2DDD5] flex items-center justify-between transition-colors"
+                      className="cursor-pointer p-3 bg-[#EAE5D9] hover:bg-[#E2DCD0] rounded-[3px] border border-[#B8B2A4] flex items-center justify-between transition-colors"
                     >
                       <div>
-                        <h4 className="text-xs font-bold text-[#1A1C1B] font-serif-editorial">{ing.name}</h4>
-                        <p className="text-[11px] text-[#5E645F] line-clamp-1">{ing.whatItDoes}</p>
+                        <h4 className="text-xs font-bold text-[#121413] font-serif-editorial">{ing.name}</h4>
+                        <p className="text-[11px] text-[#3F4540] line-clamp-1">{ing.whatItDoes}</p>
                       </div>
-                      <ArrowRight className="w-4 h-4 text-[#5E645F]" />
+                      <ArrowRight className="w-4 h-4 text-[#3F4540]" />
                     </div>
                   ))}
                 </div>
@@ -166,7 +162,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
             )}
 
             {filteredResults.products.length === 0 && filteredResults.ingredients.length === 0 && (
-              <div className="py-8 text-center text-xs font-mono-spec text-[#5E645F]">
+              <div className="py-8 text-center text-xs font-mono-spec text-[#3F4540]">
                 No matching formulations or active molecules found for "{query}".
               </div>
             )}

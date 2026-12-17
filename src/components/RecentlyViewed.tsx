@@ -1,7 +1,7 @@
 import React from 'react';
 import { Product } from '../types';
 import { PRODUCTS } from '../data/products';
-import { Star, Plus, ArrowRight } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { ProductPackagingView } from './ProductPackagingView';
 
 interface RecentlyViewedProps {
@@ -22,13 +22,13 @@ export const RecentlyViewed: React.FC<RecentlyViewedProps> = ({
   if (viewedProducts.length === 0) return null;
 
   return (
-    <section className="border-t border-[#E2DDD5] pt-12 mt-16 text-left">
+    <section className="border-t border-[#B8B2A4] pt-12 mt-16 text-left">
       <div className="flex items-center justify-between pb-6">
         <div>
-          <span className="text-[10px] font-mono-spec text-[#526442] font-bold uppercase tracking-widest block">
+          <span className="text-[10px] font-mono-spec text-[#3A4A2E] font-semibold uppercase tracking-widest block">
             BROWSING HISTORY
           </span>
-          <h3 className="text-xl sm:text-2xl font-serif-editorial text-[#1A1C1B]">
+          <h3 className="text-xl sm:text-2xl font-serif-editorial text-[#121413]">
             You Were Looking At
           </h3>
         </div>
@@ -39,41 +39,42 @@ export const RecentlyViewed: React.FC<RecentlyViewedProps> = ({
           <div
             key={product.id}
             onClick={() => onSelectProduct(product.id)}
-            className="group cursor-pointer bg-[#FAF9F7] border border-[#E2DDD5] rounded-[3px] p-4 flex flex-col justify-between hover:border-[#526442] transition-all"
+            className="kinetic-card-trace group cursor-pointer bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] p-4 flex flex-col justify-between hover:border-[#3A4A2E] transition-colors"
           >
             <div className="space-y-3">
-              <div className="aspect-square bg-[#151714] rounded-[2px] border border-[#E2DDD5]/30 overflow-hidden flex items-center justify-center">
+              <div className="aspect-square bg-[#181A19] rounded-[3px] border border-[#B8B2A4] overflow-hidden flex items-center justify-center">
                 <ProductPackagingView
                   product={product}
                   size="sm"
-                  className="w-full h-full border-none shadow-none transition-transform group-hover:scale-105"
+                  className="w-full h-full border-none shadow-none transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
 
               <div className="space-y-1">
-                <span className="text-[9px] font-mono-spec text-[#526442] uppercase tracking-wider block">
+                <span className="text-[9px] font-mono-spec text-[#3A4A2E] uppercase tracking-wider block font-semibold">
                   {product.stepNumber}
                 </span>
-                <h4 className="font-serif-editorial text-sm font-medium text-[#1A1C1B] group-hover:text-[#526442] transition-colors line-clamp-1">
+                <h4 className="font-serif-editorial text-sm font-medium text-[#121413] group-hover:text-[#3A4A2E] transition-colors line-clamp-1">
                   {product.name}
                 </h4>
-                <p className="text-[11px] text-[#5E645F] line-clamp-1">{product.subtitle}</p>
+                <p className="text-[11px] text-[#3F4540] line-clamp-1">{product.subtitle}</p>
               </div>
             </div>
 
-            <div className="pt-3 mt-3 border-t border-[#E2DDD5]/50 flex items-center justify-between">
-              <span className="font-mono-spec text-xs font-bold text-[#1A1C1B]">
+            <div className="pt-3 mt-3 border-t border-[#B8B2A4] flex items-center justify-between">
+              <span className="font-mono-spec text-xs font-semibold text-[#121413] tabular-nums">
                 ₹{product.price.toLocaleString('en-IN')}
               </span>
               <button
+                type="button"
                 onClick={(e) => {
                   e.stopPropagation();
                   onAddToCart(product);
                 }}
-                className="p-1.5 bg-[#526442] hover:bg-[#394536] text-[#FAF9F7] rounded-[2px] text-[10px] font-mono-spec uppercase transition-colors"
+                className="btn-liquid-olive p-1.5 bg-[#3A4A2E] hover:bg-[#2B3821] text-[#F7F5F0] rounded-[3px] text-[10px] font-mono-spec uppercase transition-colors cursor-pointer"
                 title="Add to bag"
               >
-                <Plus className="w-3 h-3" />
+                <Plus className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>

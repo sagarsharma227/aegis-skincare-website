@@ -15,7 +15,7 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView }) => {
           <div className="md:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-[4px] bg-[#222623] text-[#FAF9F7] flex items-center justify-center shadow-xs border border-[#3E453D]">
-                <AegisMonogram size={20} color="#FAF9F7" accentColor="#D3C9B8" />
+                <AegisMonogram size={20} showWordmark={false} color="#FAF9F7" accentColor="#D3C9B8" />
               </div>
               <div>
                 <h2 className="font-serif-editorial text-2xl tracking-widest text-[#FAF9F7] uppercase leading-none">
@@ -96,18 +96,20 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView }) => {
               </li>
               <li>
                 <button
-                  onClick={() => { setCurrentView('science'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                  className="hover:text-[#FAF9F7] transition-colors cursor-pointer"
+                  type="button"
+                  onClick={() => { setCurrentView('skin-analyst'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                  className="hover:text-[#F7F5F0] transition-colors cursor-pointer"
                 >
-                  Dermal Science
+                  Skin Analyst
                 </button>
               </li>
               <li>
                 <button
+                  type="button"
                   onClick={() => { setCurrentView('journal'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                  className="hover:text-[#FAF9F7] transition-colors cursor-pointer"
+                  className="hover:text-[#F7F5F0] transition-colors cursor-pointer"
                 >
-                  Research Journal
+                  Everyday Skin Journal
                 </button>
               </li>
             </ul>

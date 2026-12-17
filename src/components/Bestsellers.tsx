@@ -2,11 +2,16 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { ProductCard } from './ProductCard';
 import { PRODUCTS } from '../data/products';
-import { NavView } from '../types';
+import { NavView, PurchaseType, DeliveryFrequency } from '../types';
 
 interface BestsellersProps {
   onSelectProduct: (id: string) => void;
-  onAddToCart: (product: any, quantity: number) => void;
+  onAddToCart: (
+    product: any,
+    quantity: number,
+    purchaseType?: PurchaseType,
+    deliveryFrequency?: DeliveryFrequency
+  ) => void;
   onToggleWishlist: (id: string) => void;
   wishlistIds: string[];
 }
@@ -18,7 +23,7 @@ export const Bestsellers: React.FC<BestsellersProps> = ({
   wishlistIds,
 }) => {
   // Select exact 3 essential products
-  const essentialIds = ['aegis-wash', 'aegis-clear', 'aegis-shield'];
+  const essentialIds = ['aegis-purify', 'aegis-clear', 'aegis-shield-matte'];
   const bestsellers = essentialIds
     .map(id => PRODUCTS.find(p => p.id === id))
     .filter((p): p is (typeof PRODUCTS)[number] => Boolean(p));
@@ -49,7 +54,9 @@ export const Bestsellers: React.FC<BestsellersProps> = ({
               <ProductCard
                 product={product}
                 onSelectProduct={onSelectProduct}
-                onAddToCart={(p) => onAddToCart(p, 1)}
+                onAddToCart={(p, qty = 1, purchaseType, deliveryFrequency) =>
+                  onAddToCart(p, qty, purchaseType, deliveryFrequency)
+                }
                 onToggleWishlist={onToggleWishlist}
                 isWishlisted={wishlistIds.includes(product.id)}
               />

@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 import { PRODUCTS } from '../data/products';
+import { JOURNAL_ARTICLES } from '../data/journal';
+import { resolveProductImage } from '../utils/productImages';
 
 /**
  * Preloads an image into browser cache using new Image()
@@ -18,32 +20,18 @@ const preloadImage = (src: string): Promise<void> => {
 };
 
 /**
- * Hook to preload key product images and hero background assets immediately when the site loads,
- * ensuring high speed and a seamless, flicker-free experience when navigating shop and views.
+ * Preloads static bundled product and journal images once on mount for instant, zero-lag display.
  */
 export const useAssetPreload = () => {
   useEffect(() => {
-    // 1. Immediately preload all root product images
     PRODUCTS.forEach((product) => {
-      // Preload the canonical root image
-      preloadImage(`/${product.id}.jpg`);
-      if (product.image && product.image !== `/${product.id}.jpg`) {
-        preloadImage(product.image);
-      }
+      preloadImage(resolveProductImage(product.id, product.image));
     });
 
-    // 2. Preload editorial journal art in background
-    const journalArt = [
-      '/art-male-dermal-biology.jpg',
-      '/art-circadian-dermatology-nocturnal-repair.jpg',
-      '/art-follicular-dysbiosis-sebum.jpg',
-      '/art-minimalist-dermatology-protocols.jpg',
-      '/art-photobiology-cellular-senescence.jpg',
-      '/art-skin-barrier-tewl.jpg',
-    ];
-
-    journalArt.forEach((src) => {
-      preloadImage(src);
+    JOURNAL_ARTICLES.forEach((article) => {
+      if (article.image) {
+        preloadImage(article.image);
+      }
     });
   }, []);
 };

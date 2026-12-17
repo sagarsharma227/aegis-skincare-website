@@ -1,21 +1,21 @@
 import React, { useState, useEffect } from 'react';
-import { NavView, Product, CartItem } from './types';
+import { NavView, Product, CartItem, PurchaseType, DeliveryFrequency } from './types';
 import { PRODUCTS } from './data/products';
 import { AnnouncementBar } from './components/AnnouncementBar';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { GlobalScrollAtmosphere } from './components/GlobalScrollAtmosphere';
+import { ProtocolSpotlightStage } from './components/ProtocolSpotlightStage';
 import { BrandPhilosophy } from './components/BrandPhilosophy';
-import { StarterSystemHero } from './components/StarterSystemHero';
-import { ProductCard } from './components/ProductCard';
 import { ClinicalComparison } from './components/ClinicalComparison';
 import { CustomerReviews } from './components/CustomerReviews';
 import { FrequentlyAskedQuestions } from './components/FrequentlyAskedQuestions';
 import { NewsletterSection } from './components/NewsletterSection';
-import { RoutineQuiz } from './components/RoutineQuiz';
+import { ProductDetailModal } from './components/ProductDetailModal';
+import { SkinAnalystView } from './components/SkinAnalystView';
 import { ShopView } from './components/ShopView';
 import { RoutinesView } from './components/RoutinesView';
 import { IngredientsView } from './components/IngredientsView';
-import { ScienceView } from './components/ScienceView';
 import { JournalView } from './components/JournalView';
 import { AboutView } from './components/AboutView';
 import { CartDrawer } from './components/CartDrawer';
@@ -26,17 +26,21 @@ import { Footer } from './components/Footer';
 import { Toast } from './components/Toast';
 import { AegisAIChatbot } from './components/AegisAIChatbot';
 import { useAssetPreload } from './hooks/useAssetPreload';
-import { Sparkles, ArrowRight, Sun, Moon, Clock, Copy, Check, ChevronUp } from 'lucide-react';
-import { motion, AnimatePresence, useScroll, useSpring, useMotionValueEvent } from 'motion/react';
+import { useEditorialHeadingReveal } from './hooks/useEditorialHeadingReveal';
+import { ChevronUp } from 'lucide-react';
+import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'motion/react';
 
 export function App() {
-  // Preload critical hero assets and product imagery for seamless flicker-free navigation
   useAssetPreload();
+
+  useEffect(() => {
+    document.documentElement.classList.remove('dark');
+  }, []);
 
   const { scrollYProgress } = useScroll();
   const [showScrollTop, setShowScrollTop] = useState(false);
 
-  useMotionValueEvent(scrollYProgress, "change", (latest: number) => {
+  useMotionValueEvent(scrollYProgress, 'change', (latest: number) => {
     setShowScrollTop(latest > 0.12);
   });
 
@@ -44,8 +48,8 @@ export function App() {
   useEffect(() => {
     const syncImages = async () => {
       try {
-        const images: { id: string, dataUrl: string }[] = [];
-        
+        const images: { id: string; dataUrl: string }[] = [];
+
         const scanStorage = (storage: Storage) => {
           try {
             for (let i = 0; i < storage.length; i++) {
@@ -55,11 +59,18 @@ export function App() {
               if (dataUrl && (dataUrl.startsWith('data:image') || dataUrl.startsWith('http'))) {
                 let id = '';
                 if (key.startsWith('custom_image_')) {
-                  id = key.replace('custom_image_', '').replace(/^aegis_/, 'aegis-').replace(/_/g, '-');
-                } else if (key.startsWith('aegis_') || key.startsWith('aegis-') || key.startsWith('art-')) {
+                  id = key
+                    .replace('custom_image_', '')
+                    .replace(/^aegis_/, 'aegis-')
+                    .replace(/_/g, '-');
+                } else if (
+                  key.startsWith('aegis_') ||
+                  key.startsWith('aegis-') ||
+                  key.startsWith('art-')
+                ) {
                   id = key.replace(/_/g, '-');
                 }
-                if (id && !images.some(img => img.id === id)) {
+                if (id && !images.some((img) => img.id === id)) {
                   images.push({ id, dataUrl });
                 }
               }
@@ -71,53 +82,54 @@ export function App() {
         scanStorage(sessionStorage);
 
         if (images.length > 0) {
-          const res = await fetch('/api/sync-images', {
+          await fetch('/api/sync-images', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ images })
           }).catch(() => null);
-
-          if (res && res.ok) {
-            const result = await res.json().catch(() => null);
-            if (result) {
-              console.log('Synchronized custom images:', images.length);
-            }
-          }
         }
       } catch {}
     };
-    
+
     syncImages();
   }, []);
 
-  // Navigation View State
   const [currentView, setCurrentView] = useState<NavView>('home');
-
-  // Selected Product Detail State
+  const [journalInitialArticleId, setJournalInitialArticleId] = useState<string | null>(null);
   const [selectedProductId, setSelectedProductId] = useState<string | null>(null);
 
-  // Recently Viewed Products State
+  useEditorialHeadingReveal(currentView);
+
   const [recentlyViewedIds, setRecentlyViewedIds] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem('aegis_recently_viewed');
       if (saved) {
-        const parsed = JSON.parse(saved) as string[];
-        return parsed.filter(id => PRODUCTS.some(p => p.id === id));
+        const parsed = (JSON.parse(saved) as string[]).map((id) =>
+          id === 'aegis-shield' ? 'aegis-shield-matte' : id
+        );
+        return Array.from(new Set(parsed)).filter((id) => PRODUCTS.some((p) => p.id === id));
       }
-      return ['aegis-wash', 'aegis-clear'];
+      return ['aegis-purify', 'aegis-clear', 'aegis-shield-matte'];
     } catch {
-      return ['aegis-wash', 'aegis-clear'];
+      return ['aegis-purify', 'aegis-clear', 'aegis-shield-matte'];
     }
   });
 
-  // Cart & Wishlist State (starts empty initially)
   const [cartItems, setCartItems] = useState<CartItem[]>(() => {
     try {
       const saved = localStorage.getItem('aegis_cart');
       if (saved) {
         const parsed = JSON.parse(saved) as CartItem[];
-        // Auto-remove any cart items that no longer exist in the active catalog
-        return parsed.filter(item => PRODUCTS.some(p => p.id === item.product.id));
+        const shieldMatte = PRODUCTS.find((p) => p.id === 'aegis-shield-matte');
+        return parsed
+          .map((item) => {
+            if (item.product?.id === 'aegis-shield' && shieldMatte) {
+              return { ...item, product: shieldMatte };
+            }
+            const freshProduct = PRODUCTS.find((p) => p.id === item.product?.id);
+            return freshProduct ? { ...item, product: freshProduct } : null;
+          })
+          .filter((item): item is CartItem => Boolean(item));
       }
       return [];
     } catch {
@@ -129,9 +141,10 @@ export function App() {
     try {
       const saved = localStorage.getItem('aegis_wishlist');
       if (saved) {
-        const parsed = JSON.parse(saved) as string[];
-        // Auto-remove any wishlist IDs that no longer exist in the active catalog
-        return parsed.filter(id => PRODUCTS.some(p => p.id === id));
+        const parsed = (JSON.parse(saved) as string[]).map((id) =>
+          id === 'aegis-shield' ? 'aegis-shield-matte' : id
+        );
+        return Array.from(new Set(parsed)).filter((id) => PRODUCTS.some((p) => p.id === id));
       }
       return [];
     } catch {
@@ -139,13 +152,10 @@ export function App() {
     }
   });
 
-  // Drawer / Modal Visibility
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isWishlistOpen, setIsWishlistOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
-
-  // Toast Notification State
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const showToast = (msg: string) => {
@@ -155,7 +165,6 @@ export function App() {
     }, 3200);
   };
 
-  // Track product views in recently viewed list
   const handleSelectProduct = (productId: string) => {
     setSelectedProductId(productId);
     setRecentlyViewedIds((prev) => {
@@ -163,46 +172,48 @@ export function App() {
       const updated = [productId, ...filtered].slice(0, 6);
       try {
         localStorage.setItem('aegis_recently_viewed', JSON.stringify(updated));
-      } catch (e) {
-        console.error(e);
-      }
+      } catch {}
       return updated;
     });
   };
 
-  // Save Cart & Wishlist to localStorage
   useEffect(() => {
     try {
       localStorage.setItem('aegis_cart', JSON.stringify(cartItems));
-    } catch (e) {
-      console.error(e);
-    }
+    } catch {}
   }, [cartItems]);
 
   useEffect(() => {
     try {
       localStorage.setItem('aegis_wishlist', JSON.stringify(wishlistIds));
-    } catch (e) {
-      console.error(e);
-    }
+    } catch {}
   }, [wishlistIds]);
 
-  // Handle Hash Routing
   useEffect(() => {
     const handleHash = () => {
       const hash = window.location.hash.replace('#', '');
-      if (hash === 'arifa-naved') {
+      if (hash === 'sagar') {
         setCurrentView('about');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      if (hash === 'quiz') {
+        setCurrentView('skin-analyst');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      if (hash === 'tracker') {
+        setCurrentView('home');
+        window.history.replaceState(null, '', '#home');
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
       const validViews: NavView[] = [
         'home',
         'shop',
-        'quiz',
+        'skin-analyst',
         'routines',
         'ingredients',
-        'science',
         'journal',
         'about'
       ];
@@ -211,41 +222,84 @@ export function App() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     };
+    handleHash();
     window.addEventListener('hashchange', handleHash);
     return () => window.removeEventListener('hashchange', handleHash);
   }, []);
 
   const changeView = (view: NavView) => {
+    if (view === 'skin-analyst' || view === 'quiz') {
+      setCurrentView('skin-analyst');
+      window.location.hash = 'skin-analyst';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     setCurrentView(view);
     window.location.hash = view;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Cart Operations
-  const handleAddToCart = (product: Product, quantity = 1) => {
+  const openJournalArticle = (articleId: string) => {
+    setJournalInitialArticleId(articleId);
+    setCurrentView('journal');
+    window.location.hash = 'journal';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleAddToCart = (
+    product: Product,
+    quantity = 1,
+    purchaseType: PurchaseType = 'one-time',
+    deliveryFrequency: DeliveryFrequency = 30
+  ) => {
     setCartItems((prev) => {
-      const existing = prev.find((item) => item.product.id === product.id);
+      const existing = prev.find(
+        (item) =>
+          item.product.id === product.id &&
+          (item.purchaseType || 'one-time') === purchaseType
+      );
       if (existing) {
         return prev.map((item) =>
-          item.product.id === product.id
-            ? { ...item, quantity: item.quantity + quantity }
+          item === existing
+            ? {
+                ...item,
+                quantity: item.quantity + quantity,
+                deliveryFrequency:
+                  purchaseType === 'subscription' ? deliveryFrequency : undefined
+              }
             : item
         );
       }
-      return [...prev, { product, quantity }];
+      return [
+        ...prev,
+        {
+          product,
+          quantity,
+          purchaseType,
+          deliveryFrequency: purchaseType === 'subscription' ? deliveryFrequency : undefined
+        }
+      ];
     });
-    showToast(`Added ${product.name} to bag.`);
+    const planLabel =
+      purchaseType === 'subscription'
+        ? ` (Subscribe & Save · Every ${deliveryFrequency} Days)`
+        : '';
+    showToast(`Added ${product.name}${planLabel} to bag.`);
   };
 
   const handleAddMultipleToCart = (products: Product[]) => {
     setCartItems((prev) => {
       const next = [...prev];
       for (const product of products) {
-        const existing = next.find((item) => item.product.id === product.id);
+        const existing = next.find(
+          (item) =>
+            item.product.id === product.id &&
+            (item.purchaseType || 'one-time') === 'one-time'
+        );
         if (existing) {
           existing.quantity += 1;
         } else {
-          next.push({ product, quantity: 1 });
+          next.push({ product, quantity: 1, purchaseType: 'one-time' });
         }
       }
       return next;
@@ -254,11 +308,18 @@ export function App() {
     setIsCartOpen(true);
   };
 
-  const handleUpdateQuantity = (productId: string, delta: number) => {
+  const handleUpdateQuantity = (
+    productId: string,
+    delta: number,
+    purchaseType: PurchaseType = 'one-time'
+  ) => {
     setCartItems((prev) =>
       prev
         .map((item) => {
-          if (item.product.id === productId) {
+          if (
+            item.product.id === productId &&
+            (item.purchaseType || 'one-time') === purchaseType
+          ) {
             const newQty = item.quantity + delta;
             return newQty > 0 ? { ...item, quantity: newQty } : null;
           }
@@ -268,15 +329,78 @@ export function App() {
     );
   };
 
-  const handleRemoveItem = (productId: string) => {
-    setCartItems((prev) => prev.filter((item) => item.product.id !== productId));
+  const handleRemoveItem = (
+    productId: string,
+    purchaseType: PurchaseType = 'one-time'
+  ) => {
+    setCartItems((prev) =>
+      prev.filter(
+        (item) =>
+          !(
+            item.product.id === productId &&
+            (item.purchaseType || 'one-time') === purchaseType
+          )
+      )
+    );
+  };
+
+  const handleUpdateCartSubscription = (
+    productId: string,
+    currentPurchaseType: PurchaseType,
+    nextPurchaseType: PurchaseType,
+    nextFrequency: DeliveryFrequency = 30
+  ) => {
+    setCartItems((prev) => {
+      const sourceIndex = prev.findIndex(
+        (item) =>
+          item.product.id === productId &&
+          (item.purchaseType || 'one-time') === currentPurchaseType
+      );
+      if (sourceIndex === -1) return prev;
+      const sourceItem = prev[sourceIndex];
+
+      if (currentPurchaseType !== nextPurchaseType) {
+        const targetIndex = prev.findIndex(
+          (item, idx) =>
+            idx !== sourceIndex &&
+            item.product.id === productId &&
+            (item.purchaseType || 'one-time') === nextPurchaseType
+        );
+        if (targetIndex !== -1) {
+          return prev
+            .map((item, idx) => {
+              if (idx === targetIndex) {
+                return {
+                  ...item,
+                  quantity: item.quantity + sourceItem.quantity,
+                  purchaseType: nextPurchaseType,
+                  deliveryFrequency:
+                    nextPurchaseType === 'subscription' ? nextFrequency : undefined
+                };
+              }
+              return item;
+            })
+            .filter((_, idx) => idx !== sourceIndex);
+        }
+      }
+
+      return prev.map((item, idx) =>
+        idx === sourceIndex
+          ? {
+              ...item,
+              purchaseType: nextPurchaseType,
+              deliveryFrequency:
+                nextPurchaseType === 'subscription' ? nextFrequency : undefined
+            }
+          : item
+      );
+    });
   };
 
   const handleClearCart = () => {
     setCartItems([]);
   };
 
-  // Wishlist Operations
   const handleToggleWishlist = (productId: string) => {
     setWishlistIds((prev) => {
       if (prev.includes(productId)) {
@@ -296,8 +420,8 @@ export function App() {
   const totalCartCount = cartItems.reduce((acc, i) => acc + i.quantity, 0);
 
   return (
-    <div className="min-h-screen bg-[#F2EFE9] text-[#1A1C1B] font-sans antialiased flex flex-col justify-between selection:bg-[#526442] selection:text-[#FAF9F7] relative">
-      {/* Mobile-Optimized Quick Scroll-to-Top Floating Button */}
+    <div className="min-h-screen bg-[#EAE5D9] text-[#121413] font-sans antialiased flex flex-col justify-between selection:bg-[#3A4A2E] selection:text-[#F7F5F0] relative">
+      {/* Quick Scroll-to-Top Floating Button */}
       <AnimatePresence>
         {showScrollTop && (
           <motion.button
@@ -305,13 +429,13 @@ export function App() {
             initial={{ opacity: 0, scale: 0.8, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 16 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="fixed bottom-6 left-5 sm:left-6 z-40 p-2.5 rounded-full bg-[#FAF9F7]/95 hover:bg-[#FAF9F7] text-[#1A1C1B] border border-[#E2DDD5] shadow-md backdrop-blur-md cursor-pointer flex items-center justify-center hover:scale-105 active:scale-90 transition-transform"
+            className="fixed bottom-6 left-5 sm:left-6 z-40 p-2.5 rounded-full bg-[#F7F5F0]/95 hover:bg-[#3A4A2E] text-[#121413] hover:text-[#F7F5F0] border border-[#B8B2A4] shadow-md backdrop-blur-md cursor-pointer flex items-center justify-center hover:scale-105 active:scale-90 transition-all"
             aria-label="Scroll to top"
             title="Scroll to top"
           >
-            <ChevronUp className="w-4 h-4 text-[#526442]" />
+            <ChevronUp className="w-4 h-4" />
           </motion.button>
         )}
       </AnimatePresence>
@@ -319,7 +443,7 @@ export function App() {
       {/* Top Announcement Bar */}
       <AnnouncementBar />
 
-      {/* Main Sticky Header */}
+      {/* Locked Warm-Light Architectural Sticky Header */}
       <Header
         currentView={currentView}
         setCurrentView={changeView}
@@ -333,55 +457,65 @@ export function App() {
       {/* Main Content Views */}
       <main className="flex-1">
         {currentView === 'home' && (
-          <div>
-            {/* Website Intro Section */}
-            <Hero
-              setCurrentView={changeView}
-              onAddToCart={handleAddToCart}
-            />
+          <div className="relative bg-[#EAE5D9] text-[#121413]">
+            {/* Continuous Top-to-Bottom Synchronized Background 3D Layer */}
+            <GlobalScrollAtmosphere />
 
-            {/* Deep Charcoal Brand Philosophy */}
-            <BrandPhilosophy />
+            <div className="relative z-10">
+              {/* 1. Sole Flagship Hero: AEGIS CLEAR ROUTINE (Purify, Clear, Shield 3D Triad) */}
+              <Hero
+                setCurrentView={changeView}
+                onSelectProduct={handleSelectProduct}
+                onAddToCart={handleAddToCart}
+                isCarouselPaused={Boolean(
+                  selectedProduct ||
+                    isCartOpen ||
+                    isWishlistOpen ||
+                    isSearchOpen ||
+                    isCheckoutOpen
+                )}
+              />
 
-            {/* Decorative Architectural Transition Separator */}
-            <div className="relative py-4 bg-[#1A1C1B] overflow-hidden select-none" aria-hidden="true">
-              <div className="max-w-7xl mx-auto px-6 sm:px-8">
-                <div className="relative flex items-center justify-center">
-                  <div className="w-full h-px bg-gradient-to-r from-transparent via-[#526442]/60 to-transparent" />
-                  <div className="absolute px-4 bg-[#1A1C1B] flex items-center gap-2.5 text-[9.5px] font-mono-spec tracking-[0.28em] text-[#8C9B86] uppercase">
-                    <span className="w-1 h-1 rounded-full bg-[#526442] animate-pulse" />
-                    <span>FOUNDATIONAL DAILY PROTOCOL</span>
-                    <span className="w-1 h-1 rounded-full bg-[#526442] animate-pulse" />
-                  </div>
-                </div>
-              </div>
-              {/* Soft ambient transition into the Starter System warm stone arena */}
-              <div className="absolute inset-x-0 -bottom-4 h-8 bg-gradient-to-b from-transparent to-[#F2EFE9]/20 pointer-events-none" />
+              {/* 2. Built Around The Essentials */}
+              <BrandPhilosophy />
+
+              {/* 3. Foreground Progression Stage 01: PURIFY */}
+              <ProtocolSpotlightStage
+                stepKey="purify"
+                onSelectProduct={handleSelectProduct}
+                onAddToCart={handleAddToCart}
+              />
+
+              {/* 4. Formulation Contrast */}
+              <ClinicalComparison />
+
+              {/* 5. Foreground Progression Stage 02: CLEAR */}
+              <ProtocolSpotlightStage
+                stepKey="clear"
+                onSelectProduct={handleSelectProduct}
+                onAddToCart={handleAddToCart}
+              />
+
+              {/* 6. Everyday Experiences & Clinical FAQ */}
+              <CustomerReviews onSelectProduct={handleSelectProduct} />
+              <FrequentlyAskedQuestions setCurrentView={changeView} />
+
+              {/* 8. Foreground Progression Stage 03: SHIELD */}
+              <ProtocolSpotlightStage
+                stepKey="shield"
+                onSelectProduct={handleSelectProduct}
+                onAddToCart={handleAddToCart}
+              />
+
+              {/* 8. Clinical Dispatches Leading Into Dark Editorial Footer */}
+              <NewsletterSection onSuccessToast={showToast} />
             </div>
-            
-            {/* The Essentials: Starter System */}
-            <StarterSystemHero
-              onAddToCart={handleAddToCart}
-              setCurrentView={changeView}
-            />
-
-            {/* High-Contrast Deep Charcoal Clinical Contrast Section */}
-            <ClinicalComparison />
-
-            {/* Everyday Experiences / Customer Reviews */}
-            <CustomerReviews onSelectProduct={() => {}} />
-
-            {/* FAQ: Routine Sequencing & Active Ingredients */}
-            <FrequentlyAskedQuestions setCurrentView={changeView} />
-
-            {/* Discreet, stylish newsletter subscription section above footer */}
-            <NewsletterSection onSuccessToast={showToast} />
           </div>
         )}
 
         {currentView === 'shop' && (
           <ShopView
-            onSelectProduct={() => {}}
+            onSelectProduct={handleSelectProduct}
             onAddToCart={handleAddToCart}
             onToggleWishlist={handleToggleWishlist}
             wishlistIds={wishlistIds}
@@ -389,12 +523,13 @@ export function App() {
           />
         )}
 
-        {currentView === 'quiz' && (
-          <RoutineQuiz
+        {(currentView === 'skin-analyst' || currentView === 'quiz') && (
+          <SkinAnalystView
+            setCurrentView={changeView}
+            onSelectProduct={handleSelectProduct}
             onAddToCart={handleAddToCart}
             onAddMultipleToCart={handleAddMultipleToCart}
-            onSelectProduct={handleSelectProduct}
-            onShowToast={showToast}
+            onOpenJournalArticle={openJournalArticle}
           />
         )}
 
@@ -414,15 +549,13 @@ export function App() {
           />
         )}
 
-        {currentView === 'science' && (
-          <ScienceView setCurrentView={changeView} />
-        )}
-
         {currentView === 'journal' && (
           <JournalView
             setCurrentView={changeView}
             onSelectProduct={handleSelectProduct}
             onAddToCart={handleAddToCart}
+            initialArticleId={journalInitialArticleId}
+            onConsumeInitialArticle={() => setJournalInitialArticleId(null)}
           />
         )}
 
@@ -431,7 +564,7 @@ export function App() {
         )}
       </main>
 
-      {/* Luxury Editorial Footer */}
+      {/* Dark Editorial Footer */}
       <Footer setCurrentView={changeView} />
 
       {/* Cart Drawer */}
@@ -441,6 +574,7 @@ export function App() {
         items={cartItems}
         onUpdateQuantity={handleUpdateQuantity}
         onRemoveItem={handleRemoveItem}
+        onUpdateSubscription={handleUpdateCartSubscription}
         onOpenCheckout={() => {
           setIsCartOpen(false);
           setIsCheckoutOpen(true);
@@ -467,6 +601,23 @@ export function App() {
         setCurrentView={changeView}
       />
 
+      {/* Product Detail Modal */}
+      <AnimatePresence mode="wait">
+        {selectedProduct && (
+          <ProductDetailModal
+            key={selectedProduct.id}
+            product={selectedProduct}
+            onClose={() => setSelectedProductId(null)}
+            onAddToCart={handleAddToCart}
+            onAddMultipleToCart={handleAddMultipleToCart}
+            onToggleWishlist={handleToggleWishlist}
+            onSelectProduct={handleSelectProduct}
+            isWishlisted={wishlistIds.includes(selectedProduct.id)}
+            onShowToast={showToast}
+          />
+        )}
+      </AnimatePresence>
+
       {/* Checkout Modal */}
       <CheckoutModal
         isOpen={isCheckoutOpen}
@@ -482,7 +633,7 @@ export function App() {
       <AegisAIChatbot
         onSelectProduct={handleSelectProduct}
         onAddToCart={handleAddToCart}
-        onOpenQuiz={() => changeView('quiz')}
+        onOpenQuiz={() => changeView('skin-analyst')}
       />
     </div>
   );

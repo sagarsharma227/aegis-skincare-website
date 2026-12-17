@@ -11,44 +11,83 @@ import {
   Check,
   ShieldCheck,
   Clock,
-  Droplets,
   Star,
   CheckCircle2,
-  Layers,
   ShoppingBag,
 } from 'lucide-react';
-import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
+import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } from 'motion/react';
 
 interface StarterSystemHeroProps {
   onAddToCart: (product: Product, quantity?: number) => void;
   setCurrentView: (view: NavView) => void;
 }
 
+const EDITORIAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const SPRING_SYNC = { type: 'spring' as const, stiffness: 380, damping: 30 };
+
+interface SystemStepItem {
+  step: string;
+  role: string;
+  product: Product;
+  volume: string;
+  time: string;
+  highlight: string;
+  benefit: string;
+  finish: string;
+}
+
 // Subcomponent for each of the 3 individual system steps
 const SynchronizedStepCard: React.FC<{
-  item: {
-    step: string;
-    role: string;
-    product: Product;
-    volume: string;
-    time: string;
-    highlight: string;
-    benefit: string;
-    finish: string;
-  };
+  item: SystemStepItem;
+  index: number;
+  isActive: boolean;
+  prefersReducedMotion: boolean;
+  onSelect: () => void;
   onAddToCart: (product: Product, quantity?: number) => void;
-}> = ({ item, onAddToCart }) => {
+}> = ({ item, index, isActive, prefersReducedMotion, onSelect, onAddToCart }) => {
   const { image } = useImageStore(item.product.id, item.product.image);
 
   return (
     <motion.div
-      whileHover={{ scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
-      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-      className="bg-[#FAF9F7] border border-[#E2DDD5] rounded-[3px] p-3.5 flex flex-col justify-between text-left shadow-xs transition-colors duration-300 hover:border-[#526442]/70 hover:shadow-md group/card select-none active:border-[#526442]"
+      role="button"
+      tabIndex={0}
+      onClick={onSelect}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onSelect();
+        }
+      }}
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{
+        duration: prefersReducedMotion ? 0 : 0.55,
+        delay: prefersReducedMotion ? 0 : 0.12 + index * 0.1,
+        ease: EDITORIAL_EASE,
+      }}
+      whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+      whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
+      className={`relative bg-[#1E211F] border rounded-[3px] p-3.5 flex flex-col justify-between text-left transition-colors duration-300 group/card select-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8C9B86] ${
+        isActive
+          ? 'border-[#8C9B86] bg-[#242924]'
+          : 'border-[#3E453D] hover:border-[#8C9B86]/60'
+      }`}
     >
+      {isActive && (
+        <motion.div
+          layoutId="starterStepCardActiveBar"
+          transition={prefersReducedMotion ? { duration: 0 } : SPRING_SYNC}
+          className="absolute inset-x-0 top-0 h-[2px] bg-[#8C9B86] rounded-t-[3px] pointer-events-none"
+        />
+      )}
+
       <div>
-        <div className="aspect-square bg-[#EAE5DD] rounded-[2px] overflow-hidden relative mb-3 border border-[#E2DDD5]/60 group-hover/card:border-[#526442]/40 transition-colors duration-300">
+        <div
+          className={`aspect-square bg-[#161817] rounded-[3px] overflow-hidden relative mb-3 border transition-colors duration-300 ${
+            isActive ? 'border-[#8C9B86]/50' : 'border-[#3E453D]/80 group-hover/card:border-[#8C9B86]/40'
+          }`}
+        >
           <AegisImage
             src={image}
             alt={item.product.name}
@@ -56,31 +95,43 @@ const SynchronizedStepCard: React.FC<{
             className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover/card:scale-105"
             fallbackSrc={`/${item.product.id}.jpg`}
           />
-          <div className="absolute top-2 left-2 px-2 py-0.5 bg-[#1A1C1B]/90 text-[#FAF9F7] text-[9px] font-mono-spec font-bold rounded-[2px] z-20">
+          <div
+            className={`absolute top-2 left-2 px-2 py-0.5 text-[9px] font-mono-spec font-semibold tracking-wider rounded-[2px] z-20 border transition-colors ${
+              isActive
+                ? 'bg-[#526442] text-[#ECEAE4] border-[#8C9B86]'
+                : 'bg-[#1A1C1B]/90 text-[#ECEAE4] border-[#3E453D]'
+            }`}
+          >
             STEP {item.step}
           </div>
         </div>
 
         <div className="space-y-1.5 mb-3">
-          <div className="flex items-center justify-between text-[10px] font-mono-spec text-[#526442] font-bold">
-            <span>{item.role}</span>
-            <span className="text-[#5E645F]">{item.time}</span>
+          <div className="flex items-center justify-between text-[10px] font-mono-spec font-semibold tracking-wider">
+            <span className={isActive ? 'text-[#8C9B86]' : 'text-[#8C9B86]/80'}>
+              {item.role}
+            </span>
+            <span className="text-[#D3C9B8]/80 tabular-nums">{item.time}</span>
           </div>
-          <h4 className="text-xs sm:text-sm font-serif-editorial text-[#1A1C1B] font-medium leading-tight group-hover/card:text-[#526442] transition-colors">
+          <h4 className="text-xs sm:text-sm font-serif-editorial text-[#ECEAE4] font-normal leading-tight group-hover/card:text-[#8C9B86] transition-colors">
             {item.product.name}
           </h4>
-          <p className="text-[10px] font-mono-spec text-[#5E645F] line-clamp-1">
+          <p className="text-[10px] font-mono-spec text-[#8C9B86]/90 line-clamp-1">
             {item.highlight}
           </p>
-          <p className="text-[10.5px] text-[#5E645F] line-clamp-2 leading-relaxed">
+          <p className="text-[10.5px] text-[#D3C9B8]/85 line-clamp-2 leading-relaxed">
             {item.benefit}
           </p>
         </div>
       </div>
 
       <button
-        onClick={() => onAddToCart(item.product, 1)}
-        className="w-full mt-2 py-1.5 px-2 bg-[#F2EFE9] hover:bg-[#526442] text-[#1A1C1B] hover:text-[#FAF9F7] border border-[#E2DDD5] hover:border-[#526442] text-[10px] font-mono-spec uppercase font-bold tracking-wider rounded-[2px] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          onAddToCart(item.product, 1);
+        }}
+        className="w-full mt-2 py-1.5 px-2 bg-[#222523] hover:bg-[#526442] text-[#ECEAE4] border border-[#3E453D] hover:border-[#8C9B86] text-[10px] font-mono-spec uppercase font-semibold tracking-wider rounded-[3px] transition-colors flex items-center justify-center gap-1.5 cursor-pointer tabular-nums"
       >
         <ShoppingBag className="w-3 h-3" />
         <span>Add · ₹{item.product.price.toLocaleString('en-IN')}</span>
@@ -93,12 +144,13 @@ export const StarterSystemHero: React.FC<StarterSystemHeroProps> = ({
   onAddToCart,
   setCurrentView
 }) => {
+  const prefersReducedMotion = !!useReducedMotion();
   const starterBundle = PRODUCTS.find((p) => p.id === 'aegis-starter-bundle') || PRODUCTS[0];
   const washProduct = PRODUCTS.find((p) => p.id === 'aegis-wash') || PRODUCTS[0];
   const hydraProduct = PRODUCTS.find((p) => p.id === 'aegis-hydra') || PRODUCTS[1];
-  const shieldProduct = PRODUCTS.find((p) => p.id === 'aegis-shield') || PRODUCTS[2];
+  const shieldProduct = PRODUCTS.find((p) => p.id === 'aegis-shield-matte') || PRODUCTS[2];
 
-  const systemItems = [
+  const systemItems: SystemStepItem[] = [
     {
       step: '01',
       role: 'CLEANSE',
@@ -131,16 +183,59 @@ export const StarterSystemHero: React.FC<StarterSystemHeroProps> = ({
     }
   ];
 
+  const amProtocolSteps = [
+    {
+      index: 0,
+      title: '01 / CLEANSE (30s) · AEGIS WASH',
+      spec: 'pH 5.5',
+      description:
+        'Lather 1 pump with warm water to dissolve overnight oil without drying the skin.',
+    },
+    {
+      index: 1,
+      title: '02 / REPAIR (30s) · AEGIS HYDRA',
+      spec: 'Oil-Free Gel',
+      description:
+        'Smooth 2 pumps over damp face and neck to bind hydration and soothe razor friction.',
+    },
+    {
+      index: 2,
+      title: '03 / DEFEND (30s) · AEGIS SHIELD MATTE SPF 50',
+      spec: 'SPF 50 PA++++',
+      description:
+        'Apply evenly. Invisible Matte Finish, Zero White Cast, and Oil-Control Polymer Matrix.',
+    },
+  ];
+
+  const pmProtocolSteps = [
+    {
+      index: 0,
+      title: '01 / PURIFY & UNCLOG (30s) · AEGIS WASH',
+      spec: 'Deep Grime Removal',
+      description:
+        'Cleanses urban particulate matter, sweat, and pollution accumulated through the day.',
+    },
+    {
+      index: 1,
+      title: '02 / REPAIR OVERNIGHT (30s) · AEGIS HYDRA',
+      spec: '3% Niacinamide',
+      description:
+        'Double layer before sleep to restore the intercellular lipid matrix and calm irritation.',
+    },
+  ];
+
   const sectionRef = useRef<HTMLElement>(null);
   const [activeRoutine, setActiveRoutine] = useState<'am' | 'pm'>('am');
+  const [activeStep, setActiveStep] = useState<number>(0);
   const [isAdded, setIsAdded] = useState(false);
 
-  // Subtle Y-axis parallax for Starter System Hero image
+  // Subtle GPU-composited parallax for Starter System suite showcase
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ["start end", "end start"]
+    offset: ['start end', 'end start']
   });
-  const bannerParallaxY = useTransform(scrollYProgress, [0, 1], [-15, 15]);
+  const bannerParallaxY = useTransform(scrollYProgress, [0, 1], [-14, 14]);
+  const gridScrollY = useTransform(scrollYProgress, [0, 1], [-18, 18]);
 
   const { image: storedBundleImg } = useImageStore(
     starterBundle.id,
@@ -154,97 +249,150 @@ export const StarterSystemHero: React.FC<StarterSystemHeroProps> = ({
     setTimeout(() => setIsAdded(false), 2000);
   };
 
+  const handleRoutineToggle = (mode: 'am' | 'pm') => {
+    setActiveRoutine(mode);
+    if (mode === 'pm' && activeStep === 2) {
+      setActiveStep(1);
+    }
+  };
+
   return (
     <section
       ref={sectionRef}
       id="hero-starter-system-section"
-      className="relative py-20 lg:py-28 bg-[#F2EFE9] border-b border-[#E2DDD5] overflow-hidden text-left"
+      className="relative py-20 lg:py-28 bg-[#1A1C1B] border-b border-[#3E453D] overflow-hidden text-left"
     >
-      {/* Background architectural grid pattern */}
+      {/* Subtle 40px architectural micro-grid matching Hero & Clinical sections */}
+      <motion.div
+        aria-hidden="true"
+        style={prefersReducedMotion ? undefined : { y: gridScrollY }}
+        className="absolute -inset-12 opacity-[0.04] pointer-events-none"
+      >
+        <div
+          className="w-full h-full"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, #ECEAE4 1px, transparent 1px), linear-gradient(to bottom, #ECEAE4 1px, transparent 1px)',
+            backgroundSize: '40px 40px'
+          }}
+        />
+      </motion.div>
+
+      {/* Soft botanical olive atmospheric radial depth */}
       <div
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, #000 1px, transparent 1px), linear-gradient(to bottom, #000 1px, transparent 1px)',
-          backgroundSize: '40px 40px'
-        }}
+        aria-hidden="true"
+        className="absolute -top-40 right-0 w-[560px] h-[560px] rounded-full bg-[#526442]/12 blur-[140px] pointer-events-none"
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-        {/* Section Editorial Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-8 border-b border-[#E2DDD5]">
-          <div className="space-y-4 max-w-3xl">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14 lg:space-y-16">
+        {/* =============================================================== */}
+        {/* SECTION HEADER: Scroll-Triggered Stagger + Progressive Line Draw */}
+        {/* =============================================================== */}
+        <div className="space-y-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+            <div className="space-y-4 max-w-3xl">
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: prefersReducedMotion ? 0 : 0.6, ease: EDITORIAL_EASE }}
+                className="inline-flex items-center gap-2.5 px-3 py-1.5 bg-[#222523] border border-[#3E453D] rounded-[3px] text-[#8C9B86] text-[10px] font-mono-spec tracking-[0.2em] uppercase font-semibold"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-[#8C9B86]" />
+                <span>THE ESSENTIALS · THE STARTER SYSTEM</span>
+              </motion.div>
+
+              <motion.h2
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.65,
+                  delay: prefersReducedMotion ? 0 : 0.08,
+                  ease: EDITORIAL_EASE
+                }}
+                className="text-3xl sm:text-5xl lg:text-6xl font-serif-editorial font-normal text-[#ECEAE4] leading-[1.08] tracking-tight"
+              >
+                The Starter <span className="italic text-[#8C9B86]">System.</span>
+              </motion.h2>
+
+              <motion.p
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.65,
+                  delay: prefersReducedMotion ? 0 : 0.16,
+                  ease: EDITORIAL_EASE
+                }}
+                className="text-sm sm:text-base text-[#D3C9B8] leading-relaxed max-w-2xl"
+              >
+                Three synergistic formulations. Under 3 minutes daily. Zero confusion. Engineered as
+                the definitive hero kit for men’s skin — balancing sebum, accelerating post-shave
+                barrier recovery, and delivering 100% transparent SPF 50 photoprotection.
+              </motion.p>
+            </div>
+
+            {/* Quick Credibility Specs */}
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.15 }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="inline-flex items-center gap-2.5 px-3 py-1.5 bg-[#F2EFE9] border border-[#E2DDD5] rounded-[3px] text-[#526442] text-[10px] font-mono-spec tracking-[0.2em] uppercase font-bold"
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.6,
+                delay: prefersReducedMotion ? 0 : 0.22,
+                ease: EDITORIAL_EASE
+              }}
+              className="flex flex-wrap lg:flex-col items-start lg:items-end gap-3 text-[11px] font-mono-spec"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#526442]" />
-              <span>THE ESSENTIALS · THE STARTER SYSTEM</span>
+              <div className="flex items-center gap-2 px-3 py-1.5 bg-[#222523] border border-[#3E453D] rounded-[3px] text-[#ECEAE4] tabular-nums">
+                <div className="flex text-[#8C9B86]">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-3 h-3 fill-current" />
+                  ))}
+                </div>
+                <span className="font-semibold">5.0 / 5.0</span>
+                <span className="text-[#D3C9B8]/75">(528 reviews)</span>
+              </div>
+              <div className="flex items-center gap-2 text-[#8C9B86] font-semibold uppercase tracking-wider tabular-nums">
+                <span className="w-1.5 h-1.5 rounded-[1px] bg-[#8C9B86]" />
+                <span>IN STOCK · 60-DAY SUPPLY · SAVE ₹298</span>
+              </div>
             </motion.div>
-
-            <motion.h2
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.15 }}
-              transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="text-3xl sm:text-5xl lg:text-6xl font-serif-editorial font-normal text-[#1A1C1B] leading-[1.1] tracking-tight"
-            >
-              The Starter System.
-            </motion.h2>
-
-            <motion.p
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.15 }}
-              transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="text-sm sm:text-base text-[#5E645F] leading-relaxed max-w-2xl"
-            >
-              Three synergistic formulations. Under 3 minutes daily. Zero confusion. Engineered as the
-              definitive hero kit for men’s skin — balancing sebum, accelerating post-shave barrier
-              recovery, and delivering 100% transparent SPF 50 photoprotection.
-            </motion.p>
           </div>
 
-          {/* Quick Credibility Specs */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex flex-wrap lg:flex-col items-start lg:items-end gap-3 text-[11px] font-mono-spec"
-          >
-            <div className="flex items-center gap-2 px-3 py-1.5 bg-[#FAF9F7] border border-[#E2DDD5] rounded-[3px] text-[#1A1C1B] shadow-xs cursor-default">
-              <div className="flex text-[#526442]">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-3 h-3 fill-current" />
-                ))}
-              </div>
-              <span className="font-semibold">5.0 / 5.0</span>
-              <span className="text-[#5E645F]">(528 reviews)</span>
-            </div>
-            <div className="flex items-center gap-2 text-[#526442] font-bold uppercase tracking-wider">
-              <span className="w-2 h-2 rounded-full bg-[#526442] animate-pulse" />
-              <span>IN STOCK · 60-DAY SUPPLY · SAVE ₹298</span>
-            </div>
-          </motion.div>
+          {/* Progressive Hairline Divider Draw */}
+          <div className="relative h-px w-full bg-[#3E453D]/40 overflow-hidden">
+            <motion.div
+              initial={prefersReducedMotion ? false : { scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.9, ease: EDITORIAL_EASE }}
+              className="w-full h-full bg-[#8C9B86]/70 origin-left"
+            />
+          </div>
         </div>
 
-        {/* Hero Interactive Main Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        {/* =============================================================== */}
+        {/* MAIN ARCHITECTURAL GRID                                         */}
+        {/* =============================================================== */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Column: Unified 3-Piece Clinical Suite Showcase (7 cols) */}
           <div className="lg:col-span-7 space-y-6">
-            {/* Dynamic Stage Display */}
-            <div className="relative bg-[#FAF9F7] border border-[#E2DDD5] rounded-[4px] p-6 sm:p-8 shadow-xs overflow-hidden">
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.65, ease: EDITORIAL_EASE }}
+              className="relative bg-[#222523] border border-[#3E453D] rounded-[4px] p-5 sm:p-8 overflow-hidden"
+            >
               {/* Top Banner Header */}
-              <div className="flex items-center justify-between pb-4 border-b border-[#E2DDD5] text-[11px] font-mono-spec">
-                <div className="flex items-center gap-2 text-[#526442] font-bold uppercase tracking-wider">
-                  <ShieldCheck className="w-4 h-4 text-[#526442]" />
+              <div className="flex items-center justify-between pb-4 border-b border-[#3E453D] text-[11px] font-mono-spec">
+                <div className="flex items-center gap-2 text-[#8C9B86] font-semibold uppercase tracking-wider">
+                  <ShieldCheck className="w-4 h-4 text-[#8C9B86]" />
                   <span>UNIFIED 3-PIECE CLINICAL SUITE</span>
                 </div>
-                <span className="text-[#5E645F] tracking-wider uppercase font-semibold">
+                <span className="text-[#D3C9B8]/80 tracking-wider uppercase font-semibold tabular-nums">
                   60–75 DAY SUPPLY
                 </span>
               </div>
@@ -252,49 +400,67 @@ export const StarterSystemHero: React.FC<StarterSystemHeroProps> = ({
               {/* Central Visual Showcase */}
               <div className="space-y-6 pt-5">
                 {/* Primary Showcase Banner */}
-                <motion.div
-                  whileHover={{ scale: 1.01 }}
-                  transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                  className="relative aspect-16/9 sm:aspect-21/9 bg-[#EAE5DD] rounded-[3px] overflow-hidden border border-[#E2DDD5] shadow-xs group/bundle hover:border-[#526442]/60 transition-colors"
-                >
-                  <motion.div style={{ y: bannerParallaxY }} className="w-full h-full">
+                <div className="relative aspect-16/9 sm:aspect-21/9 bg-[#161817] rounded-[3px] overflow-hidden border border-[#3E453D] group/bundle hover:border-[#8C9B86]/60 transition-colors">
+                  <motion.div
+                    style={prefersReducedMotion ? undefined : { y: bannerParallaxY }}
+                    className="w-full h-full"
+                  >
                     <AegisImage
                       src={bundleImg}
                       alt="The Starter System"
                       priority={true}
                       containerClassName="w-full h-full"
                       className="scale-105 object-cover transition-transform duration-700 ease-out group-hover/bundle:scale-110"
-                      fallbackSrc="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1200&q=80"
+                      fallbackSrc="/aegis-starter-bundle.jpg"
                     >
                       {/* Bottom Info Bar */}
-                      <div className="absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-black/85 via-black/45 to-transparent pointer-events-none flex items-end justify-between z-20">
+                      <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#1A1C1B]/95 via-[#1A1C1B]/60 to-transparent pointer-events-none flex items-end justify-between z-20">
                         <div>
-                          <span className="text-[10px] font-mono-spec font-bold tracking-[0.15em] text-[#E2DDD5] uppercase block">
+                          <span className="text-[10px] font-mono-spec font-semibold tracking-[0.16em] text-[#8C9B86] uppercase block">
                             THE HERO KIT
                           </span>
-                          <span className="text-sm font-serif-editorial text-[#FAF9F7]">
+                          <span className="text-sm sm:text-base font-serif-editorial text-[#ECEAE4]">
                             {starterBundle.name}
                           </span>
                         </div>
-                        <span className="text-[10px] font-mono-spec text-white/90 hidden sm:inline uppercase">
-                          Complete 3-Step Protocol · ₹1,899 (Save ₹298)
+                        <span className="text-[10px] font-mono-spec text-[#D3C9B8] hidden sm:inline uppercase tabular-nums">
+                          Complete 3-Step Protocol · ₹1,699 (Save ₹298)
                         </span>
                       </div>
                     </AegisImage>
                   </motion.div>
-                </motion.div>
+                </div>
 
-                {/* Synergistic 3 Formulations Lineup */}
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between text-[11px] font-mono-spec text-[#5E645F] uppercase">
-                    <span className="font-semibold">The 3 Synergistic Formulations</span>
-                    <span>Complete Daily Protocol</span>
+                {/* Synergistic 3 Formulations Lineup with Progressive Sequence Draw */}
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between text-[11px] font-mono-spec text-[#D3C9B8]/80 uppercase">
+                    <span className="font-semibold text-[#ECEAE4]">
+                      The 3 Synergistic Formulations
+                    </span>
+                    <span className="text-[#8C9B86] tabular-nums">
+                      Step {String(activeStep + 1).padStart(2, '0')} / 03 Selected
+                    </span>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-3.5">
-                    {systemItems.map((item) => (
+
+                  {/* Progressive Step Connector Track */}
+                  <div className="relative h-px w-full bg-[#3E453D] overflow-hidden">
+                    <motion.div
+                      initial={false}
+                      animate={{ scaleX: (activeStep + 1) / systemItems.length }}
+                      transition={prefersReducedMotion ? { duration: 0 } : SPRING_SYNC}
+                      className="h-full w-full bg-[#8C9B86] origin-left"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-3.5 pt-1">
+                    {systemItems.map((item, idx) => (
                       <SynchronizedStepCard
                         key={item.step}
                         item={item}
+                        index={idx}
+                        isActive={activeStep === idx}
+                        prefersReducedMotion={prefersReducedMotion}
+                        onSelect={() => setActiveStep(idx)}
                         onAddToCart={onAddToCart}
                       />
                     ))}
@@ -302,87 +468,94 @@ export const StarterSystemHero: React.FC<StarterSystemHeroProps> = ({
                 </div>
 
                 {/* Architectural Trio Highlight Strip */}
-                <div className="p-4 bg-[#F2EFE9] rounded-[3px] border border-[#E2DDD5] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
+                <div className="p-4 bg-[#1A1C1B] rounded-[3px] border border-[#3E453D] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
                   <div className="space-y-0.5">
-                    <strong className="text-[#1A1C1B] font-mono-spec text-[11px] uppercase tracking-wider block">
+                    <strong className="text-[#ECEAE4] font-mono-spec text-[11px] uppercase tracking-wider block">
                       THE COMPLETE 3-STEP TRIAD
                     </strong>
-                    <p className="text-[#5E645F] text-[11.5px]">
-                      WASH (150ml) + REPAIR (50ml) + SHIELD SPF 50 (50ml). Full-size clinical formulas.
+                    <p className="text-[#D3C9B8]/85 text-[11.5px]">
+                      WASH (150ml) + REPAIR (50ml) + SHIELD SPF 50 (50ml). Full-size clinical
+                      formulas.
                     </p>
                   </div>
                   <button
+                    type="button"
                     onClick={() => {
-                      setCurrentView('science');
+                      setCurrentView('routines');
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="text-xs font-mono-spec text-[#526442] font-bold uppercase tracking-wider hover:underline inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                    className="text-xs font-mono-spec text-[#8C9B86] hover:text-[#ECEAE4] font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
                   >
-                    <span>View Clinical Science</span>
+                    <span>Explore Daily Routines</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>
-            </div>
+            </motion.div>
 
             {/* 4 Clinical Pillars Micro-Bar */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
-              <div className="p-3 bg-[#FAF9F7] border border-[#E2DDD5] rounded-[3px] space-y-1">
-                <span className="text-[18px] sm:text-[22px] font-mono-spec font-bold text-[#1A1C1B] block leading-none">
-                  +94%
-                </span>
-                <span className="text-[10px] font-mono-spec text-[#5E645F] uppercase block">
-                  Moisture Retention
-                </span>
-              </div>
-              <div className="p-3 bg-[#FAF9F7] border border-[#E2DDD5] rounded-[3px] space-y-1">
-                <span className="text-[18px] sm:text-[22px] font-mono-spec font-bold text-[#1A1C1B] block leading-none">
-                  100%
-                </span>
-                <span className="text-[10px] font-mono-spec text-[#5E645F] uppercase block">
-                  Zero Cast in Stubble
-                </span>
-              </div>
-              <div className="p-3 bg-[#FAF9F7] border border-[#E2DDD5] rounded-[3px] space-y-1">
-                <span className="text-[18px] sm:text-[22px] font-mono-spec font-bold text-[#1A1C1B] block leading-none">
-                  pH 5.5
-                </span>
-                <span className="text-[10px] font-mono-spec text-[#5E645F] uppercase block">
-                  Acid Mantle Matched
-                </span>
-              </div>
-              <div className="p-3 bg-[#FAF9F7] border border-[#E2DDD5] rounded-[3px] space-y-1">
-                <span className="text-[18px] sm:text-[22px] font-mono-spec font-bold text-[#1A1C1B] block leading-none">
-                  &lt; 3 Min
-                </span>
-                <span className="text-[10px] font-mono-spec text-[#5E645F] uppercase block">
-                  Daily Time Needed
-                </span>
-              </div>
+              {[
+                { metric: '+94%', label: 'Moisture Retention' },
+                { metric: '100%', label: 'Zero Cast in Stubble' },
+                { metric: 'pH 5.5', label: 'Acid Mantle Matched' },
+                { metric: '< 3 Min', label: 'Daily Time Needed' },
+              ].map((pillar, idx) => (
+                <motion.div
+                  key={pillar.label}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 0.5,
+                    delay: prefersReducedMotion ? 0 : 0.08 * idx,
+                    ease: EDITORIAL_EASE,
+                  }}
+                  className="p-3.5 bg-[#222523] border border-[#3E453D] rounded-[3px] space-y-1.5"
+                >
+                  <span className="text-[18px] sm:text-[22px] font-mono-spec font-semibold text-[#ECEAE4] block leading-none tabular-nums">
+                    {pillar.metric}
+                  </span>
+                  <span className="text-[10px] font-mono-spec text-[#8C9B86] uppercase tracking-wider block">
+                    {pillar.label}
+                  </span>
+                </motion.div>
+              ))}
             </div>
           </div>
 
-          {/* Right Column: Routine Timeline + Value Calculator + Direct Purchase (5 cols) */}
+          {/* Right Column: Interactive AM/PM Protocol Timeline + Direct Purchase (5 cols) */}
           <div className="lg:col-span-5 space-y-6 text-left">
             {/* AM / PM Interactive Protocol Preview */}
-            <div className="bg-[#FAF9F7] border border-[#E2DDD5] rounded-[4px] p-6 sm:p-7 space-y-6 shadow-xs">
-              <div className="flex items-center justify-between pb-3 border-b border-[#E2DDD5]">
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.65,
+                delay: prefersReducedMotion ? 0 : 0.1,
+                ease: EDITORIAL_EASE,
+              }}
+              className="bg-[#222523] border border-[#3E453D] rounded-[4px] p-6 sm:p-7 space-y-6"
+            >
+              <div className="flex items-center justify-between pb-3.5 border-b border-[#3E453D] gap-3">
                 <div className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-[#526442]" />
-                  <h3 className="font-serif-editorial text-lg text-[#1A1C1B]">
+                  <Clock className="w-4 h-4 text-[#8C9B86]" />
+                  <h3 className="font-serif-editorial text-lg text-[#ECEAE4]">
                     How The System Operates
                   </h3>
                 </div>
 
                 {/* Day / Night Toggle */}
-                <div className="flex items-center gap-1 bg-[#F2EFE9] p-1 rounded-[3px]">
+                <div className="flex items-center gap-1 bg-[#1A1C1B] border border-[#3E453D] p-1 rounded-[3px]">
                   <button
                     id="hero-routine-am-btn"
-                    onClick={() => setActiveRoutine('am')}
-                    className={`px-2.5 py-1 text-[10px] font-mono-spec uppercase rounded-[2px] transition-all flex items-center gap-1.5 cursor-pointer ${
+                    type="button"
+                    onClick={() => handleRoutineToggle('am')}
+                    className={`px-2.5 py-1 text-[10px] font-mono-spec uppercase rounded-[2px] transition-colors flex items-center gap-1.5 cursor-pointer tabular-nums ${
                       activeRoutine === 'am'
-                        ? 'bg-[#FAF9F7] text-[#526442] font-bold shadow-xs'
-                        : 'text-[#5E645F] hover:text-[#1A1C1B]'
+                        ? 'bg-[#526442] text-[#ECEAE4] font-semibold'
+                        : 'text-[#D3C9B8]/75 hover:text-[#ECEAE4]'
                     }`}
                   >
                     <Sun className="w-3 h-3" />
@@ -390,11 +563,12 @@ export const StarterSystemHero: React.FC<StarterSystemHeroProps> = ({
                   </button>
                   <button
                     id="hero-routine-pm-btn"
-                    onClick={() => setActiveRoutine('pm')}
-                    className={`px-2.5 py-1 text-[10px] font-mono-spec uppercase rounded-[2px] transition-all flex items-center gap-1.5 cursor-pointer ${
+                    type="button"
+                    onClick={() => handleRoutineToggle('pm')}
+                    className={`px-2.5 py-1 text-[10px] font-mono-spec uppercase rounded-[2px] transition-colors flex items-center gap-1.5 cursor-pointer tabular-nums ${
                       activeRoutine === 'pm'
-                        ? 'bg-[#1A1C1B] text-[#FAF9F7] font-bold shadow-xs'
-                        : 'text-[#5E645F] hover:text-[#1A1C1B]'
+                        ? 'bg-[#526442] text-[#ECEAE4] font-semibold'
+                        : 'text-[#D3C9B8]/75 hover:text-[#ECEAE4]'
                     }`}
                   >
                     <Moon className="w-3 h-3" />
@@ -403,139 +577,151 @@ export const StarterSystemHero: React.FC<StarterSystemHeroProps> = ({
                 </div>
               </div>
 
-              {/* Routine Steps List */}
+              {/* Synchronized Routine Steps List */}
               <AnimatePresence mode="wait">
                 {activeRoutine === 'am' ? (
                   <motion.div
                     key="am-flow"
-                    initial={{ opacity: 0, x: 10 }}
+                    initial={prefersReducedMotion ? false : { opacity: 0, x: 10 }}
                     animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -10 }}
-                    transition={{ duration: 0.3 }}
+                    exit={prefersReducedMotion ? undefined : { opacity: 0, x: -10 }}
+                    transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: EDITORIAL_EASE }}
                     className="space-y-3 text-xs"
                   >
-                    <div className="p-3 bg-[#F2EFE9] rounded-[2px] border-l-2 border-[#526442] space-y-0.5">
-                      <div className="flex items-center justify-between text-[10px] font-mono-spec">
-                        <strong className="text-[#1A1C1B] uppercase font-bold">
-                          01 / CLEANSE (30s) · AEGIS WASH
-                        </strong>
-                        <span className="text-[#526442]">pH 5.5</span>
-                      </div>
-                      <p className="text-[#5E645F]">
-                        Lather 1 pump with warm water to dissolve overnight oil without drying the skin.
-                      </p>
-                    </div>
-
-                    <div className="p-3 bg-[#F2EFE9] rounded-[2px] border-l-2 border-[#526442] space-y-0.5">
-                      <div className="flex items-center justify-between text-[10px] font-mono-spec">
-                        <strong className="text-[#1A1C1B] uppercase font-bold">
-                          02 / REPAIR (30s) · AEGIS HYDRA
-                        </strong>
-                        <span className="text-[#526442]">Oil-Free Gel</span>
-                      </div>
-                      <p className="text-[#5E645F]">
-                        Smooth 2 pumps over damp face and neck to bind hydration and soothe razor friction.
-                      </p>
-                    </div>
-
-                    <div className="p-3 bg-[#F2EFE9] rounded-[2px] border-l-2 border-[#526442] space-y-0.5">
-                      <div className="flex items-center justify-between text-[10px] font-mono-spec">
-                        <strong className="text-[#1A1C1B] uppercase font-bold">
-                          03 / DEFEND (30s) · AEGIS SHIELD
-                        </strong>
-                        <span className="text-[#526442]">SPF 50+ PA++++</span>
-                      </div>
-                      <p className="text-[#5E645F]">
-                        Apply evenly. Zero white cast, zero sheen, zero residue in facial stubble.
-                      </p>
-                    </div>
+                    {amProtocolSteps.map((step, idx) => {
+                      const isCurrent = activeStep === step.index;
+                      return (
+                        <motion.button
+                          key={step.title}
+                          type="button"
+                          onClick={() => setActiveStep(step.index)}
+                          initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{
+                            duration: prefersReducedMotion ? 0 : 0.3,
+                            delay: prefersReducedMotion ? 0 : idx * 0.06,
+                            ease: EDITORIAL_EASE,
+                          }}
+                          className={`w-full text-left p-3.5 rounded-[3px] border transition-colors space-y-1 cursor-pointer ${
+                            isCurrent
+                              ? 'bg-[#282C27] border-[#8C9B86]'
+                              : 'bg-[#1A1C1B] border-[#3E453D] hover:border-[#8C9B86]/50'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between text-[10px] font-mono-spec gap-2">
+                            <strong className="text-[#ECEAE4] uppercase font-semibold tracking-wider">
+                              {step.title}
+                            </strong>
+                            <span className="text-[#8C9B86] shrink-0">{step.spec}</span>
+                          </div>
+                          <p className="text-[#D3C9B8]/85 leading-relaxed">{step.description}</p>
+                        </motion.button>
+                      );
+                    })}
                   </motion.div>
                 ) : (
                   <motion.div
                     key="pm-flow"
-                    initial={{ opacity: 0, x: 10 }}
+                    initial={prefersReducedMotion ? false : { opacity: 0, x: 10 }}
                     animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -10 }}
-                    transition={{ duration: 0.3 }}
+                    exit={prefersReducedMotion ? undefined : { opacity: 0, x: -10 }}
+                    transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: EDITORIAL_EASE }}
                     className="space-y-3 text-xs"
                   >
-                    <div className="p-3 bg-[#F2EFE9] rounded-[2px] border-l-2 border-[#526442] space-y-0.5">
-                      <div className="flex items-center justify-between text-[10px] font-mono-spec">
-                        <strong className="text-[#1A1C1B] uppercase font-bold">
-                          01 / PURIFY &amp; UNCLOG (30s) · AEGIS WASH
-                        </strong>
-                        <span className="text-[#526442]">Deep Grime Removal</span>
-                      </div>
-                      <p className="text-[#5E645F]">
-                        Cleanses urban particulate matter, sweat, and pollution accumulated through the day.
-                      </p>
-                    </div>
+                    {pmProtocolSteps.map((step, idx) => {
+                      const isCurrent = activeStep === step.index;
+                      return (
+                        <motion.button
+                          key={step.title}
+                          type="button"
+                          onClick={() => setActiveStep(step.index)}
+                          initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{
+                            duration: prefersReducedMotion ? 0 : 0.3,
+                            delay: prefersReducedMotion ? 0 : idx * 0.06,
+                            ease: EDITORIAL_EASE,
+                          }}
+                          className={`w-full text-left p-3.5 rounded-[3px] border transition-colors space-y-1 cursor-pointer ${
+                            isCurrent
+                              ? 'bg-[#282C27] border-[#8C9B86]'
+                              : 'bg-[#1A1C1B] border-[#3E453D] hover:border-[#8C9B86]/50'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between text-[10px] font-mono-spec gap-2">
+                            <strong className="text-[#ECEAE4] uppercase font-semibold tracking-wider">
+                              {step.title}
+                            </strong>
+                            <span className="text-[#8C9B86] shrink-0">{step.spec}</span>
+                          </div>
+                          <p className="text-[#D3C9B8]/85 leading-relaxed">{step.description}</p>
+                        </motion.button>
+                      );
+                    })}
 
-                    <div className="p-3 bg-[#F2EFE9] rounded-[2px] border-l-2 border-[#526442] space-y-0.5">
-                      <div className="flex items-center justify-between text-[10px] font-mono-spec">
-                        <strong className="text-[#1A1C1B] uppercase font-bold">
-                          02 / REPAIR OVERNIGHT (30s) · AEGIS HYDRA
-                        </strong>
-                        <span className="text-[#526442]">3% Niacinamide</span>
-                      </div>
-                      <p className="text-[#5E645F]">
-                        Double layer before sleep to restore the intercellular lipid matrix and calm irritation.
-                      </p>
-                    </div>
-
-                    <div className="p-3 bg-[#FAF9F7] rounded-[2px] border border-dashed border-[#E2DDD5] text-center py-2 text-[#5E645F] text-[11px] font-mono-spec">
+                    <div className="p-3 bg-[#1A1C1B]/70 rounded-[3px] border border-dashed border-[#3E453D] text-center py-2.5 text-[#8C9B86]/80 text-[11px] font-mono-spec">
                       <span>(SPF not required at night)</span>
                     </div>
                   </motion.div>
                 )}
               </AnimatePresence>
-            </div>
+            </motion.div>
 
             {/* Direct Value & Bundle Purchasing Engine */}
-            <div className="bg-[#FAF9F7] border border-[#E2DDD5] rounded-[4px] p-6 sm:p-7 space-y-6 shadow-sm">
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.65,
+                delay: prefersReducedMotion ? 0 : 0.18,
+                ease: EDITORIAL_EASE,
+              }}
+              className="bg-[#222523] border border-[#3E453D] rounded-[4px] p-6 sm:p-7 space-y-6"
+            >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono-spec uppercase tracking-wider text-[#526442] font-bold">
+                  <span className="text-[11px] font-mono-spec uppercase tracking-wider text-[#8C9B86] font-semibold">
                     SYSTEM FORMULATION SAVINGS
                   </span>
-                  <span className="text-[11px] font-mono-spec text-[#526442] font-semibold">
+                  <span className="text-[11px] font-mono-spec text-[#8C9B86] font-semibold tabular-nums">
                     14% SAVINGS BUNDLED
                   </span>
                 </div>
 
-                <div className="space-y-2 text-xs font-mono-spec border-y border-[#E2DDD5] py-3.5">
-                  <div className="flex justify-between text-[#5E645F]">
+                <div className="space-y-2 text-xs font-mono-spec border-y border-[#3E453D] py-3.5 tabular-nums">
+                  <div className="flex justify-between text-[#D3C9B8]/85">
                     <span>01. AEGIS WASH (150ml)</span>
-                    <span>₹599</span>
+                    <span>₹499</span>
                   </div>
-                  <div className="flex justify-between text-[#5E645F]">
+                  <div className="flex justify-between text-[#D3C9B8]/85">
                     <span>02. AEGIS HYDRA (50ml)</span>
+                    <span>₹699</span>
+                  </div>
+                  <div className="flex justify-between text-[#D3C9B8]/85">
+                    <span>03. AEGIS SHIELD MATTE SPF 50 (50ml)</span>
                     <span>₹799</span>
                   </div>
-                  <div className="flex justify-between text-[#5E645F]">
-                    <span>03. AEGIS SHIELD SPF 50 (50ml)</span>
-                    <span>₹799</span>
-                  </div>
-                  <div className="flex justify-between text-[#526442] font-bold pt-1 border-t border-[#E2DDD5]">
+                  <div className="flex justify-between text-[#8C9B86] font-semibold pt-1.5 border-t border-[#3E453D]">
                     <span>Routine Synergy Discount</span>
                     <span>- ₹298</span>
                   </div>
                 </div>
 
-                <div className="flex items-baseline justify-between pt-1">
+                <div className="flex items-baseline justify-between pt-1 tabular-nums">
                   <div>
-                    <span className="text-2xl sm:text-3xl font-serif-editorial text-[#1A1C1B] font-semibold">
-                      ₹1,899
+                    <span className="text-2xl sm:text-3xl font-serif-editorial text-[#ECEAE4] font-normal">
+                      ₹1,699
                     </span>
-                    <span className="text-[10px] font-mono-spec text-[#5E645F] block">
+                    <span className="text-[10px] font-mono-spec text-[#D3C9B8]/75 block mt-0.5">
                       ALL TAXES INCLUDED · FREE EXPRESS DELIVERY
                     </span>
                   </div>
                   <div className="text-right">
-                    <span className="text-xs line-through text-[#5E645F] font-mono-spec mr-2">
-                      ₹2,197
+                    <span className="text-xs line-through text-[#D3C9B8]/60 font-mono-spec mr-2">
+                      ₹1,997
                     </span>
-                    <span className="px-2 py-0.5 bg-[#526442] text-[#FAF9F7] text-[10px] font-mono-spec font-bold rounded-[2px]">
+                    <span className="px-2 py-0.5 bg-[#526442] text-[#ECEAE4] border border-[#8C9B86]/50 text-[10px] font-mono-spec font-semibold rounded-[2px]">
                       SAVE ₹298
                     </span>
                   </div>
@@ -543,14 +729,16 @@ export const StarterSystemHero: React.FC<StarterSystemHeroProps> = ({
               </div>
 
               {/* Action Buttons */}
-              <div className="space-y-3 pt-2">
-                <button
+              <div className="space-y-3 pt-1">
+                <motion.button
                   id="hero-starter-system-buy-btn"
+                  type="button"
+                  whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
                   onClick={handleAddBundle}
-                  className={`w-full py-4 rounded-[3px] font-mono-spec text-xs uppercase tracking-widest font-bold transition-all shadow-sm flex items-center justify-center gap-2.5 cursor-pointer ${
+                  className={`w-full py-4 rounded-[3px] font-mono-spec text-xs uppercase tracking-[0.16em] font-semibold transition-colors border flex items-center justify-center gap-2.5 cursor-pointer tabular-nums ${
                     isAdded
-                      ? 'bg-[#1A1C1B] text-[#FAF9F7]'
-                      : 'bg-[#526442] hover:bg-[#3E453D] text-[#FAF9F7]'
+                      ? 'bg-[#282C27] text-[#ECEAE4] border-[#8C9B86]'
+                      : 'bg-[#526442] hover:bg-[#5E734B] text-[#ECEAE4] border-[#8C9B86]/40'
                   }`}
                 >
                   {isAdded ? (
@@ -561,43 +749,44 @@ export const StarterSystemHero: React.FC<StarterSystemHeroProps> = ({
                   ) : (
                     <>
                       <ShoppingBag className="w-4 h-4" />
-                      <span>ADD THE COMPLETE STARTER SYSTEM · ₹1,899</span>
+                      <span>ADD THE COMPLETE STARTER SYSTEM · ₹1,699</span>
                     </>
                   )}
-                </button>
+                </motion.button>
 
                 <button
                   id="hero-starter-system-dossier-btn"
+                  type="button"
                   onClick={() => {
-                    setCurrentView('science');
+                    setCurrentView('shop');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="w-full py-2.5 rounded-[3px] bg-transparent hover:bg-[#F2EFE9] text-[#1A1C1B] border border-[#E2DDD5] hover:border-[#1A1C1B] font-mono-spec text-[11px] uppercase tracking-wider font-semibold transition-all text-center block cursor-pointer"
+                  className="w-full py-2.5 rounded-[3px] bg-transparent hover:bg-[#1A1C1B] text-[#ECEAE4] border border-[#3E453D] hover:border-[#8C9B86] font-mono-spec text-[11px] uppercase tracking-wider font-semibold transition-colors text-center block cursor-pointer"
                 >
-                  VIEW CLINICAL SCIENCE &amp; PROTOCOL &rarr;
+                  EXPLORE ALL FORMULATIONS &rarr;
                 </button>
               </div>
 
               {/* Trust Badges */}
-              <div className="grid grid-cols-2 gap-2 text-[10px] font-mono-spec text-[#5E645F] pt-2 border-t border-[#E2DDD5]">
+              <div className="grid grid-cols-2 gap-2 text-[10px] font-mono-spec text-[#D3C9B8]/80 pt-3 border-t border-[#3E453D]">
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3 h-3 text-[#526442]" />
+                  <CheckCircle2 className="w-3 h-3 text-[#8C9B86] shrink-0" />
                   <span>Dermatologist Approved</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3 h-3 text-[#526442]" />
+                  <CheckCircle2 className="w-3 h-3 text-[#8C9B86] shrink-0" />
                   <span>Fragrance &amp; Alcohol Free</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3 h-3 text-[#526442]" />
+                  <CheckCircle2 className="w-3 h-3 text-[#8C9B86] shrink-0" />
                   <span>60-Day Money-Back Guarantee</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3 h-3 text-[#526442]" />
+                  <CheckCircle2 className="w-3 h-3 text-[#8C9B86] shrink-0" />
                   <span>Free Pan-India Shipping</span>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>
