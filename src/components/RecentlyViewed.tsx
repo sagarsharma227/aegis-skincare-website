@@ -22,7 +22,7 @@ export const RecentlyViewed: React.FC<RecentlyViewedProps> = ({
   if (viewedProducts.length === 0) return null;
 
   return (
-    <section className="border-t border-[#B8B2A4] pt-12 mt-16 text-left">
+    <section className="border-t border-[#9E9788] pt-12 mt-16 text-left">
       <div className="flex items-center justify-between pb-6">
         <div>
           <span className="text-[10px] font-mono-spec text-[#3A4A2E] font-semibold uppercase tracking-widest block">
@@ -39,10 +39,10 @@ export const RecentlyViewed: React.FC<RecentlyViewedProps> = ({
           <div
             key={product.id}
             onClick={() => onSelectProduct(product.id)}
-            className="kinetic-card-trace group cursor-pointer bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] p-4 flex flex-col justify-between hover:border-[#3A4A2E] transition-colors"
+            className="kinetic-card-trace group cursor-pointer bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] p-4 flex flex-col justify-between hover:border-[#3A4A2E] transition-colors"
           >
             <div className="space-y-3">
-              <div className="aspect-square bg-[#181A19] rounded-[3px] border border-[#B8B2A4] overflow-hidden flex items-center justify-center">
+              <div className="aspect-square bg-[#181A19] rounded-[3px] border border-[#9E9788] overflow-hidden flex items-center justify-center">
                 <ProductPackagingView
                   product={product}
                   size="sm"
@@ -57,11 +57,11 @@ export const RecentlyViewed: React.FC<RecentlyViewedProps> = ({
                 <h4 className="font-serif-editorial text-sm font-medium text-[#121413] group-hover:text-[#3A4A2E] transition-colors line-clamp-1">
                   {product.name}
                 </h4>
-                <p className="text-[11px] text-[#3F4540] line-clamp-1">{product.subtitle}</p>
+                <p className="text-[11px] text-[#2D332E] line-clamp-1">{product.subtitle}</p>
               </div>
             </div>
 
-            <div className="pt-3 mt-3 border-t border-[#B8B2A4] flex items-center justify-between">
+            <div className="pt-3 mt-3 border-t border-[#9E9788] flex items-center justify-between">
               <span className="font-mono-spec text-xs font-semibold text-[#121413] tabular-nums">
                 ₹{product.price.toLocaleString('en-IN')}
               </span>

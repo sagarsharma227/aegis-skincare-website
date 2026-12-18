@@ -105,7 +105,7 @@ export const NewsletterSection: React.FC<NewsletterSectionProps> = ({ onSuccessT
     >
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mx-auto bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] p-8 sm:p-12 text-center space-y-6 shadow-[0_18px_44px_-24px_rgba(18,20,19,0.22)]">
+        <div className="max-w-2xl mx-auto bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] p-8 sm:p-12 text-center space-y-6 shadow-[0_18px_44px_-24px_rgba(18,20,19,0.22)]">
           <div className="inline-flex items-center gap-2 text-[#3A4A2E] text-[10px] font-mono-spec tracking-[0.25em] uppercase font-semibold">
             <AegisMonogram size={14} showWordmark={false} color="#3A4A2E" />
             <span>DISPATCHES &amp; FORMULATION ARCHIVE</span>
@@ -115,7 +115,7 @@ export const NewsletterSection: React.FC<NewsletterSectionProps> = ({ onSuccessT
             <h2 className="text-3xl sm:text-4xl font-serif-editorial font-normal text-[#121413] leading-tight">
               Monthly Field Notes.
             </h2>
-            <p className="text-xs sm:text-sm text-[#3F4540] leading-relaxed max-w-lg mx-auto">
+            <p className="text-xs sm:text-sm text-[#2D332E] leading-relaxed max-w-lg mx-auto">
               Practical skin guides, small-batch release updates, and clear ingredient breakdowns. Zero marketing noise.
             </p>
           </div>
@@ -140,7 +140,7 @@ export const NewsletterSection: React.FC<NewsletterSectionProps> = ({ onSuccessT
                   <p className="text-xs font-mono-spec text-[#3A4A2E] font-semibold break-all">
                     ✓ Enrolled &amp; dispatched to {dispatchedEmail}
                   </p>
-                  <p className="text-[11px] text-[#3F4540] pt-1 leading-relaxed">
+                  <p className="text-[11px] text-[#2D332E] pt-1 leading-relaxed">
                     Vol. 01 (Daily Barrier Care &amp; Simple Routines) has been delivered to your inbox.
                   </p>
                 </div>

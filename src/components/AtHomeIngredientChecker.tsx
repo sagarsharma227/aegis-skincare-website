@@ -499,7 +499,7 @@ export const AtHomeIngredientChecker: React.FC<AtHomeIngredientCheckerProps> = (
                               ? 'bg-[#3A4A2E] text-[#F7F5F0]'
                               : item.amPmTiming === 'AVOID'
                               ? 'bg-[#9E382B] text-[#F7F5F0]'
-                              : 'bg-[#B8B2A4] text-[#121413]'
+                              : 'bg-[#9E9788] text-[#121413]'
                           }`}
                         >
                           {item.amPmTiming}

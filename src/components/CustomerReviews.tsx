@@ -38,7 +38,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ onSelectProduc
   }, [skinTypeFilter]);
 
   return (
-    <section className="relative bg-transparent py-20 lg:py-24 border-b border-[#B8B2A4] text-left overflow-hidden">
+    <section className="relative bg-transparent py-20 lg:py-24 border-b border-[#9E9788] text-left overflow-hidden">
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -56,7 +56,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ onSelectProduc
             <h2 className="text-3xl sm:text-4xl font-serif-editorial font-normal text-[#121413]">
               Everyday Experiences &amp; Routine Reviews
             </h2>
-            <p className="text-xs sm:text-sm text-[#3F4540] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#2D332E] leading-relaxed">
               Real feedback from verified buyers across India adhering to the 3-minute morning and evening protocol. Filter by skin profile to read matched results.
             </p>
           </motion.div>
@@ -73,7 +73,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ onSelectProduc
                   className={`px-3 py-1.5 rounded-[2px] text-xs font-mono-spec uppercase tracking-wider transition-colors cursor-pointer border ${
                     active
                       ? 'bg-[#3A4A2E] text-[#F7F5F0] border-[#3A4A2E] font-semibold'
-                      : 'bg-[#F7F5F0] hover:bg-[#EAE5D9] text-[#2D332E] border-[#B8B2A4]'
+                      : 'bg-[#F7F5F0] hover:bg-[#EAE5D9] text-[#2D332E] border-[#9E9788]'
                   }`}
                 >
                   {opt.label}
@@ -104,7 +104,7 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ onSelectProduc
                   delay: prefersReducedMotion ? 0 : idx * 0.04
                 }}
                 whileHover={prefersReducedMotion ? undefined : { y: -4 }}
-                className="kinetic-card-trace bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] p-6 flex flex-col justify-between space-y-4 hover:border-[#3A4A2E] transition-colors shadow-[0_10px_28px_-22px_rgba(18,20,19,0.18)] text-left"
+                className="kinetic-card-trace bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] p-6 flex flex-col justify-between space-y-4 hover:border-[#3A4A2E] transition-colors shadow-[0_10px_28px_-22px_rgba(18,20,19,0.18)] text-left"
               >
                 <div className="space-y-3.5">
                   {/* Verified Skin-Type Badge & Rating */}
@@ -121,12 +121,12 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ onSelectProduc
 
                   {/* Prominent Verified Skin-Type Badge */}
                   <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[2px] bg-[#EAE5D9] border border-[#B8B2A4] text-[9.5px] font-mono-spec font-bold text-[#3A4A2E] uppercase">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[2px] bg-[#EAE5D9] border border-[#9E9788] text-[9.5px] font-mono-spec font-bold text-[#3A4A2E] uppercase">
                       <ShieldCheck className="w-3 h-3 text-[#3A4A2E]" />
                       VERIFIED · {review.skinType || 'SKIN PROFILE'}
                     </span>
                     {review.usageDuration && (
-                      <span className="inline-flex items-center gap-1 text-[9px] font-mono-spec text-[#2D332E] bg-[#F7F5F0] px-2 py-0.5 rounded-[2px] border border-[#B8B2A4]/80">
+                      <span className="inline-flex items-center gap-1 text-[9px] font-mono-spec text-[#2D332E] bg-[#F7F5F0] px-2 py-0.5 rounded-[2px] border border-[#9E9788]/80">
                         <Clock className="w-2.5 h-2.5 text-[#2D332E]" />
                         {review.usageDuration}
                       </span>
@@ -137,15 +137,15 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ onSelectProduc
                     {review.title}
                   </h3>
 
-                  <p className="text-xs text-[#3F4540] leading-relaxed italic">
+                  <p className="text-xs text-[#2D332E] leading-relaxed italic">
                     "{review.comment}"
                   </p>
                 </div>
 
-                <div className="pt-3.5 border-t border-[#B8B2A4] space-y-2">
+                <div className="pt-3.5 border-t border-[#9E9788] space-y-2">
                   {/* Routine Protocol Tag */}
                   {review.routineProtocol && (
-                    <div className="text-[10.5px] font-mono-spec text-[#2D332E] bg-[#EAE5D9]/80 px-2.5 py-1 rounded-[2px] border border-[#B8B2A4]/60 leading-tight">
+                    <div className="text-[10.5px] font-mono-spec text-[#2D332E] bg-[#EAE5D9]/80 px-2.5 py-1 rounded-[2px] border border-[#9E9788]/60 leading-tight">
                       <span className="text-[#3A4A2E] font-bold uppercase text-[9px]">Routine:</span>{' '}
                       <span className="text-[#121413] font-medium">{review.routineProtocol}</span>
                     </div>

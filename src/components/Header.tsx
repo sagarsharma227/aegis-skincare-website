@@ -143,7 +143,7 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             onClick={onOpenWishlist}
             className="relative p-2 transition-colors rounded-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3821] cursor-pointer text-[#232724] hover:text-[#0B0D0C] hover:bg-[#EAE5D9]"
-            aria-label="Saved Products"
+            aria-label={`Saved Products (${wishlistCount} items)`}
             title="Wishlist"
           >
             <Heart className="w-4 h-4" />
@@ -169,7 +169,7 @@ export const Header: React.FC<HeaderProps> = ({
             }
             transition={{ duration: 0.25, ease: 'easeOut' }}
             className="btn-liquid-olive relative flex items-center gap-2 px-3.5 py-2 text-[11px] font-mono-spec tracking-wider cursor-pointer select-none whitespace-nowrap shrink-0 tabular-nums rounded-[3px] bg-[#3A4A2E] text-[#F7F5F0] border border-[#2B3821]"
-            aria-label="Shopping Bag"
+            aria-label={`Shopping Bag (${cartCount} items)`}
           >
             <ShoppingBag className="w-3.5 h-3.5" />
             <span className="font-semibold">BAG ({cartCount})</span>

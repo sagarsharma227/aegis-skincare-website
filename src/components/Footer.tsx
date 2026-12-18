@@ -173,7 +173,7 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, onOpenTrustPolic
                   onClick={() => (onOpenTrustPolicy ? onOpenTrustPolicy('shipping') : undefined)}
                   className="hover:text-[#F7F5F0] transition-colors cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9CAF88] rounded-[2px]"
                 >
-                  Shipping (Free ₹999+ · 2–4 Days)
+                  Shipping &amp; Delivery Policies
                 </button>
               </li>
               <li>
@@ -182,7 +182,7 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, onOpenTrustPolic
                   onClick={() => (onOpenTrustPolicy ? onOpenTrustPolicy('returns') : undefined)}
                   className="hover:text-[#F7F5F0] transition-colors cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9CAF88] rounded-[2px]"
                 >
-                  Returns (14-Day Guarantee)
+                  Returns &amp; Routine Guarantee
                 </button>
               </li>
               <li>
@@ -191,7 +191,7 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, onOpenTrustPolic
                   onClick={() => (onOpenTrustPolicy ? onOpenTrustPolicy('contact') : undefined)}
                   className="hover:text-[#F7F5F0] transition-colors cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9CAF88] rounded-[2px]"
                 >
-                  Care: +91 11 4089 7210 · clinic@aegismen.in
+                  Care &amp; Inquiries: clinic@aegismen.in
                 </button>
               </li>
             </ul>
@@ -200,7 +200,7 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, onOpenTrustPolic
 
         <div className="pt-8 border-t border-[#525F76]/50 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-mono-spec text-[#EAE5D9] uppercase tracking-widest">
           <p>
-            &copy; 2026 AEGIS DERMAL FORMULATIONS PVT. LTD. (NEW DELHI). ALL RIGHTS RESERVED.
+            &copy; 2026 AEGIS MEN. ALL RIGHTS RESERVED.
           </p>
           <div className="flex gap-6">
             <button

@@ -276,7 +276,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             id={`add-to-bag-${product.id}`}
             type="button"
             onClick={handleQuickAdd}
-            className={`btn-liquid-olive px-3.5 sm:px-4 py-2 rounded-[3px] font-mono-spec text-[11px] uppercase tracking-wider font-semibold transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
+            className={`btn-liquid-olive px-3.5 sm:px-4 py-2.5 rounded-[3px] font-mono-spec text-[11px] uppercase tracking-wider font-semibold transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap min-h-[38px] ${
               isJustAdded
                 ? "bg-[#181A19] text-[#F7F5F0]"
                 : "bg-[#3A4A2E] hover:bg-[#2B3821] text-[#F7F5F0]"

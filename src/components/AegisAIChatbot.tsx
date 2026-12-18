@@ -238,6 +238,9 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
     setMessages((prev) => [...prev, userMessage]);
     setIsTyping(true);
 
+    // Deliberate derma-consultant thinking pacing (2.4 seconds) for intelligent, thoughtful responses
+    await new Promise((r) => setTimeout(r, 2400));
+
     let hasFirstToken = false;
 
     try {
@@ -373,7 +376,7 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
           role="dialog"
           aria-modal="true"
           aria-label="AEGIS AI Skincare Guide"
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[calc(100vw-32px)] sm:w-[420px] h-[560px] max-h-[82dvh] bg-[#F7F5F0] border border-[#B8B2A4] rounded-lg shadow-2xl flex flex-col overflow-hidden text-left"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[calc(100vw-32px)] sm:w-[420px] h-[560px] max-h-[82dvh] bg-[#F7F5F0] border border-[#9E9788] rounded-lg shadow-2xl flex flex-col overflow-hidden text-left"
         >
           {/* Header */}
           <div
@@ -423,7 +426,7 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
           {/* Messages Scroll Area */}
           <div className="flex-1 p-4 overflow-y-auto space-y-4 bg-[#FAF9F7] text-xs leading-relaxed">
             {/* Clinical Notice Tag */}
-            <div className="p-2.5 bg-[#F2EFE9] border border-[#A39C8D] rounded-[4px] text-[10px] font-mono-spec text-[#383E39] flex items-start gap-2">
+            <div className="p-2.5 bg-[#F2EFE9] border border-[#9E9788] rounded-[4px] text-[10px] font-mono-spec text-[#383E39] flex items-start gap-2">
               <ShieldAlert className="w-3.5 h-3.5 text-[#3A4A2E] shrink-0 mt-0.5" />
               <span>
                 Educational guide based on AEGIS formulas. Not medical advice. For clinical skin conditions, consult a certified dermatologist.
@@ -455,7 +458,7 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
                   className={`max-w-[85%] rounded-[6px] p-3 space-y-2.5 ${
                     msg.sender === 'user'
                       ? 'bg-[#1A1C1B] text-[#FAF9F7] rounded-br-none'
-                      : 'bg-[#F2EFE9] text-[#1A1C1B] border border-[#A39C8D] rounded-bl-none shadow-2xs'
+                      : 'bg-[#F2EFE9] text-[#1A1C1B] border border-[#9E9788] rounded-bl-none shadow-2xs'
                   }`}
                 >
                   <FormattedMessageContent
@@ -466,24 +469,24 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
 
                   {/* Recommended Products Card Grid */}
                   {msg.recommendedProducts && msg.recommendedProducts.length > 0 && (
-                    <div className="pt-2.5 border-t border-[#A39C8D]/70 space-y-2">
-                      <span className="text-[9px] font-mono-spec font-bold uppercase tracking-wider text-[#526442] block">
+                    <div className="pt-2.5 border-t border-[#9E9788]/70 space-y-2">
+                      <span className="text-[9px] font-mono-spec font-bold uppercase tracking-wider text-[#3A4A2E] block">
                         RECOMMENDED FORMULATIONS
                       </span>
                       <div className="space-y-2">
                         {msg.recommendedProducts.map((product) => {
                           const keyActive = product.keyActives?.[0]
-                            ? `${product.keyActives[0].concentration} ${product.keyActives[0].name}`
-                            : product.formulaSpec;
+                              ? `${product.keyActives[0].concentration} ${product.keyActives[0].name}`
+                              : product.formulaSpec;
                           const isAdded = Boolean(addedProductIds[product.id]);
 
                           return (
                             <div
                               key={product.id}
                               onClick={() => onSelectProduct(product.id)}
-                              className="group/rec bg-[#FAF9F7] hover:bg-white border border-[#A39C8D] hover:border-[#8C9B86] rounded-[4px] p-2.5 flex items-center gap-3 text-left transition-all cursor-pointer shadow-2xs"
+                              className="group/rec bg-[#FAF9F7] hover:bg-white border border-[#9E9788] hover:border-[#3A4A2E] rounded-[4px] p-2.5 flex items-center gap-3 text-left transition-all cursor-pointer shadow-2xs"
                             >
-                              <div className="w-13 h-13 shrink-0 rounded-[3px] overflow-hidden border border-[#A39C8D]">
+                              <div className="w-13 h-13 shrink-0 rounded-[3px] overflow-hidden border border-[#9E9788]">
                                 <ProductPackagingView product={product} size="xs" />
                               </div>
                               <div className="flex-1 min-w-0 space-y-0.5">
@@ -549,7 +552,7 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
 
                     {/* Quick Action Suggestion Chips */}
                     {msg.quickActions && msg.quickActions.length > 0 && (
-                      <div className="pt-2 border-t border-[#A39C8D]/70 flex flex-wrap gap-1.5">
+                      <div className="pt-2 border-t border-[#9E9788]/70 flex flex-wrap gap-1.5">
                         {msg.quickActions.map((action, idx) => (
                           <button
                             key={idx}
@@ -600,7 +603,7 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
                 className="flex items-center gap-2 text-[#383E39] text-xs font-mono-spec"
               >
                 <AegisAIAvatar size={24} expression="thinking" />
-                <div className="bg-[#F2EFE9] border border-[#A39C8D] rounded-full px-3 py-1.5 flex items-center gap-1">
+                <div className="bg-[#F2EFE9] border border-[#9E9788] rounded-full px-3 py-1.5 flex items-center gap-1">
                   <span className="w-1.5 h-1.5 bg-[#3A4A2E] rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
                   <span className="w-1.5 h-1.5 bg-[#3A4A2E] rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
                   <span className="w-1.5 h-1.5 bg-[#3A4A2E] rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
@@ -612,7 +615,7 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
           </div>
 
           {/* Quick Starter Chips (Above Input) */}
-          <div className="px-3 py-2 bg-[#F2EFE9] border-t border-[#A39C8D] flex items-center gap-1.5 overflow-x-auto whitespace-nowrap text-[10px] font-mono-spec">
+          <div className="px-3 py-2 bg-[#F2EFE9] border-t border-[#9E9788] flex items-center gap-1.5 overflow-x-auto whitespace-nowrap text-[10px] font-mono-spec">
             <span className="text-[#4A504B] font-semibold text-[9px] uppercase tracking-wider shrink-0">Ask:</span>
             <button
               type="button"
@@ -645,7 +648,7 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
           </div>
 
           {/* Message Input Box */}
-          <div className="p-3 bg-[#FAF9F7] border-t border-[#A39C8D] flex items-end gap-2">
+          <div className="p-3 bg-[#FAF9F7] border-t border-[#9E9788] flex items-end gap-2">
             <textarea
               ref={inputRef}
               id="aegis-ai-input"
@@ -661,7 +664,7 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
               id="aegis-ai-send-btn"
               onClick={() => handleSend()}
               disabled={!inputText.trim() || isTyping || isStreaming}
-              className="p-2.5 bg-[#526442] hover:bg-[#394536] disabled:opacity-40 disabled:hover:bg-[#526442] text-[#FAF9F7] rounded-[4px] transition-colors shrink-0"
+              className="p-2.5 bg-[#3A4A2E] hover:bg-[#2B3821] disabled:opacity-40 disabled:hover:bg-[#3A4A2E] text-[#FAF9F7] rounded-[4px] transition-colors shrink-0 cursor-pointer"
               aria-label="Send message"
             >
               <Send className="w-3.5 h-3.5" />

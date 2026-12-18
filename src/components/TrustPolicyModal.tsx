@@ -153,12 +153,12 @@ export const TrustPolicyModal: React.FC<TrustPolicyModalProps> = ({
 
               <div className="p-3.5 bg-[#EAE5D9] border border-[#9E9788] rounded-[3px] text-xs font-mono-spec space-y-1 text-[#2D332E]">
                 <p className="font-bold text-[#3A4A2E]">
-                  CORPORATE &amp; DATA GOVERNANCE RECORDS:
+                  CORPORATE &amp; DATA GOVERNANCE:
                 </p>
-                <p>• Registered Corporate Entity: <span className="text-[#121413] font-semibold">Aegis Dermal Formulations Pvt. Ltd.</span></p>
-                <p>• Registered Office Address: <span className="text-[#121413] font-semibold">Plot 42, Okhla Industrial Estate Phase III, New Delhi, Delhi - 110020</span></p>
-                <p>• Data Protection Officer (DPO): <span className="text-[#121413] font-semibold">Raghavendra Nair · dpo@aegismen.in</span></p>
-                <p>• Clinical &amp; Customer Desk: <span className="text-[#121413] font-semibold">clinic@aegismen.in · +91 11 4089 7210</span></p>
+                <p>• Brand: <span className="text-[#121413] font-semibold">AEGIS MEN</span></p>
+                <p>• Statutory Details: <span className="text-[#121413] font-semibold">[Pending Owner Verification — In Formulation Pilot]</span></p>
+                <p>• Data Protection Inquiries: <span className="text-[#121413] font-semibold">clinic@aegismen.in</span></p>
+                <p>• Clinical &amp; Customer Desk: <span className="text-[#121413] font-semibold">clinic@aegismen.in</span></p>
               </div>
 
               <div className="space-y-4 text-xs sm:text-sm">
@@ -210,10 +210,10 @@ export const TrustPolicyModal: React.FC<TrustPolicyModalProps> = ({
                 <p className="font-bold text-[#3A4A2E]">
                   STATUTORY, TAX &amp; MANUFACTURING LICENSING:
                 </p>
-                <p>• Corporate Entity: <span className="text-[#121413] font-semibold">Aegis Dermal Formulations Pvt. Ltd.</span></p>
-                <p>• Tax / GST Identification (GSTIN): <span className="text-[#121413] font-semibold">07AABCA8921K1Z5</span></p>
-                <p>• Cosmetic Manufacturing License: <span className="text-[#121413] font-semibold">DL-COS/2024/08941</span></p>
-                <p>• Applicable Jurisdiction: <span className="text-[#121413] font-semibold">Courts of New Delhi, Delhi, India</span></p>
+                <p>• Brand: <span className="text-[#121413] font-semibold">AEGIS MEN</span></p>
+                <p>• Tax / GST &amp; Cosmetic License: <span className="text-[#121413] font-semibold">[Pending Owner Verification — Pilot Release]</span></p>
+                <p>• Operations &amp; Inquiries: <span className="text-[#121413] font-semibold">clinic@aegismen.in</span></p>
+                <p>• Applicable Jurisdiction: <span className="text-[#121413] font-semibold">New Delhi, India</span></p>
               </div>
 
               <div className="space-y-4 text-xs sm:text-sm">
@@ -287,7 +287,7 @@ export const TrustPolicyModal: React.FC<TrustPolicyModalProps> = ({
                     <span>Tamper-Evident Dispatch</span>
                   </div>
                   <p className="text-xs text-[#2D332E]">
-                    Orders placed before 2:00 PM IST dispatch the same business day from our temperature-controlled Gurugram warehouse in tamper-evident outer cartons.
+                    Orders placed before 2:00 PM IST dispatch the same business day in tamper-evident outer cartons.
                   </p>
                 </div>
               </div>
@@ -297,9 +297,8 @@ export const TrustPolicyModal: React.FC<TrustPolicyModalProps> = ({
                   Order Tracking &amp; Dispatch Updates
                 </h4>
                 <p className="text-xs text-[#2D332E]">
-                  AWB tracking links are sent automatically upon handover to Blue Dart Express, Delhivery Air, or DTDC Priority. For urgent delivery assistance, email{' '}
-                  <span className="font-mono-spec font-semibold text-[#121413]">clinic@aegismen.in</span> or call{' '}
-                  <span className="font-mono-spec font-semibold text-[#121413]">+91 11 4089 7210</span>.
+                  Tracking links are provided automatically upon shipment dispatch. For delivery assistance or status updates, email{' '}
+                  <a href="mailto:clinic@aegismen.in" className="font-mono-spec font-semibold text-[#121413] underline">clinic@aegismen.in</a>.
                 </p>
               </div>
             </div>
@@ -315,7 +314,7 @@ export const TrustPolicyModal: React.FC<TrustPolicyModalProps> = ({
                   Returns &amp; Refunds Policy
                 </h3>
                 <p className="text-xs text-[#2D332E]">
-                  14-Day Formulation Guarantee · 5–7 Business Days Refund Settlement SLA
+                  Formulation Comfort Guarantee · Support via clinic@aegismen.in
                 </p>
               </div>
 
@@ -323,9 +322,9 @@ export const TrustPolicyModal: React.FC<TrustPolicyModalProps> = ({
                 <p className="font-bold text-[#3A4A2E]">
                   RETURNS DESK &amp; SETTLEMENT TERMS:
                 </p>
-                <p>• Return Authorization Desk: <span className="text-[#121413] font-semibold">clinic@aegismen.in · +91 11 4089 7210</span></p>
-                <p>• Return Processing Hub: <span className="text-[#121413] font-semibold">Unit 18, Sector 18 Logistics Park, Gurugram, Haryana - 122015</span></p>
-                <p>• Refund Settlement SLA: <span className="text-[#121413] font-semibold">5–7 Business Days to original payment method</span></p>
+                <p>• Return Authorization Desk: <span className="text-[#121413] font-semibold">clinic@aegismen.in</span></p>
+                <p>• Return Hub Details: <span className="text-[#121413] font-semibold">[Provided Upon Return Authorization]</span></p>
+                <p>• Refund Settlement SLA: <span className="text-[#121413] font-semibold">Processed to original payment method upon review</span></p>
               </div>
 
               <div className="space-y-4 text-xs sm:text-sm">
@@ -382,31 +381,23 @@ export const TrustPolicyModal: React.FC<TrustPolicyModalProps> = ({
                       Direct Communication Channels
                     </span>
                     <p className="text-[#121413]">
-                      <strong>Customer Hotline:</strong>{' '}
-                      <a href="tel:+911140897210" className="font-mono-spec underline text-[#3A4A2E]">
-                        +91 11 4089 7210
-                      </a>{' '}
-                      <span className="text-[#2D332E]">(Mon–Sat, 9:30 AM – 6:30 PM IST)</span>
-                    </p>
-                    <p className="text-[#121413]">
                       <strong>Clinical &amp; Order Email:</strong>{' '}
                       <a href="mailto:clinic@aegismen.in" className="font-mono-spec underline text-[#3A4A2E]">
                         clinic@aegismen.in
                       </a>
                     </p>
                     <p className="text-[#2D332E]">
-                      <strong>Registered Office:</strong> Aegis Dermal Formulations Pvt. Ltd., Plot 42, Okhla Industrial Estate Phase III, New Delhi, Delhi - 110020
+                      <strong>Support Desk Hours:</strong> Mon–Sat, 9:30 AM – 6:30 PM IST (Response within 24 business hours)
                     </p>
                     <p className="text-[#2D332E]">
-                      <strong>Logistics Hub:</strong> Unit 18, Sector 18 Logistics Park, Gurugram, Haryana - 122015
+                      <strong>Registered Corporate &amp; Logistics Address:</strong> [Pending Owner Verification — In Pilot Operation]
                     </p>
                   </div>
 
                   <div className="p-3.5 bg-[#EAE5D9] border border-[#9E9788] rounded-[3px] text-xs font-mono-spec space-y-1 text-[#2D332E]">
-                    <p className="font-bold text-[#3A4A2E]">STATUTORY &amp; COMPLIANCE OFFICERS:</p>
-                    <p>• Grievance Officer: <span className="text-[#121413] font-semibold">Ananya Deshmukh · grievance@aegismen.in</span></p>
-                    <p>• Data Protection Officer: <span className="text-[#121413] font-semibold">Raghavendra Nair · dpo@aegismen.in</span></p>
-                    <p>• GSTIN / License: <span className="text-[#121413] font-semibold">07AABCA8921K1Z5 · DL-COS/2024/08941</span></p>
+                    <p className="font-bold text-[#3A4A2E]">STATUTORY &amp; COMPLIANCE DESK:</p>
+                    <p>• Grievance &amp; Privacy Officer: <span className="text-[#121413] font-semibold">Clinical Desk · clinic@aegismen.in</span></p>
+                    <p>• Corporate Registration &amp; GSTIN: <span className="text-[#121413] font-semibold">[Pending Owner Verification]</span></p>
                   </div>
                 </div>
 
@@ -418,14 +409,14 @@ export const TrustPolicyModal: React.FC<TrustPolicyModalProps> = ({
                         <CheckCircle2 className="w-5 h-5" />
                       </div>
                       <h4 className="font-serif-editorial text-lg text-[#0B0D0C]">
-                        Inquiry Sent
+                        Inquiry Logged (Preview)
                       </h4>
                       <p className="text-xs text-[#2D332E] max-w-xs mx-auto leading-relaxed">
-                        Thank you, <strong className="text-[#121413]">{contactName}</strong>. Your <strong className="text-[#121413]">{contactSubject}</strong> message has been received. Our New Delhi formulation desk will reply to <strong className="text-[#121413]">{contactEmail}</strong> within 24 business hours (or reach us directly at{' '}
+                        Thank you, <strong className="text-[#121413]">{contactName}</strong>. Your <strong className="text-[#121413]">{contactSubject}</strong> message has been recorded in this preview session. For immediate clinical assistance, you can also write directly to{' '}
                         <a href="mailto:clinic@aegismen.in" className="font-mono-spec underline text-[#3A4A2E] font-semibold">
                           clinic@aegismen.in
                         </a>
-                        ).
+                        .
                       </p>
                       <button
                         type="button"
@@ -535,7 +526,7 @@ export const TrustPolicyModal: React.FC<TrustPolicyModalProps> = ({
         <div className="p-4 border-t border-[#9E9788] bg-[#EAE5D9] flex flex-wrap items-center justify-between gap-3 text-xs font-mono-spec">
           <div className="flex items-center gap-2 text-[#2D332E]">
             <ShieldCheck className="w-4 h-4 text-[#3A4A2E]" />
-            <span>Aegis Dermal Formulations Pvt. Ltd. · Science × Simplicity</span>
+            <span>AEGIS MEN · Science × Simplicity</span>
           </div>
 
           <div className="flex items-center gap-3">

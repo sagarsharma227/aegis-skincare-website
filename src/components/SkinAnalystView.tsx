@@ -404,15 +404,15 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
     icon: React.ReactNode,
     steps: RoutineStepPrescription[]
   ) => (
-    <div className="bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] p-5 sm:p-6 space-y-5 text-left">
-      <div className="flex items-center justify-between pb-3 border-b border-[#B8B2A4]">
+    <div className="bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] p-5 sm:p-6 space-y-5 text-left">
+      <div className="flex items-center justify-between pb-3 border-b border-[#9E9788]">
         <div className="flex items-center gap-2.5">
           {icon}
           <div>
             <h3 className="font-serif-editorial text-xl text-[#121413] leading-tight">
               {title}
             </h3>
-            <span className="text-[10px] font-mono-spec uppercase text-[#3F4540] tracking-wider">
+            <span className="text-[10px] font-mono-spec uppercase text-[#2D332E] tracking-wider">
               {subtitle}
             </span>
           </div>
@@ -431,13 +431,13 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
           return (
             <div
               key={`${title}-${product.id}-${idx}`}
-              className="p-4 bg-[#EAE5D9] border border-[#B8B2A4] rounded-[3px] space-y-3"
+              className="p-4 bg-[#EAE5D9] border border-[#9E9788] rounded-[3px] space-y-3"
             >
               <div className="flex items-start gap-3.5">
                 <button
                   type="button"
                   onClick={() => onSelectProduct(product.id)}
-                  className="w-14 h-16 shrink-0 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[3px] overflow-hidden cursor-pointer hover:border-[#3A4A2E] transition-colors"
+                  className="w-14 h-16 shrink-0 bg-[#F7F5F0] border border-[#9E9788] rounded-[3px] overflow-hidden cursor-pointer hover:border-[#3A4A2E] transition-colors"
                   aria-label={`Inspect ${product.name}`}
                 >
                   <img
@@ -457,13 +457,13 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                   <h4 className="font-serif-editorial text-lg text-[#121413] leading-snug">
                     {product.name}
                   </h4>
-                  <p className="text-[11px] font-mono-spec text-[#3F4540]">
+                  <p className="text-[11px] font-mono-spec text-[#2D332E]">
                     {product.formulaSpec}
                   </p>
                 </div>
               </div>
 
-              <div className="space-y-1.5 text-xs text-[#3F4540] leading-relaxed">
+              <div className="space-y-1.5 text-xs text-[#2D332E] leading-relaxed">
                 <p>
                   <strong className="text-[#121413]">How to apply:</strong> {stepItem.instruction}
                 </p>
@@ -472,7 +472,7 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#B8B2A4]/80">
+              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#9E9788]/80">
                 <button
                   type="button"
                   onClick={() => handleAddSingleProduct(product)}
@@ -497,7 +497,7 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onSelectProduct(product.id)}
-                  className="py-2 px-3 bg-[#F7F5F0] hover:bg-[#E2DCD0] border border-[#B8B2A4] hover:border-[#3A4A2E] text-[#121413] rounded-[3px] text-[11px] font-mono-spec uppercase font-medium tracking-wider transition-colors cursor-pointer"
+                  className="py-2 px-3 bg-[#F7F5F0] hover:bg-[#E2DCD0] border border-[#9E9788] hover:border-[#3A4A2E] text-[#121413] rounded-[3px] text-[11px] font-mono-spec uppercase font-medium tracking-wider transition-colors cursor-pointer"
                 >
                   Inspect Formula
                 </button>
@@ -660,7 +660,7 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
               <div
                 className={`${
                   selfiePreviewUrl ? 'lg:col-span-8' : 'lg:col-span-12'
-                } bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] p-6 sm:p-8 flex flex-col justify-between space-y-6`}
+                } bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] p-6 sm:p-8 flex flex-col justify-between space-y-6`}
               >
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono-spec uppercase text-[#3A4A2E] font-bold">
@@ -668,7 +668,7 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                       <Sparkles className="w-3.5 h-3.5" />
                       PERSONALIZED DIAGNOSTIC REPORT
                     </span>
-                    <span className="text-[#3F4540] tabular-nums">
+                    <span className="text-[#2D332E] tabular-nums">
                       COMPOSITE INDEX: {calculateCompositeScore(report.scores).toFixed(1)} / 10
                     </span>
                   </div>
@@ -800,7 +800,7 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
                 {renderProtocolBlock(
                   'Morning Protocol (AM)',
                   'Cleanse · Target · Matte UV Shield',
@@ -812,12 +812,6 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                   'Reset Wash · Overnight Barrier Repair',
                   <Moon className="w-5 h-5 text-[#121413]" />,
                   report.pmProtocol
-                )}
-                {renderProtocolBlock(
-                  'Post-Gym Reset',
-                  'Sweat Salt Clearance · Locker Room',
-                  <Dumbbell className="w-5 h-5 text-[#3A4A2E]" />,
-                  report.postGymProtocol
                 )}
               </div>
             </section>
@@ -1406,7 +1400,7 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                   type="button"
                   onClick={() => setStep((s) => Math.max(0, s - 1))}
                   disabled={step === 0 || isAnalyzing}
-                  className="px-4 py-2.5 bg-[#EAE5D9] hover:bg-[#E2DCD0] disabled:opacity-40 border border-[#B8B2A4] rounded-[3px] text-xs font-mono-spec uppercase font-semibold text-[#121413] flex items-center gap-2 transition-colors cursor-pointer disabled:cursor-not-allowed"
+                  className="px-4 py-2.5 bg-[#EAE5D9] hover:bg-[#E2DCD0] disabled:opacity-40 border border-[#9E9788] rounded-[3px] text-xs font-mono-spec uppercase font-semibold text-[#121413] flex items-center gap-2 transition-colors cursor-pointer disabled:cursor-not-allowed"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Previous</span>

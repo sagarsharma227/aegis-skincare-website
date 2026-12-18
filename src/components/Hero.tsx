@@ -441,7 +441,7 @@ export const Hero: React.FC<HeroProps> = ({
       </motion.div>
 
       {/* FOREGROUND HERO COPY (Fast Snappy Mount + Zero Blank Flash) + 3-PRODUCT PEDESTAL STAGE */}
-      <div className="relative z-20 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-12 lg:space-y-14">
+      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 lg:space-y-14">
         <div className="max-w-3xl mx-auto text-center space-y-4 sm:space-y-5 opacity-100">
           <motion.h1
             data-hero-immediate="true"
@@ -488,7 +488,7 @@ export const Hero: React.FC<HeroProps> = ({
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                   disabled={quantity <= 1}
                   aria-label="Decrease routine quantity"
-                  className="w-10 h-10 rounded-[2px] flex items-center justify-center text-[#0B0D0C] hover:bg-[#E2DCD0] disabled:opacity-40 transition-colors cursor-pointer"
+                  className="w-11 h-11 rounded-[2px] flex items-center justify-center text-[#0B0D0C] hover:bg-[#E2DCD0] disabled:opacity-40 transition-colors cursor-pointer"
                 >
                   <Minus className="w-3.5 h-3.5" />
                 </button>
@@ -501,7 +501,7 @@ export const Hero: React.FC<HeroProps> = ({
                   onClick={() => setQuantity((q) => Math.min(10, q + 1))}
                   disabled={quantity >= 10}
                   aria-label="Increase routine quantity"
-                  className="w-10 h-10 rounded-[2px] flex items-center justify-center text-[#0B0D0C] hover:bg-[#E2DCD0] disabled:opacity-40 transition-colors cursor-pointer"
+                  className="w-11 h-11 rounded-[2px] flex items-center justify-center text-[#0B0D0C] hover:bg-[#E2DCD0] disabled:opacity-40 transition-colors cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                 </button>

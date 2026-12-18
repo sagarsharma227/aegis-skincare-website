@@ -92,7 +92,7 @@ export const RoutineQuiz: React.FC<RoutineQuizProps> = ({
       id={isEmbedded ? 'home-diagnostic-quiz' : undefined}
       className={`${
         isEmbedded
-          ? 'bg-[#F7F5F0] py-16 sm:py-24 border-b border-[#B8B2A4]'
+          ? 'bg-[#F7F5F0] py-16 sm:py-24 border-b border-[#9E9788]'
           : 'bg-[#EAE5D9] min-h-screen py-12 lg:py-20'
       } text-left text-[#121413]`}
     >
@@ -104,25 +104,25 @@ export const RoutineQuiz: React.FC<RoutineQuizProps> = ({
           transition={{ duration: prefersReducedMotion ? 0 : 0.3 }}
           className="text-center space-y-3"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[3px] text-[#3A4A2E] text-[10px] font-mono-spec tracking-[0.2em] uppercase font-semibold">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#F7F5F0] border border-[#9E9788] rounded-[3px] text-[#3A4A2E] text-[10px] font-mono-spec tracking-[0.2em] uppercase font-semibold">
             <AegisMonogram size={14} showWordmark={false} color="#3A4A2E" />
             <span>AEGIS DIAGNOSTIC MATRIX</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-serif-editorial font-normal text-[#121413]">
             Find Your Everyday Routine
           </h1>
-          <p className="text-xs sm:text-sm text-[#3F4540] max-w-lg mx-auto leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#2D332E] max-w-lg mx-auto leading-relaxed">
             Answer 6 quick questions about your skin, shaving habits, and daily sun exposure to receive a custom 3-minute regimen.
           </p>
         </motion.div>
 
         {isCalculating && (
-          <div className="p-12 sm:p-16 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] text-center space-y-4">
+          <div className="p-12 sm:p-16 bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] text-center space-y-4">
             <div className="w-10 h-10 border-2 border-[#3A4A2E] border-t-transparent rounded-full animate-spin mx-auto" />
             <h2 className="font-serif-editorial text-2xl text-[#121413]">
               Synthesizing Skin Profile...
             </h2>
-            <p className="text-xs font-mono-spec text-[#3F4540]">
+            <p className="text-xs font-mono-spec text-[#2D332E]">
               Matching active molecules to your oil production and shaving frequency.
             </p>
           </div>
@@ -135,8 +135,8 @@ export const RoutineQuiz: React.FC<RoutineQuizProps> = ({
             transition={{ duration: 0.28 }}
             className="space-y-8"
           >
-            <div className="p-6 sm:p-8 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] space-y-6 text-left shadow-xs">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-[#B8B2A4] gap-3">
+            <div className="p-6 sm:p-8 bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] space-y-6 text-left shadow-xs">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-[#9E9788] gap-3">
                 <div className="space-y-1">
                   <span className="text-[10px] font-mono-spec text-[#3A4A2E] font-bold uppercase tracking-widest block">
                     BASED ON YOUR ANSWERS · CUSTOM RECOMMENDATION
@@ -144,27 +144,27 @@ export const RoutineQuiz: React.FC<RoutineQuizProps> = ({
                   <h2 className="text-2xl sm:text-3xl font-serif-editorial font-medium text-[#121413]">
                     {diagnosis.skinType}
                   </h2>
-                  <p className="text-xs text-[#3F4540]">{diagnosis.mainIssue}</p>
+                  <p className="text-xs text-[#2D332E]">{diagnosis.mainIssue}</p>
                 </div>
 
                 <div className="flex gap-2">
-                  <div className="p-2.5 bg-[#EAE5D9] rounded-[3px] border border-[#B8B2A4] text-center font-mono-spec">
+                  <div className="p-2.5 bg-[#EAE5D9] rounded-[3px] border border-[#9E9788] text-center font-mono-spec">
                     <span className="text-lg font-bold text-[#3A4A2E] block tabular-nums">{diagnosis.barrierScore}/100</span>
-                    <span className="text-[9px] text-[#3F4540] uppercase block">Barrier Health</span>
+                    <span className="text-[9px] text-[#2D332E] uppercase block">Barrier Health</span>
                   </div>
-                  <div className="p-2.5 bg-[#EAE5D9] rounded-[3px] border border-[#B8B2A4] text-center font-mono-spec">
+                  <div className="p-2.5 bg-[#EAE5D9] rounded-[3px] border border-[#9E9788] text-center font-mono-spec">
                     <span className="text-lg font-bold text-[#121413] block tabular-nums">{diagnosis.oilScore || 65}/100</span>
-                    <span className="text-[9px] text-[#3F4540] uppercase block">Sebum Load</span>
+                    <span className="text-[9px] text-[#2D332E] uppercase block">Sebum Load</span>
                   </div>
-                  <div className="p-2.5 bg-[#EAE5D9] rounded-[3px] border border-[#B8B2A4] text-center font-mono-spec">
+                  <div className="p-2.5 bg-[#EAE5D9] rounded-[3px] border border-[#9E9788] text-center font-mono-spec">
                     <span className="text-lg font-bold text-[#121413] block tabular-nums">{diagnosis.sensitivityScore || 50}/100</span>
-                    <span className="text-[9px] text-[#3F4540] uppercase block">Sensitivity</span>
+                    <span className="text-[9px] text-[#2D332E] uppercase block">Sensitivity</span>
                   </div>
                 </div>
               </div>
 
               {diagnosis.priorityTitle && (
-                <div className="p-4 bg-[#EAE5D9] border border-[#B8B2A4] rounded-[3px] space-y-1">
+                <div className="p-4 bg-[#EAE5D9] border border-[#9E9788] rounded-[3px] space-y-1">
                   <span className="text-[10px] font-mono-spec text-[#3A4A2E] font-bold uppercase block">
                     PRIMARY FOCUS: {diagnosis.priorityTitle}
                   </span>
@@ -182,7 +182,7 @@ export const RoutineQuiz: React.FC<RoutineQuizProps> = ({
                   {diagnosis.targetActives.map((act, i) => (
                     <span
                       key={i}
-                      className="px-3 py-1 bg-[#EAE5D9] border border-[#B8B2A4] text-[#3A4A2E] font-semibold text-xs font-mono-spec rounded-[2px]"
+                      className="px-3 py-1 bg-[#EAE5D9] border border-[#9E9788] text-[#3A4A2E] font-semibold text-xs font-mono-spec rounded-[2px]"
                     >
                       ✓ {act}
                     </span>
@@ -191,7 +191,7 @@ export const RoutineQuiz: React.FC<RoutineQuizProps> = ({
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                <div className="p-4 bg-[#EAE5D9] border border-[#B8B2A4] rounded-[3px] space-y-3">
+                <div className="p-4 bg-[#EAE5D9] border border-[#9E9788] rounded-[3px] space-y-3">
                   <div className="flex items-center gap-2 font-mono-spec text-xs font-bold text-[#3A4A2E] uppercase">
                     <Sun className="w-3.5 h-3.5" />
                     <span>MORNING PROTOCOL (~90s)</span>
@@ -200,13 +200,13 @@ export const RoutineQuiz: React.FC<RoutineQuizProps> = ({
                     {diagnosis.amSteps.map((step, idx) => (
                       <div key={idx} className="space-y-0.5">
                         <strong className="text-[#121413] block text-[11px] font-mono-spec">{step.step}: {step.product}</strong>
-                        <p className="text-[#3F4540] text-[11px]">{step.instruction}</p>
+                        <p className="text-[#2D332E] text-[11px]">{step.instruction}</p>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="p-4 bg-[#EAE5D9] border border-[#B8B2A4] rounded-[3px] space-y-3">
+                <div className="p-4 bg-[#EAE5D9] border border-[#9E9788] rounded-[3px] space-y-3">
                   <div className="flex items-center gap-2 font-mono-spec text-xs font-bold text-[#121413] uppercase">
                     <Moon className="w-3.5 h-3.5" />
                     <span>EVENING PROTOCOL (~60s)</span>
@@ -215,7 +215,7 @@ export const RoutineQuiz: React.FC<RoutineQuizProps> = ({
                     {diagnosis.pmSteps.map((step, idx) => (
                       <div key={idx} className="space-y-0.5">
                         <strong className="text-[#121413] block text-[11px] font-mono-spec">{step.step}: {step.product}</strong>
-                        <p className="text-[#3F4540] text-[11px]">{step.instruction}</p>
+                        <p className="text-[#2D332E] text-[11px]">{step.instruction}</p>
                       </div>
                     ))}
                   </div>
@@ -223,12 +223,12 @@ export const RoutineQuiz: React.FC<RoutineQuizProps> = ({
               </div>
 
               {diagnosis.guidanceNote && (
-                <div className="p-3 bg-[#EAE5D9] rounded-[3px] border border-[#B8B2A4] text-xs font-mono-spec text-[#3F4540]">
+                <div className="p-3 bg-[#EAE5D9] rounded-[3px] border border-[#9E9788] text-xs font-mono-spec text-[#2D332E]">
                   <strong>Formulator Note:</strong> {diagnosis.guidanceNote}
                 </div>
               )}
 
-              <div className="pt-2 text-xs text-[#3F4540] italic leading-relaxed border-t border-[#B8B2A4]">
+              <div className="pt-2 text-xs text-[#2D332E] italic leading-relaxed border-t border-[#9E9788]">
                 "{diagnosis.clinicalExpectation}"
               </div>
             </div>
@@ -242,7 +242,7 @@ export const RoutineQuiz: React.FC<RoutineQuizProps> = ({
                   id="quiz-retake-btn"
                   type="button"
                   onClick={handleReset}
-                  className="text-xs font-mono-spec text-[#3F4540] hover:text-[#121413] flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-mono-spec text-[#2D332E] hover:text-[#121413] flex items-center gap-1 cursor-pointer"
                 >
                   <RotateCcw className="w-3 h-3" />
                   <span>Retake Assessment</span>
@@ -253,20 +253,20 @@ export const RoutineQuiz: React.FC<RoutineQuizProps> = ({
                 {recommendedProducts.map((prod) => (
                   <div
                     key={prod.id}
-                    className="kinetic-card-trace p-4 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] space-y-3 flex flex-col justify-between hover:border-[#3A4A2E] transition-colors"
+                    className="kinetic-card-trace p-4 bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] space-y-3 flex flex-col justify-between hover:border-[#3A4A2E] transition-colors"
                   >
                     <div
                       onClick={() => onSelectProduct(prod.id)}
                       className="cursor-pointer space-y-2"
                     >
-                      <div className="aspect-square bg-[#181A19] rounded-[3px] overflow-hidden flex items-center justify-center border border-[#B8B2A4]">
+                      <div className="aspect-square bg-[#181A19] rounded-[3px] overflow-hidden flex items-center justify-center border border-[#9E9788]">
                         <ProductPackagingView product={prod} size="sm" className="h-full border-none shadow-none" />
                       </div>
                       <span className="text-[9px] font-mono-spec text-[#3A4A2E] font-bold uppercase block">
                         {prod.stepNumber}
                       </span>
                       <h4 className="text-xs font-bold text-[#121413] leading-snug">{prod.name}</h4>
-                      <p className="text-[10px] text-[#3F4540] leading-relaxed">
+                      <p className="text-[10px] text-[#2D332E] leading-relaxed">
                         {prod.whyItExists ? prod.whyItExists.slice(0, 95) + '...' : prod.shortDescription}
                       </p>
                       <span className="font-mono-spec font-semibold text-xs text-[#121413] block tabular-nums">₹{prod.price.toLocaleString('en-IN')}</span>
@@ -309,7 +309,7 @@ export const RoutineQuiz: React.FC<RoutineQuizProps> = ({
                 </button>
               </div>
 
-              <p className="text-[11px] font-mono-spec text-[#3F4540] text-center pt-2">
+              <p className="text-[11px] font-mono-spec text-[#2D332E] text-center pt-2">
                 * Note: Based on your answers. This assessment provides general cosmetic skincare guidance and is not a medical diagnosis.
               </p>
             </div>
@@ -324,10 +324,10 @@ export const RoutineQuiz: React.FC<RoutineQuizProps> = ({
               animate={{ opacity: 1, x: 0 }}
               exit={prefersReducedMotion ? undefined : { opacity: 0, x: -14 }}
               transition={{ duration: 0.22 }}
-              className="bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] p-6 sm:p-10 space-y-8 text-left shadow-xs"
+              className="bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] p-6 sm:p-10 space-y-8 text-left shadow-xs"
             >
               <div className="space-y-2">
-                <div className="flex justify-between text-[11px] font-mono-spec text-[#3F4540]">
+                <div className="flex justify-between text-[11px] font-mono-spec text-[#2D332E]">
                   <span className="font-bold text-[#3A4A2E] uppercase tracking-wider tabular-nums">
                     {String(currentStep + 1).padStart(2, '0')} / {String(QUIZ_QUESTIONS.length).padStart(2, '0')}
                   </span>
@@ -345,7 +345,7 @@ export const RoutineQuiz: React.FC<RoutineQuizProps> = ({
                 <h2 className="text-2xl sm:text-3xl font-serif-editorial font-normal text-[#121413] leading-snug">
                   {question.title}
                 </h2>
-                <p className="text-xs sm:text-sm text-[#3F4540]">
+                <p className="text-xs sm:text-sm text-[#2D332E]">
                   {question.subtitle}
                 </p>
               </div>
@@ -362,20 +362,20 @@ export const RoutineQuiz: React.FC<RoutineQuizProps> = ({
                       className={`w-full text-left p-4 sm:p-5 rounded-[4px] border transition-colors duration-150 flex items-start justify-between gap-4 cursor-pointer ${
                         isSelected
                           ? 'bg-[#EAE5D9] border-[#3A4A2E]'
-                          : 'bg-[#F7F5F0] border-[#B8B2A4] hover:border-[#3A4A2E] hover:bg-[#EAE5D9]/60'
+                          : 'bg-[#F7F5F0] border-[#9E9788] hover:border-[#3A4A2E] hover:bg-[#EAE5D9]/60'
                       }`}
                     >
                       <div className="space-y-1">
                         <div className="text-sm font-semibold text-[#121413] font-serif-editorial">
                           {opt.label}
                         </div>
-                        <p className="text-xs text-[#3F4540] leading-relaxed">
+                        <p className="text-xs text-[#2D332E] leading-relaxed">
                           {opt.description}
                         </p>
                       </div>
 
                       {opt.tag && (
-                        <span className="shrink-0 text-[10px] font-mono-spec px-2.5 py-1 bg-[#EAE5D9] border border-[#B8B2A4] text-[#3A4A2E] rounded-[2px] font-medium uppercase">
+                        <span className="shrink-0 text-[10px] font-mono-spec px-2.5 py-1 bg-[#EAE5D9] border border-[#9E9788] text-[#3A4A2E] rounded-[2px] font-medium uppercase">
                           {opt.tag}
                         </span>
                       )}
@@ -390,7 +390,7 @@ export const RoutineQuiz: React.FC<RoutineQuizProps> = ({
                     id="quiz-prev-btn"
                     type="button"
                     onClick={() => setCurrentStep(currentStep - 1)}
-                    className="text-xs font-mono-spec text-[#3F4540] hover:text-[#121413] flex items-center gap-1.5 cursor-pointer"
+                    className="text-xs font-mono-spec text-[#2D332E] hover:text-[#121413] flex items-center gap-1.5 cursor-pointer"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     <span>Previous Question</span>
