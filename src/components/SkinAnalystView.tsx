@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   NavView,
   Product,
@@ -20,6 +20,8 @@ import {
   sanitizePrescriptionList
 } from '../utils/skinProgress';
 import { AegisMonogram } from './AegisMonogram';
+import { AtHomeIngredientChecker } from './AtHomeIngredientChecker';
+import { buildShareableRoutineSummary, exportSkinRoutinePdf } from '../utils/skinRoutinePdf';
 import {
   ArrowLeft,
   ArrowRight,
@@ -28,9 +30,12 @@ import {
   Check,
   Clock,
   Dumbbell,
+  FileDown,
+  Layers,
   Lock,
   Moon,
   RotateCcw,
+  Share2,
   ShieldCheck,
   ShoppingBag,
   Sparkles,
@@ -40,12 +45,15 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 
+export type SkinAnalysisTab = 'diagnostic' | 'ingredient-checker';
+
 interface SkinAnalystViewProps {
   setCurrentView: (view: NavView) => void;
   onSelectProduct: (productId: string) => void;
   onAddToCart: (product: Product, quantity?: number) => void;
   onAddMultipleToCart: (products: Product[]) => void;
   onOpenJournalArticle?: (articleId: string) => void;
+  onShowToast?: (msg: string) => void;
 }
 
 const SKIN_TYPE_OPTIONS: {
@@ -145,15 +153,44 @@ const DEFAULT_INPUT: SkinAnalystInput = {
   hasSelfieReference: false
 };
 
+function resolveHashToTab(hash: string): SkinAnalysisTab {
+  const clean = hash.replace(/^#/, '').toLowerCase();
+  if (clean === 'ingredient-checker' || clean === 'checker') return 'ingredient-checker';
+  return 'diagnostic';
+}
+
 export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
   setCurrentView,
   onSelectProduct,
   onAddToCart,
   onAddMultipleToCart,
-  onOpenJournalArticle
+  onOpenJournalArticle,
+  onShowToast
 }) => {
   const prefersReducedMotion = !!useReducedMotion();
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const [activeMode, setActiveMode] = useState<SkinAnalysisTab>(() =>
+    typeof window !== 'undefined' ? resolveHashToTab(window.location.hash) : 'diagnostic'
+  );
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setActiveMode(resolveHashToTab(window.location.hash));
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const switchMode = (nextMode: SkinAnalysisTab) => {
+    setActiveMode(nextMode);
+    if (typeof window !== 'undefined') {
+      const targetHash = nextMode === 'diagnostic' ? '#diagnostic' : `#${nextMode}`;
+      if (window.location.hash !== targetHash) {
+        window.history.replaceState(null, '', `/skin-analysis${targetHash}`);
+      }
+    }
+  };
 
   const [step, setStep] = useState<number>(0);
   const [input, setInput] = useState<SkinAnalystInput>(DEFAULT_INPUT);
@@ -171,6 +208,52 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
     }
   });
   const [addedIds, setAddedIds] = useState<Record<string, boolean>>({});
+  const [isExportingPdf, setIsExportingPdf] = useState(false);
+  const [isRoutineCopied, setIsRoutineCopied] = useState(false);
+
+  const handleDownloadPdf = async () => {
+    if (!report || isExportingPdf) return;
+    setIsExportingPdf(true);
+    try {
+      await exportSkinRoutinePdf(report, input);
+      onShowToast?.('Downloaded personalized PDF routine sheet.');
+    } catch {
+      onShowToast?.('Could not generate PDF. Try again.');
+    } finally {
+      setIsExportingPdf(false);
+    }
+  };
+
+  const handleShareRoutine = async () => {
+    if (!report) return;
+    const summaryText = buildShareableRoutineSummary(report, input);
+    const shareUrl =
+      typeof window !== 'undefined'
+        ? `${window.location.origin}/skin-analysis`
+        : 'https://aegismen.vercel.app/skin-analysis';
+
+    if (typeof navigator !== 'undefined' && navigator.share) {
+      try {
+        await navigator.share({
+          title: 'My AEGIS MEN Skin Routine',
+          text: summaryText,
+          url: shareUrl
+        });
+        return;
+      } catch {
+        // Fallback to clipboard when share dialog is dismissed or unsupported
+      }
+    }
+
+    try {
+      await navigator.clipboard?.writeText(summaryText);
+      setIsRoutineCopied(true);
+      onShowToast?.('Copied routine summary to clipboard.');
+      window.setTimeout(() => setIsRoutineCopied(false), 2200);
+    } catch {
+      onShowToast?.('Copy unavailable in this browser context.');
+    }
+  };
 
   const toggleConcern = (concernId: SkinConcernOption) => {
     setInput((prev) => {
@@ -427,57 +510,83 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
   );
 
   return (
-    <div id="aegis-skin-analyst-root" className="min-h-screen bg-[#EAE5D9] text-[#121413] pb-24">
+    <div
+      id="aegis-skin-analyst-root"
+      className="relative z-10 min-h-screen bg-transparent text-[#121413] pb-24"
+    >
       {/* Top Clinical Banner */}
       <div className="bg-[#181A19] text-[#F7F5F0] py-2.5 px-4 border-b border-[#3E453D]">
         <div className="max-w-7xl mx-auto flex items-center justify-between text-[11px] font-mono-spec">
           <div className="flex items-center gap-2">
-            <AegisMonogram size={14} showWordmark={false} color="#8C9B86" />
+            <AegisMonogram size={14} showWordmark={false} color="#9CAF88" />
             <span className="font-semibold tracking-wider uppercase">
-              AEGIS SKIN ANALYST · PHYSIOLOGICAL DIAGNOSTIC LAB
+              AEGIS SKIN ANALYSIS · DIAGNOSTIC &amp; INGREDIENT CHECKER
             </span>
           </div>
-          <span className="hidden sm:inline text-[#D6D1C6] tracking-widest text-[10px] uppercase">
-            CLIENT-SIDE SELFIE PRIVACY · NO SERVER PHOTO STORAGE
+          <span className="hidden sm:inline text-[#EAE5D9] tracking-widest text-[10px] uppercase">
+            ON-DEVICE SELFIE PRIVACY · UNDER 3 MINUTES DAILY
           </span>
         </div>
       </div>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 space-y-10 text-left">
-        {/* Masthead */}
-        <div className="space-y-6 border-b border-[#B8B2A4] pb-6">
+        {/* Masthead (Single Consolidated H1) */}
+        <div className="space-y-6 border-b border-[#9E9788] pb-6">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
-              <div className="flex items-center gap-2 text-[10px] font-mono-spec uppercase tracking-[0.2em] text-[#3A4A2E] font-bold">
-                <span>PERSONALIZED ASSESSMENT</span>
+              <div className="flex items-center gap-2 text-[10px] font-mono-spec uppercase tracking-[0.2em] text-[#2B3821] font-bold">
+                <span>PERSONALIZED SKIN ANALYSIS</span>
                 <span>·</span>
                 <span>ON-DEVICE PRIVACY</span>
               </div>
               <h1 className="text-3xl sm:text-5xl font-serif-editorial font-normal text-[#0B0D0C] leading-[1.1] tracking-tight">
-                Skin Analyst
+                Skin Analysis
               </h1>
-              <p className="text-sm sm:text-base text-[#3F4540] leading-relaxed">
-                Calibrate your daily AM, PM, and post-gym protocol around your sebum profile, local climate, and shaving cadence.
+              <p className="text-sm sm:text-base text-[#232724] leading-relaxed">
+                Diagnose your sebum &amp; shaving profile in four clinical steps and cross-check active ingredients already in your bathroom cabinet.
               </p>
-              <div className="flex items-center gap-2.5 p-2.5 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[3px] text-[11px] font-mono-spec text-[#525F76]">
-                <ShieldCheck className="w-4 h-4 text-[#3A4A2E] shrink-0" />
+              <div className="flex items-center gap-2.5 p-2.5 bg-[#F7F5F0] border border-[#9E9788] rounded-[3px] text-[11px] font-mono-spec text-[#232724]">
+                <ShieldCheck className="w-4 h-4 text-[#2B3821] shrink-0" />
                 <span>
                   <strong>Educational Cosmetic Guidance:</strong> Formulated for everyday hygiene and barrier support. Does not constitute medical diagnosis or prescription.
                 </span>
               </div>
             </div>
 
-            {report && (
-              <div className="flex flex-wrap items-center gap-3">
+            {report && activeMode === 'diagnostic' && (
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  id="skin-analyst-export-pdf-btn"
+                  type="button"
+                  disabled={isExportingPdf}
+                  onClick={handleDownloadPdf}
+                  className="px-4 py-2.5 bg-[#3A4A2E] hover:bg-[#2B3821] disabled:opacity-65 text-[#F7F5F0] rounded-[3px] text-xs font-mono-spec uppercase font-bold tracking-wider flex items-center gap-2 transition-colors cursor-pointer"
+                >
+                  <FileDown className="w-3.5 h-3.5" />
+                  <span>{isExportingPdf ? 'Preparing PDF...' : 'Download PDF'}</span>
+                </button>
+                <button
+                  id="skin-analyst-share-routine-btn"
+                  type="button"
+                  onClick={handleShareRoutine}
+                  className="px-4 py-2.5 bg-[#F7F5F0] hover:bg-[#E2DCD0] border border-[#9E9788] hover:border-[#2B3821] rounded-[3px] text-xs font-mono-spec uppercase font-semibold text-[#0B0D0C] flex items-center gap-2 transition-colors cursor-pointer"
+                >
+                  {isRoutineCopied ? (
+                    <Check className="w-3.5 h-3.5 text-[#3A4A2E]" />
+                  ) : (
+                    <Share2 className="w-3.5 h-3.5 text-[#2B3821]" />
+                  )}
+                  <span>{isRoutineCopied ? 'Routine Copied' : 'Share Routine'}</span>
+                </button>
                 <button
                   type="button"
                   onClick={() => {
                     setReport(null);
                     setStep(0);
                   }}
-                  className="px-4 py-2.5 bg-[#F7F5F0] hover:bg-[#E2DCD0] border border-[#B8B2A4] hover:border-[#3A4A2E] rounded-[3px] text-xs font-mono-spec uppercase font-semibold text-[#121413] flex items-center gap-2 transition-colors cursor-pointer"
+                  className="px-4 py-2.5 bg-[#F7F5F0] hover:bg-[#E2DCD0] border border-[#9E9788] hover:border-[#2B3821] rounded-[3px] text-xs font-mono-spec uppercase font-semibold text-[#0B0D0C] flex items-center gap-2 transition-colors cursor-pointer"
                 >
-                  <RotateCcw className="w-3.5 h-3.5 text-[#3A4A2E]" />
+                  <RotateCcw className="w-3.5 h-3.5 text-[#2B3821]" />
                   <span>Retake Assessment</span>
                 </button>
               </div>
@@ -485,8 +594,61 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
           </div>
         </div>
 
-        {/* Report or Interactive Diagnostic Flow */}
-        {report ? (
+        {/* Segmented Sub-Views / Anchor-Jump Tabs */}
+        <div
+          role="tablist"
+          aria-label="Skin Analysis Tools"
+          className="grid grid-cols-2 sm:flex border-b border-[#9E9788] gap-2 sm:gap-8 text-xs font-mono-spec uppercase tracking-wider"
+        >
+          <a
+            id="skin-analysis-tab-diagnostic"
+            href="#diagnostic"
+            role="tab"
+            aria-selected={activeMode === 'diagnostic'}
+            onClick={(e) => {
+              e.preventDefault();
+              switchMode('diagnostic');
+            }}
+            className={`py-3.5 px-2 sm:px-1 border-b-2 transition-colors cursor-pointer flex items-center justify-center sm:justify-start gap-2 whitespace-nowrap ${
+              activeMode === 'diagnostic'
+                ? 'border-[#2B3821] text-[#0B0D0C] font-bold'
+                : 'border-transparent text-[#2D332E] hover:text-[#0B0D0C]'
+            }`}
+          >
+            <Sparkles className="w-3.5 h-3.5 text-[#3A4A2E]" />
+            <span>01 · Diagnostic</span>
+          </a>
+
+          <a
+            id="skin-analysis-tab-ingredient-checker"
+            href="#ingredient-checker"
+            role="tab"
+            aria-selected={activeMode === 'ingredient-checker'}
+            onClick={(e) => {
+              e.preventDefault();
+              switchMode('ingredient-checker');
+            }}
+            className={`py-3.5 px-2 sm:px-1 border-b-2 transition-colors cursor-pointer flex items-center justify-center sm:justify-start gap-2 whitespace-nowrap ${
+              activeMode === 'ingredient-checker'
+                ? 'border-[#2B3821] text-[#0B0D0C] font-bold'
+                : 'border-transparent text-[#2D332E] hover:text-[#0B0D0C]'
+            }`}
+          >
+            <Layers className="w-3.5 h-3.5 text-[#3A4A2E]" />
+            <span>02 · Ingredient Checker</span>
+          </a>
+        </div>
+
+        {/* Active Sub-View Content */}
+        {activeMode === 'ingredient-checker' ? (
+          <AtHomeIngredientChecker
+            onSelectProduct={onSelectProduct}
+            onGoToDiagnostic={() => {
+              switchMode('diagnostic');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
+        ) : report ? (
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -515,13 +677,13 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                     {report.headline}
                   </h2>
 
-                  <p className="text-sm text-[#3F4540] leading-relaxed">
+                  <p className="text-sm text-[#2D332E] leading-relaxed">
                     {report.skinStateSummary}
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-[#B8B2A4]">
-                  <div className="p-4 bg-[#EAE5D9] border border-[#B8B2A4] rounded-[3px] space-y-2">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-[#9E9788]">
+                  <div className="p-4 bg-[#EAE5D9] border border-[#9E9788] rounded-[3px] space-y-2">
                     <span className="text-[10px] font-mono-spec uppercase text-[#3A4A2E] font-bold block tracking-wider">
                       IDENTIFIED ROOT TRIGGERS
                     </span>
@@ -535,7 +697,7 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                     </ul>
                   </div>
 
-                  <div className="p-4 bg-[#EAE5D9] border border-[#B8B2A4] rounded-[3px] space-y-2">
+                  <div className="p-4 bg-[#EAE5D9] border border-[#9E9788] rounded-[3px] space-y-2">
                     <span className="text-[10px] font-mono-spec uppercase text-[#3A4A2E] font-bold block tracking-wider flex items-center gap-1.5">
                       <Clock className="w-3.5 h-3.5" />
                       REALISTIC 4–6 WEEK TIMELINE
@@ -548,19 +710,19 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
               </div>
 
               {selfiePreviewUrl && (
-                <div className="lg:col-span-4 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] p-5 flex flex-col justify-between space-y-3">
+                <div className="lg:col-span-4 bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] p-5 flex flex-col justify-between space-y-3">
                   <div className="flex items-center justify-between text-[10px] font-mono-spec uppercase text-[#3A4A2E] font-bold">
                     <span>LOCAL BASELINE REFERENCE</span>
                     <Lock className="w-3.5 h-3.5" />
                   </div>
-                  <div className="aspect-4/3 bg-[#181A19] rounded-[3px] overflow-hidden border border-[#B8B2A4]">
+                  <div className="aspect-4/3 bg-[#181A19] rounded-[3px] overflow-hidden border border-[#9E9788]">
                     <img
                       src={selfiePreviewUrl}
                       alt="Local skin baseline reference"
                       className="w-full h-full object-cover object-center"
                     />
                   </div>
-                  <p className="text-[11px] font-mono-spec text-[#3F4540] leading-relaxed">
+                  <p className="text-[11px] font-mono-spec text-[#2D332E] leading-relaxed">
                     Kept strictly inside browser memory during your session—zero external server storage.
                   </p>
                 </div>
@@ -568,8 +730,8 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
             </section>
 
             {/* 2. Estimated Baseline Dimension Scores */}
-            <section className="bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] p-6 sm:p-8 space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#B8B2A4]">
+            <section className="bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] p-6 sm:p-8 space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#9E9788]">
                 <div>
                   <span className="text-[10px] font-mono-spec uppercase text-[#3A4A2E] font-bold tracking-wider block">
                     BASELINE SKIN SCORECARD
@@ -578,7 +740,7 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                     Estimated Baseline Dimension Scores
                   </h3>
                 </div>
-                <span className="text-xs font-mono-spec text-[#3F4540] tabular-nums">
+                <span className="text-xs font-mono-spec text-[#2D332E] tabular-nums">
                   Overall Baseline: <strong className="text-[#121413]">{calculateCompositeScore(report.scores).toFixed(1)} / 10</strong>
                 </span>
               </div>
@@ -590,7 +752,7 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                   return (
                     <div
                       key={dim.key}
-                      className="p-4 bg-[#EAE5D9] border border-[#B8B2A4] rounded-[3px] space-y-2.5 flex flex-col justify-between"
+                      className="p-4 bg-[#EAE5D9] border border-[#9E9788] rounded-[3px] space-y-2.5 flex flex-col justify-between"
                     >
                       <div className="space-y-1">
                         <div className="flex items-baseline justify-between gap-2">
@@ -601,7 +763,7 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                             {val.toFixed(1)}
                           </span>
                         </div>
-                        <p className="text-[11px] text-[#3F4540] leading-snug">
+                        <p className="text-[11px] text-[#2D332E] leading-snug">
                           {dim.shortDesc}
                         </p>
                       </div>
@@ -662,16 +824,16 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
 
             {/* 4. Timing & Barrier Technique Rules + Handoff CTAs */}
             <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-              <div className="lg:col-span-7 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] p-6 space-y-4">
+              <div className="lg:col-span-7 bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] p-6 space-y-4">
                 <div className="flex items-center gap-2 text-xs font-mono-spec uppercase text-[#3A4A2E] font-bold">
                   <ShieldCheck className="w-4 h-4" />
                   <span>pH BUFFERING &amp; SHAVE SPACING PROTOCOL</span>
                 </div>
-                <ul className="space-y-2.5 text-xs sm:text-sm text-[#3F4540] leading-relaxed">
+                <ul className="space-y-2.5 text-xs sm:text-sm text-[#2D332E] leading-relaxed">
                   {report.timingTips.map((tip, idx) => (
                     <li
                       key={idx}
-                      className="p-3 bg-[#EAE5D9] border border-[#B8B2A4] rounded-[3px] text-[#121413]"
+                      className="p-3 bg-[#EAE5D9] border border-[#9E9788] rounded-[3px] text-[#121413]"
                     >
                       {tip}
                     </li>
@@ -723,12 +885,49 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                     <ShoppingBag className="w-4 h-4 text-[#8C9B86]" />
                     <span>Shop Prescribed Formulations</span>
                   </button>
+
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <button
+                      type="button"
+                      disabled={isExportingPdf}
+                      onClick={handleDownloadPdf}
+                      className="py-3 px-3 bg-[#222623] hover:bg-[#2A2E2B] disabled:opacity-65 text-[#F7F5F0] border border-[#3E453D] rounded-[3px] text-[11px] font-mono-spec uppercase font-semibold tracking-wider flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                    >
+                      <FileDown className="w-3.5 h-3.5 text-[#9CAF88]" />
+                      <span>{isExportingPdf ? 'Exporting...' : 'PDF Sheet'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleShareRoutine}
+                      className="py-3 px-3 bg-[#222623] hover:bg-[#2A2E2B] text-[#F7F5F0] border border-[#3E453D] rounded-[3px] text-[11px] font-mono-spec uppercase font-semibold tracking-wider flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                    >
+                      {isRoutineCopied ? (
+                        <Check className="w-3.5 h-3.5 text-[#9CAF88]" />
+                      ) : (
+                        <Share2 className="w-3.5 h-3.5 text-[#9CAF88]" />
+                      )}
+                      <span>{isRoutineCopied ? 'Copied' : 'Share'}</span>
+                    </button>
+                  </div>
+
+                  <button
+                    id="analyst-check-home-btn"
+                    type="button"
+                    onClick={() => {
+                      switchMode('ingredient-checker');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className="w-full py-3 px-4 bg-[#F7F5F0] hover:bg-[#E2DCD0] text-[#0B0D0C] border border-[#9E9788] rounded-[3px] text-xs font-mono-spec uppercase font-semibold tracking-wider flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  >
+                    <Layers className="w-4 h-4 text-[#3A4A2E]" />
+                    <span>Cross-Check With At-Home Products</span>
+                  </button>
                 </div>
               </div>
             </section>
 
             {/* Dermatological Clinical Guidance Notice */}
-            <div className="p-4 sm:p-5 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] flex items-start gap-3 text-xs text-[#525F76] leading-relaxed">
+            <div className="p-4 sm:p-5 bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] flex items-start gap-3 text-xs text-[#2D332E] leading-relaxed">
               <ShieldCheck className="w-4 h-4 text-[#3A4A2E] shrink-0 mt-0.5" />
               <div>
                 <strong className="text-[#121413]">Dermatological Formulation Notice:</strong> This profile is an educational cosmetic skincare guide based on self-reported lifestyle attributes and cosmetic formulation principles. It does not replace clinical consultation, prescription medicines, or dermatological treatments. For severe cystic acne, eczema, or active lesions, please consult a qualified dermatologist.
@@ -738,7 +937,7 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left Stepper Navigation Rail */}
-            <aside className="lg:col-span-4 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] p-5 sm:p-6 space-y-5 lg:sticky lg:top-24">
+            <aside className="lg:col-span-4 bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] p-5 sm:p-6 space-y-5 lg:sticky lg:top-24">
               <div className="space-y-1">
                 <span className="text-[10px] font-mono-spec uppercase text-[#3A4A2E] font-bold tracking-wider block">
                   DIAGNOSTIC WORKFLOW
@@ -775,30 +974,31 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                     <button
                       key={item.code}
                       type="button"
+                      aria-current={isActive ? 'step' : undefined}
                       onClick={() => setStep(item.idx)}
                       className={`w-full text-left p-3.5 rounded-[3px] border transition-colors cursor-pointer ${
                         isActive
                           ? 'bg-[#3A4A2E] text-[#F7F5F0] border-[#3A4A2E]'
-                          : 'bg-[#EAE5D9] hover:bg-[#E2DCD0] text-[#121413] border-[#B8B2A4]'
+                          : 'bg-[#EAE5D9] hover:bg-[#E2DCD0] text-[#121413] border-[#9E9788]'
                       }`}
                     >
-                      <div className="flex items-center justify-between text-[10px] font-mono-spec uppercase tracking-wider">
+                      <span className="flex items-center justify-between text-[10px] font-mono-spec uppercase tracking-wider">
                         <span className={isActive ? 'text-[#D6D1C6]' : 'text-[#3A4A2E] font-bold'}>
                           STEP {item.code}
                         </span>
-                        <span className={isActive ? 'text-[#F7F5F0]' : 'text-[#3F4540]'}>
+                        <span className={isActive ? 'text-[#F7F5F0]' : 'text-[#2D332E]'}>
                           {item.value}
                         </span>
-                      </div>
-                      <div className="font-serif-editorial text-base pt-0.5">
+                      </span>
+                      <span className="block font-serif-editorial text-base pt-0.5">
                         {item.title}
-                      </div>
+                      </span>
                     </button>
                   );
                 })}
               </div>
 
-              <div className="p-3.5 bg-[#EAE5D9] border border-[#B8B2A4] rounded-[3px] text-[11px] font-mono-spec text-[#3F4540] flex items-start gap-2 leading-relaxed">
+              <div className="p-3.5 bg-[#EAE5D9] border border-[#9E9788] rounded-[3px] text-[11px] font-mono-spec text-[#2D332E] flex items-start gap-2 leading-relaxed">
                 <Lock className="w-3.5 h-3.5 text-[#3A4A2E] shrink-0 mt-0.5" />
                 <span>
                   Selfie uploads remain strictly inside browser Canvas memory and are never uploaded to external servers.
@@ -807,7 +1007,7 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
             </aside>
 
             {/* Right Active Step Panel */}
-            <div className="lg:col-span-8 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] p-6 sm:p-8 space-y-8">
+            <div className="lg:col-span-8 bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] p-6 sm:p-8 space-y-8">
               <AnimatePresence mode="wait">
                 {step === 0 && (
                   <motion.div
@@ -834,35 +1034,36 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                           <button
                             key={option.id}
                             type="button"
+                            aria-pressed={selected}
                             onClick={() => setInput((prev) => ({ ...prev, skinType: option.id }))}
                             className={`w-full text-left p-4 rounded-[3px] border transition-colors cursor-pointer flex items-start justify-between gap-4 ${
                               selected
                                 ? 'bg-[#3A4A2E] text-[#F7F5F0] border-[#3A4A2E]'
-                                : 'bg-[#EAE5D9] hover:bg-[#E2DCD0] text-[#121413] border-[#B8B2A4]'
+                                : 'bg-[#EAE5D9] hover:bg-[#E2DCD0] text-[#121413] border-[#9E9788]'
                             }`}
                           >
-                            <div className="space-y-1">
-                              <div className="flex items-center gap-2 text-[10px] font-mono-spec uppercase tracking-wider">
+                            <span className="block space-y-1">
+                              <span className="flex items-center gap-2 text-[10px] font-mono-spec uppercase tracking-wider">
                                 <span className={selected ? 'text-[#D6D1C6]' : 'text-[#3A4A2E] font-bold'}>
                                   {option.spec}
                                 </span>
-                              </div>
-                              <div className="font-serif-editorial text-lg font-normal">
+                              </span>
+                              <span className="block font-serif-editorial text-lg font-normal">
                                 {option.label}
-                              </div>
-                              <p className={`text-xs leading-relaxed ${selected ? 'text-[#EAE5D9]' : 'text-[#3F4540]'}`}>
+                              </span>
+                              <span className={`block text-xs leading-relaxed ${selected ? 'text-[#EAE5D9]' : 'text-[#2D332E]'}`}>
                                 {option.desc}
-                              </p>
-                            </div>
-                            <div
+                              </span>
+                            </span>
+                            <span
                               className={`w-5 h-5 rounded-[2px] border shrink-0 mt-1 flex items-center justify-center ${
                                 selected
                                   ? 'bg-[#F7F5F0] border-[#F7F5F0] text-[#3A4A2E]'
-                                  : 'bg-[#F7F5F0] border-[#B8B2A4]'
+                                  : 'bg-[#F7F5F0] border-[#9E9788]'
                               }`}
                             >
                               {selected && <Check className="w-3.5 h-3.5" />}
-                            </div>
+                            </span>
                           </button>
                         );
                       })}
@@ -886,7 +1087,7 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                       <h2 className="text-2xl sm:text-3xl font-serif-editorial text-[#121413]">
                         Select your primary skin concerns
                       </h2>
-                      <p className="text-xs text-[#3F4540]">
+                      <p className="text-xs text-[#2D332E]">
                         Pick every factor you want your protocol to resolve over the next 4–6 weeks.
                       </p>
                     </div>
@@ -898,30 +1099,31 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                           <button
                             key={concern.id}
                             type="button"
+                            aria-pressed={selected}
                             onClick={() => toggleConcern(concern.id)}
                             className={`text-left p-4 rounded-[3px] border transition-colors cursor-pointer flex items-start justify-between gap-3 ${
                               selected
                                 ? 'bg-[#3A4A2E] text-[#F7F5F0] border-[#3A4A2E]'
-                                : 'bg-[#EAE5D9] hover:bg-[#E2DCD0] text-[#121413] border-[#B8B2A4]'
+                                : 'bg-[#EAE5D9] hover:bg-[#E2DCD0] text-[#121413] border-[#9E9788]'
                             }`}
                           >
-                            <div className="space-y-1">
-                              <div className="font-serif-editorial text-base font-medium leading-snug">
+                            <span className="block space-y-1">
+                              <span className="block font-serif-editorial text-base font-medium leading-snug">
                                 {concern.label}
-                              </div>
-                              <p className={`text-xs leading-relaxed ${selected ? 'text-[#EAE5D9]' : 'text-[#3F4540]'}`}>
+                              </span>
+                              <span className={`block text-xs leading-relaxed ${selected ? 'text-[#EAE5D9]' : 'text-[#2D332E]'}`}>
                                 {concern.detail}
-                              </p>
-                            </div>
-                            <div
+                              </span>
+                            </span>
+                            <span
                               className={`w-5 h-5 rounded-[2px] border shrink-0 mt-0.5 flex items-center justify-center ${
                                 selected
                                   ? 'bg-[#F7F5F0] border-[#F7F5F0] text-[#3A4A2E]'
-                                  : 'bg-[#F7F5F0] border-[#B8B2A4]'
+                                  : 'bg-[#F7F5F0] border-[#9E9788]'
                               }`}
                             >
                               {selected && <Check className="w-3.5 h-3.5" />}
-                            </div>
+                            </span>
                           </button>
                         );
                       })}
@@ -971,7 +1173,7 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                               className={`w-full text-left px-3.5 py-2.5 rounded-[3px] border text-xs font-mono-spec transition-colors cursor-pointer ${
                                 input.sunExposure === opt.id
                                   ? 'bg-[#3A4A2E] text-[#F7F5F0] border-[#3A4A2E] font-bold'
-                                  : 'bg-[#EAE5D9] text-[#121413] border-[#B8B2A4] hover:border-[#3A4A2E]'
+                                  : 'bg-[#EAE5D9] text-[#121413] border-[#9E9788] hover:border-[#3A4A2E]'
                               }`}
                             >
                               {opt.label}
@@ -1003,7 +1205,7 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                               className={`w-full text-left px-3.5 py-2.5 rounded-[3px] border text-xs font-mono-spec transition-colors cursor-pointer ${
                                 input.climate === opt.id
                                   ? 'bg-[#3A4A2E] text-[#F7F5F0] border-[#3A4A2E] font-bold'
-                                  : 'bg-[#EAE5D9] text-[#121413] border-[#B8B2A4] hover:border-[#3A4A2E]'
+                                  : 'bg-[#EAE5D9] text-[#121413] border-[#9E9788] hover:border-[#3A4A2E]'
                               }`}
                             >
                               {opt.label}
@@ -1035,7 +1237,7 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                               className={`w-full text-left px-3.5 py-2.5 rounded-[3px] border text-xs font-mono-spec transition-colors cursor-pointer ${
                                 input.shavingFrequency === opt.id
                                   ? 'bg-[#3A4A2E] text-[#F7F5F0] border-[#3A4A2E] font-bold'
-                                  : 'bg-[#EAE5D9] text-[#121413] border-[#B8B2A4] hover:border-[#3A4A2E]'
+                                  : 'bg-[#EAE5D9] text-[#121413] border-[#9E9788] hover:border-[#3A4A2E]'
                               }`}
                             >
                               {opt.label}
@@ -1067,7 +1269,7 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                               className={`w-full text-left px-3.5 py-2.5 rounded-[3px] border text-xs font-mono-spec transition-colors cursor-pointer ${
                                 input.routineAdherence === opt.id
                                   ? 'bg-[#3A4A2E] text-[#F7F5F0] border-[#3A4A2E] font-bold'
-                                  : 'bg-[#EAE5D9] text-[#121413] border-[#B8B2A4] hover:border-[#3A4A2E]'
+                                  : 'bg-[#EAE5D9] text-[#121413] border-[#9E9788] hover:border-[#3A4A2E]'
                               }`}
                             >
                               {opt.label}
@@ -1095,7 +1297,7 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                       <h2 className="text-2xl sm:text-3xl font-serif-editorial text-[#121413]">
                         Attach a baseline photo (optional)
                       </h2>
-                      <p className="text-xs text-[#3F4540] leading-relaxed">
+                      <p className="text-xs text-[#2D332E] leading-relaxed">
                         Optional · Resized locally via browser Canvas for your personal Baseline Summary. No photos are stored on external servers.
                       </p>
                     </div>
@@ -1110,8 +1312,8 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                     />
 
                     {selfiePreviewUrl ? (
-                      <div className="p-5 bg-[#EAE5D9] border border-[#B8B2A4] rounded-[4px] flex flex-col sm:flex-row items-center gap-5">
-                        <div className="w-40 h-40 shrink-0 rounded-[3px] overflow-hidden border border-[#B8B2A4] bg-[#181A19]">
+                      <div className="p-5 bg-[#EAE5D9] border border-[#9E9788] rounded-[4px] flex flex-col sm:flex-row items-center gap-5">
+                        <div className="w-40 h-40 shrink-0 rounded-[3px] overflow-hidden border border-[#9E9788] bg-[#181A19]">
                           <img
                             src={selfiePreviewUrl}
                             alt="Uploaded local reference"
@@ -1123,21 +1325,21 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                             <Check className="w-4 h-4" />
                             <span>Local Reference Ready in Browser Memory</span>
                           </div>
-                          <p className="text-xs text-[#3F4540] leading-relaxed">
+                          <p className="text-xs text-[#2D332E] leading-relaxed">
                             This photo stays solely inside your browser session memory and is never sent to external storage.
                           </p>
                           <div className="flex flex-wrap gap-2">
                             <button
                               type="button"
                               onClick={() => fileInputRef.current?.click()}
-                              className="px-3 py-2 bg-[#F7F5F0] hover:bg-[#E2DCD0] border border-[#B8B2A4] rounded-[3px] text-[11px] font-mono-spec uppercase font-semibold cursor-pointer"
+                              className="px-3 py-2 bg-[#F7F5F0] hover:bg-[#E2DCD0] border border-[#9E9788] rounded-[3px] text-[11px] font-mono-spec uppercase font-semibold cursor-pointer"
                             >
                               Replace Photo
                             </button>
                             <button
                               type="button"
                               onClick={handleRemoveSelfie}
-                              className="px-3 py-2 bg-[#F7F5F0] hover:bg-[#E2DCD0] border border-[#B8B2A4] text-[#8B3A2E] rounded-[3px] text-[11px] font-mono-spec uppercase font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                              className="px-3 py-2 bg-[#F7F5F0] hover:bg-[#E2DCD0] border border-[#9E9788] text-[#8B3A2E] rounded-[3px] text-[11px] font-mono-spec uppercase font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                               <span>Remove</span>
@@ -1147,6 +1349,15 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                       </div>
                     ) : (
                       <div
+                        role="button"
+                        tabIndex={0}
+                        aria-label="Upload optional daylight reference selfie"
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            fileInputRef.current?.click();
+                          }
+                        }}
                         onDragOver={(e) => {
                           e.preventDefault();
                           setIsDraggingFile(true);
@@ -1158,24 +1369,24 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                           handleSelfieFile(e.dataTransfer.files?.[0]);
                         }}
                         onClick={() => fileInputRef.current?.click()}
-                        className={`p-8 border border-dashed rounded-[4px] text-center space-y-3 transition-colors cursor-pointer ${
+                        className={`p-8 border border-dashed rounded-[4px] text-center space-y-3 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A4A2E] ${
                           isDraggingFile
                             ? 'bg-[#E2DCD0] border-[#3A4A2E]'
-                            : 'bg-[#EAE5D9] border-[#B8B2A4] hover:border-[#3A4A2E]'
+                            : 'bg-[#EAE5D9] border-[#9E9788] hover:border-[#3A4A2E]'
                         }`}
                       >
-                        <div className="w-12 h-12 mx-auto rounded-[3px] bg-[#F7F5F0] border border-[#B8B2A4] flex items-center justify-center text-[#3A4A2E]">
+                        <div className="w-12 h-12 mx-auto rounded-[3px] bg-[#F7F5F0] border border-[#9E9788] flex items-center justify-center text-[#3A4A2E]">
                           <Camera className="w-5 h-5" />
                         </div>
                         <div className="space-y-1">
                           <p className="font-serif-editorial text-lg text-[#121413]">
                             Drop a daylight face photo here, or click to select
                           </p>
-                          <p className="text-[11px] font-mono-spec text-[#3F4540]">
+                          <p className="text-[11px] font-mono-spec text-[#2D332E]">
                             Optional · Automatic Canvas compression · 0% server upload
                           </p>
                         </div>
-                        <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[3px] text-[11px] font-mono-spec uppercase font-semibold text-[#121413]">
+                        <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#F7F5F0] border border-[#9E9788] rounded-[3px] text-[11px] font-mono-spec uppercase font-semibold text-[#121413]">
                           <Upload className="w-3.5 h-3.5 text-[#3A4A2E]" />
                           <span>Choose Reference Image</span>
                         </div>
@@ -1190,7 +1401,7 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
               </AnimatePresence>
 
               {/* Step Footer Navigation */}
-              <div className="pt-6 border-t border-[#B8B2A4] flex flex-wrap items-center justify-between gap-3">
+              <div className="pt-6 border-t border-[#9E9788] flex flex-wrap items-center justify-between gap-3">
                 <button
                   type="button"
                   onClick={() => setStep((s) => Math.max(0, s - 1))}
@@ -1220,7 +1431,7 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                     className="btn-liquid-olive px-6 py-3 bg-[#3A4A2E] hover:bg-[#2B3821] disabled:opacity-65 text-[#F7F5F0] rounded-[3px] text-xs font-mono-spec uppercase font-bold tracking-wider flex items-center gap-2 transition-colors cursor-pointer"
                   >
                     <Sparkles className="w-3.5 h-3.5" />
-                    <span>{isAnalyzing ? 'Analyzing Profile...' : 'Generate Skin Analyst Report'}</span>
+                    <span>{isAnalyzing ? 'Analyzing Profile...' : 'Generate Skin Analysis Report'}</span>
                   </button>
                 )}
               </div>

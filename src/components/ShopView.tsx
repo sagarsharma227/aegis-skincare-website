@@ -107,17 +107,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
   }, [selectedCategory, selectedConcern, selectedSkinType, sortBy]);
 
   return (
-    <div className="relative bg-[#EAE5D9] text-[#121413] min-h-screen py-12 lg:py-20 text-left overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 opacity-[0.06] pointer-events-none"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, #121413 1px, transparent 1px), linear-gradient(to bottom, #121413 1px, transparent 1px)',
-          backgroundSize: '40px 40px'
-        }}
-      />
-
+    <div className="relative bg-transparent text-[#121413] min-h-screen py-12 lg:py-20 text-left overflow-hidden">
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
@@ -132,7 +122,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
           <h1 className="text-3xl sm:text-5xl font-serif-editorial font-normal text-[#121413] leading-tight">
             Shop <span className="italic text-[#3A4A2E]">Formulations</span>
           </h1>
-          <p className="text-sm sm:text-base text-[#3F4540] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#2D332E] leading-relaxed">
             Purposeful formulas for the skin concerns that matter. Disclosed active concentrations at skin-friendly pH.
           </p>
         </motion.div>
@@ -152,7 +142,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
           }}
         />
 
-        <div className="bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+        <div className="bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
           <div className="text-xs font-mono-spec">
             <span className="font-semibold text-[#121413] tabular-nums">
               Showing {filteredProducts.length} {filteredProducts.length === 1 ? 'Formulation' : 'Formulations'}
@@ -173,14 +163,14 @@ export const ShopView: React.FC<ShopViewProps> = ({
 
             <div className="flex items-center gap-2 text-xs font-mono-spec shrink-0">
               <ArrowUpDown className="w-3.5 h-3.5 text-[#3A4A2E]" />
-              <label htmlFor="shop-sort-select" className="text-[#3F4540] uppercase text-[11px]">
+              <label htmlFor="shop-sort-select" className="text-[#2D332E] uppercase text-[11px]">
                 SORT:
               </label>
               <select
                 id="shop-sort-select"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
-                className="bg-[#EAE5D9] border border-[#B8B2A4] rounded-[3px] px-2.5 py-1.5 text-xs text-[#121413] focus:outline-hidden focus:border-[#3A4A2E] font-mono-spec cursor-pointer"
+                className="bg-[#EAE5D9] border border-[#9E9788] rounded-[3px] px-2.5 py-1.5 text-xs text-[#121413] focus:outline-hidden focus:border-[#3A4A2E] font-mono-spec cursor-pointer"
               >
                 <option value="featured">Featured Protocol</option>
                 <option value="bestsellers">Best Sellers</option>
@@ -192,8 +182,8 @@ export const ShopView: React.FC<ShopViewProps> = ({
         </div>
 
         {filteredProducts.length === 0 ? (
-          <div className="text-center py-20 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] space-y-4">
-            <p className="text-sm font-mono-spec text-[#3F4540] uppercase font-semibold tracking-wider">
+          <div className="text-center py-20 bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] space-y-4">
+            <p className="text-sm font-mono-spec text-[#2D332E] uppercase font-semibold tracking-wider">
               NOTHING MATCHED YOUR FILTERS
             </p>
             <button
@@ -248,7 +238,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
                     className={`text-[10px] font-mono-spec uppercase px-2.5 py-1 rounded-[3px] border transition-colors flex items-center gap-1 cursor-pointer ${
                       compareIds.includes(product.id)
                         ? 'bg-[#3A4A2E] border-[#3A4A2E] text-[#F7F5F0]'
-                        : 'bg-[#F7F5F0] border-[#B8B2A4] text-[#3F4540] hover:border-[#3A4A2E] hover:text-[#121413]'
+                        : 'bg-[#F7F5F0] border-[#9E9788] text-[#2D332E] hover:border-[#3A4A2E] hover:text-[#121413]'
                     }`}
                   >
                     <Layers className="w-3 h-3" />
@@ -263,9 +253,9 @@ export const ShopView: React.FC<ShopViewProps> = ({
         {compareIds.length > 0 && (
           <aside
             aria-label="Product comparison bar"
-            className="fixed bottom-6 right-6 z-40 bg-[#F7F5F0] text-[#121413] border border-[#B8B2A4] rounded-[4px] p-4 shadow-2xl flex items-center gap-4"
+            className="fixed bottom-24 left-4 right-4 sm:bottom-6 sm:left-20 sm:right-auto sm:max-w-md z-40 bg-[#F7F5F0] text-[#121413] border border-[#9E9788] rounded-[4px] p-3.5 sm:p-4 shadow-2xl flex items-center justify-between gap-4"
           >
-            <div className="space-y-0.5 text-left">
+            <div className="space-y-0.5 text-left min-w-0">
               <span className="text-[9px] font-mono-spec text-[#3A4A2E] uppercase tracking-widest block tabular-nums font-semibold">
                 COMPARE MATRIX ({compareIds.length}/3)
               </span>
@@ -279,7 +269,8 @@ export const ShopView: React.FC<ShopViewProps> = ({
                     <button
                       type="button"
                       onClick={() => toggleCompare(p.id)}
-                      className="text-[#3F4540] hover:text-[#121413] cursor-pointer"
+                      aria-label={`Remove ${p.name} from comparison`}
+                      className="text-[#2D332E] hover:text-[#121413] cursor-pointer"
                     >
                       <X className="w-3 h-3" />
                     </button>
@@ -292,7 +283,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
               id="open-compare-modal-btn"
               type="button"
               onClick={() => setIsCompareOpen(true)}
-              className="btn-liquid-olive py-2 px-4 bg-[#3A4A2E] hover:bg-[#2B3821] text-[#F7F5F0] text-xs font-mono-spec uppercase tracking-wider font-semibold rounded-[3px] transition-colors cursor-pointer whitespace-nowrap"
+              className="btn-liquid-olive py-2 px-4 bg-[#3A4A2E] hover:bg-[#2B3821] text-[#F7F5F0] text-xs font-mono-spec uppercase tracking-wider font-semibold rounded-[3px] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               Compare
             </button>

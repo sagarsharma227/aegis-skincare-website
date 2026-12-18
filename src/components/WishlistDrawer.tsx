@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Product, NavView } from '../types';
 import { PRODUCTS } from '../data/products';
 import { X, Heart, ShoppingBag, Trash2 } from 'lucide-react';
@@ -23,6 +23,15 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
   onSelectProduct,
   setCurrentView
 }) => {
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const savedProducts = wishlistIds
@@ -30,12 +39,21 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
     .filter(Boolean) as Product[];
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden bg-[#121413]/75 backdrop-blur-xs flex justify-end">
-      <div className="bg-[#F7F5F0] border-l border-[#B8B2A4] w-full max-w-md h-full flex flex-col justify-between shadow-2xl relative">
-        <div className="p-6 border-b border-[#B8B2A4] flex items-center justify-between">
+    <div
+      className="fixed inset-0 z-50 overflow-hidden bg-[#121413]/75 backdrop-blur-xs flex justify-end"
+      onClick={onClose}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Saved Formulations"
+        className="bg-[#F7F5F0] border-l border-[#9E9788] w-full max-w-md h-full flex flex-col justify-between shadow-2xl relative"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="p-6 border-b border-[#9E9788] flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Heart className="w-4 h-4 text-[#9E382B] fill-current" />
-            <h2 className="font-serif-editorial text-xl font-medium text-[#121413] tabular-nums">
+            <h2 className="font-serif-editorial text-xl font-medium text-[#0B0D0C] tabular-nums">
               Saved Formulations ({savedProducts.length})
             </h2>
           </div>
@@ -43,7 +61,7 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
             id="wishlist-drawer-close-btn"
             type="button"
             onClick={onClose}
-            className="p-2 rounded-[3px] hover:bg-[#EAE5D9] text-[#121413] border border-transparent hover:border-[#B8B2A4] transition-colors cursor-pointer"
+            className="p-2 rounded-[3px] hover:bg-[#EAE5D9] text-[#0B0D0C] border border-transparent hover:border-[#9E9788] transition-colors cursor-pointer"
             aria-label="Close saved items"
           >
             <X className="w-5 h-5" />
@@ -53,14 +71,14 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
         <div className="flex-1 overflow-y-auto p-6 space-y-4 text-left">
           {savedProducts.length === 0 ? (
             <div className="py-20 text-center space-y-4">
-              <div className="w-12 h-12 rounded-[3px] bg-[#EAE5D9] border border-[#B8B2A4] flex items-center justify-center mx-auto text-[#3F4540]">
+              <div className="w-12 h-12 rounded-[3px] bg-[#EAE5D9] border border-[#9E9788] flex items-center justify-center mx-auto text-[#2D332E]">
                 <Heart className="w-6 h-6" />
               </div>
               <div className="space-y-1">
-                <h3 className="font-serif-editorial text-lg text-[#121413]">
+                <h3 className="font-serif-editorial text-lg text-[#0B0D0C]">
                   You haven't saved any formulas yet
                 </h3>
-                <p className="text-xs text-[#3F4540] max-w-xs mx-auto">
+                <p className="text-xs text-[#2D332E] max-w-xs mx-auto">
                   Click the heart icon on any product to save it to your wishlist for later review.
                 </p>
               </div>
@@ -79,7 +97,7 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
             savedProducts.map((product) => (
               <div
                 key={product.id}
-                className="p-4 bg-[#EAE5D9] border border-[#B8B2A4] rounded-[4px] flex gap-4 items-center justify-between"
+                className="p-4 bg-[#EAE5D9] border border-[#9E9788] rounded-[4px] flex gap-4 items-center justify-between"
               >
                 <div
                   onClick={() => {
@@ -88,7 +106,7 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
                   }}
                   className="cursor-pointer"
                 >
-                  <div className="w-16 h-16 rounded-[3px] overflow-hidden border border-[#B8B2A4]">
+                  <div className="w-16 h-16 rounded-[3px] overflow-hidden border border-[#9E9788]">
                     <ProductPackagingView product={product} size="xs" />
                   </div>
                 </div>
@@ -102,11 +120,11 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
                       onClose();
                       onSelectProduct(product.id);
                     }}
-                    className="cursor-pointer text-xs font-bold text-[#121413] truncate font-serif-editorial hover:text-[#3A4A2E]"
+                    className="cursor-pointer text-xs font-bold text-[#0B0D0C] truncate font-serif-editorial hover:text-[#3A4A2E]"
                   >
                     {product.name}
                   </h4>
-                  <div className="text-xs font-mono-spec font-semibold text-[#121413] tabular-nums">
+                  <div className="text-xs font-mono-spec font-semibold text-[#0B0D0C] tabular-nums">
                     ₹{product.price.toLocaleString('en-IN')}
                   </div>
 
@@ -125,7 +143,8 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
                     <button
                       type="button"
                       onClick={() => onToggleWishlist(product.id)}
-                      className="text-[#3F4540] hover:text-[#9E382B] p-1 cursor-pointer"
+                      className="text-[#2D332E] hover:text-[#9E382B] p-1 cursor-pointer"
+                      aria-label={`Remove ${product.name} from saved items`}
                       title="Remove"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -138,7 +157,7 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
         </div>
 
         {savedProducts.length > 0 && (
-          <div className="p-6 bg-[#EAE5D9] border-t border-[#B8B2A4]">
+          <div className="p-6 bg-[#EAE5D9] border-t border-[#9E9788]">
             <button
               type="button"
               onClick={() => {

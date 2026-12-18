@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { NavView } from '../types';
-import { AegisMonogram } from './AegisMonogram';
+import { getViewPath } from '../utils/seoRoutes';
+import { BrandLogo } from './BrandLogo';
 import { Search, Heart, ShoppingBag, Menu, X } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 
@@ -38,54 +39,77 @@ export const Header: React.FC<HeaderProps> = ({
     prevCountRef.current = cartCount;
   }, [cartCount]);
 
-  const navLinks: { id: NavView; label: string }[] = [
-    { id: 'home', label: 'HOME' },
-    { id: 'shop', label: 'SHOP' },
-    { id: 'routines', label: 'ROUTINES' },
-    { id: 'skin-analyst', label: 'SKIN ANALYST' },
-    { id: 'journal', label: 'JOURNAL' },
-    { id: 'about', label: 'ABOUT' }
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && mobileMenuOpen) {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen]);
+
+  const navLinks: { id: NavView; label: string; href: string }[] = [
+    { id: 'home', label: 'HOME', href: getViewPath('home') },
+    { id: 'shop', label: 'SHOP', href: getViewPath('shop') },
+    { id: 'skin-analysis', label: 'SKIN ANALYSIS', href: getViewPath('skin-analysis') },
+    { id: 'journal', label: 'JOURNAL', href: getViewPath('journal') },
+    { id: 'about', label: 'ABOUT', href: getViewPath('about') }
   ];
 
-  const handleNavClick = (viewId: NavView) => {
+  const isSkinAnalysisActive =
+    currentView === 'skin-analysis' ||
+    currentView === 'skin-analyst' ||
+    currentView === 'routines' ||
+    currentView === 'quiz';
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, viewId: NavView) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
     setCurrentView(viewId);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#F7F5F0]/94 backdrop-blur-xl border-b border-[#B8B2A4] text-[#121413]">
+    <header className="sticky top-0 z-40 bg-[#F7F5F0]/96 backdrop-blur-xl border-b border-[#9E9788] text-[#0B0D0C]">
       {/* Locked 1-row, 3-zone warm-light clinical architectural header */}
-      <div className="max-w-7xl mx-auto h-16 sm:h-[70px] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sm:gap-8">
-        {/* Zone 1: Single-line Brand Wordmark */}
-        <button
+      <div className="max-w-7xl mx-auto h-16 sm:h-[72px] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 sm:gap-8">
+        {/* Zone 1: Unified Brand Wordmark Centered Vertically */}
+        <a
           id="header-brand-logo"
-          type="button"
-          onClick={() => {
-            setCurrentView('home');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
-          className="cursor-pointer flex items-center group select-none whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A4A2E] rounded-[3px]"
-          aria-label="AEGIS MEN Home"
+          href="/"
+          onClick={(e) => handleNavClick(e, 'home')}
+          className="cursor-pointer inline-flex items-center self-center select-none whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9CAF88] rounded-[3px] transition-opacity duration-200 hover:opacity-85"
+          aria-label="AEGIS MEN"
         >
-          <AegisMonogram size={34} strokeWidth={1.5} showWordmark={true} color="#0B0D0C" accentColor="#0B0D0C" className="text-[#0B0D0C] transition-opacity hover:opacity-85" />
-        </button>
+          <BrandLogo
+            variant="dark"
+            size={34}
+            strokeWidth={1.9}
+            showWordmark={true}
+          />
+        </a>
 
         {/* Zone 2: Concise Single-Line Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-5 xl:gap-6 text-[11px] font-medium tracking-[0.12em]">
+        <nav
+          aria-label="Primary Navigation"
+          className="hidden lg:flex items-center gap-6 xl:gap-8 text-[11px] font-medium tracking-[0.12em]"
+        >
           {navLinks.map((link) => {
             const isActive =
               currentView === link.id ||
-              (link.id === 'skin-analyst' && currentView === 'quiz');
+              (link.id === 'skin-analysis' && isSkinAnalysisActive);
             return (
-              <button
+              <a
                 key={link.label}
                 id={`nav-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
-                type="button"
-                onClick={() => handleNavClick(link.id)}
-                className={`py-1.5 transition-colors relative cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A4A2E] rounded-[2px] ${
+                href={link.href}
+                onClick={(e) => handleNavClick(e, link.id)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`py-1.5 transition-colors relative cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3821] rounded-[2px] ${
                   isActive
-                    ? 'text-[#121413] font-bold'
-                    : 'text-[#3F4540] hover:text-[#121413]'
+                    ? 'text-[#0B0D0C] font-bold'
+                    : 'text-[#232724] hover:text-[#0B0D0C]'
                 }`}
               >
                 {link.label}
@@ -93,10 +117,10 @@ export const Header: React.FC<HeaderProps> = ({
                   <motion.span
                     layoutId="activeNavIndicator"
                     transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                    className="absolute bottom-0 left-0 w-full h-[2px] bg-[#3A4A2E]"
+                    className="absolute bottom-0 left-0 w-full h-[2px] bg-[#2B3821]"
                   />
                 )}
-              </button>
+              </a>
             );
           })}
         </nav>
@@ -107,7 +131,7 @@ export const Header: React.FC<HeaderProps> = ({
             id="header-search-btn"
             type="button"
             onClick={onOpenSearch}
-            className="p-2 transition-colors rounded-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A4A2E] cursor-pointer text-[#3F4540] hover:text-[#121413] hover:bg-[#EAE5D9]"
+            className="p-2 transition-colors rounded-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3821] cursor-pointer text-[#232724] hover:text-[#0B0D0C] hover:bg-[#EAE5D9]"
             aria-label="Search Formulations"
             title="Search"
           >
@@ -118,7 +142,7 @@ export const Header: React.FC<HeaderProps> = ({
             id="header-wishlist-btn"
             type="button"
             onClick={onOpenWishlist}
-            className="relative p-2 transition-colors rounded-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A4A2E] cursor-pointer text-[#3F4540] hover:text-[#121413] hover:bg-[#EAE5D9]"
+            className="relative p-2 transition-colors rounded-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3821] cursor-pointer text-[#232724] hover:text-[#0B0D0C] hover:bg-[#EAE5D9]"
             aria-label="Saved Products"
             title="Wishlist"
           >
@@ -144,7 +168,7 @@ export const Header: React.FC<HeaderProps> = ({
                 : { scale: 1 }
             }
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="btn-liquid-olive relative flex items-center gap-2 px-3.5 py-2 text-[11px] font-mono-spec tracking-wider cursor-pointer select-none whitespace-nowrap shrink-0 tabular-nums rounded-[3px] bg-[#3A4A2E] text-[#F7F5F0] border border-[#3A4A2E]"
+            className="btn-liquid-olive relative flex items-center gap-2 px-3.5 py-2 text-[11px] font-mono-spec tracking-wider cursor-pointer select-none whitespace-nowrap shrink-0 tabular-nums rounded-[3px] bg-[#3A4A2E] text-[#F7F5F0] border border-[#2B3821]"
             aria-label="Shopping Bag"
           >
             <ShoppingBag className="w-3.5 h-3.5" />
@@ -169,8 +193,10 @@ export const Header: React.FC<HeaderProps> = ({
             id="header-mobile-toggle"
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 rounded-[3px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A4A2E] cursor-pointer text-[#121413] hover:bg-[#EAE5D9]"
-            aria-label="Toggle navigation menu"
+            className="lg:hidden p-2 rounded-[3px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B3821] cursor-pointer text-[#0B0D0C] hover:bg-[#EAE5D9]"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav-drawer"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -181,30 +207,34 @@ export const Header: React.FC<HeaderProps> = ({
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
+            id="mobile-nav-drawer"
             initial={prefersReducedMotion ? false : { opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={prefersReducedMotion ? undefined : { opacity: 0, height: 0 }}
-            className="lg:hidden border-t border-[#B8B2A4] bg-[#F7F5F0] text-[#121413] px-6 py-5 overflow-hidden shadow-lg"
+            className="lg:hidden border-t border-[#9E9788] bg-[#F7F5F0] text-[#0B0D0C] px-6 py-5 overflow-hidden shadow-lg"
           >
-            <nav className="flex flex-col space-y-2 text-xs tracking-widest font-mono-spec">
-              {navLinks.map((link) => (
-                <button
-                  key={link.label}
-                  type="button"
-                  onClick={() => {
-                    handleNavClick(link.id);
-                    setMobileMenuOpen(false);
-                  }}
-                  className={`text-left py-2.5 border-b border-[#B8B2A4] cursor-pointer whitespace-nowrap ${
-                    currentView === link.id ||
-                    (link.id === 'skin-analyst' && currentView === 'quiz')
-                      ? 'text-[#3A4A2E] font-bold'
-                      : 'text-[#121413]'
-                  }`}
-                >
-                  {link.label}
-                </button>
-              ))}
+            <nav aria-label="Mobile Navigation" className="flex flex-col space-y-2 text-xs tracking-widest font-mono-spec">
+              {navLinks.map((link) => {
+                const isActive =
+                  currentView === link.id ||
+                  (link.id === 'skin-analysis' && isSkinAnalysisActive);
+                return (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    onClick={(e) => {
+                      handleNavClick(e, link.id);
+                      setMobileMenuOpen(false);
+                    }}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`text-left py-2.5 border-b border-[#9E9788] cursor-pointer whitespace-nowrap block ${
+                      isActive ? 'text-[#2B3821] font-bold' : 'text-[#0B0D0C]'
+                    }`}
+                  >
+                    {link.label}
+                  </a>
+                );
+              })}
             </nav>
           </motion.div>
         )}

@@ -8,19 +8,19 @@
   --color-cream: #EAE5D9;
   --color-cream-canvas: #EAE5D9;
   --color-cream-surface: #F7F5F0;
-  --color-cream-border: #B8B2A4;
+  --color-cream-border: #A39C8D;
   --color-cream-container: #E2DCD0;
 
   --color-charcoal: #121413;
   --color-charcoal-surface: #181A19;
   --color-charcoal-border: #3E453D;
-  --color-charcoal-muted: #3F4540;
+  --color-charcoal-muted: #2D332E;
 
-  --color-clay: #8B715E;
+  --color-clay: #7A614F;
   --color-sage: #9CAF88;
   --color-sage-soft: #9CAF88;
   --color-bluegrey: #525F76;
-  --color-bluegrey-muted: #6E7C94;
+  --color-bluegrey-muted: #525F76;
 
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-serif: 'Playfair Display', Georgia, serif;
@@ -37,15 +37,15 @@
     --color-bg-primary: #EAE5D9;       /* Warm Stone-Ivory Canvas */
     --color-bg-secondary: #E2DCD0;     /* Recessed Stone Surface */
     --color-surface: #F7F5F0;          /* Crisp Elevated Mineral Card */
-    --color-text-primary: #121413;     /* Obsidian-Charcoal Ink */
-    --color-text-muted: #3F4540;       /* High-Contrast Muted Slate */
+    --color-text-primary: #0B0D0C;     /* Obsidian-Charcoal Ink */
+    --color-text-muted: #2D332E;       /* High-Contrast Muted Slate */
     --color-accent-olive: #3A4A2E;     /* Deep Forest Olive Primary */
     --color-accent-olive-hover: #2B3821;
-    --color-accent-clay: #8B715E;
-    --color-accent-mineral: #7A8B74;
+    --color-accent-clay: #7A614F;
+    --color-accent-mineral: #667760;
     --color-accent-sage: #9CAF88;      /* Soft Sage Green Accent */
     --color-accent-bluegrey: #525F76;  /* Muted Blue-Grey Secondary Accent */
-    --color-border: #B8B2A4;           /* Sharp 1px Architectural Hairline Border */
+    --color-border: #A39C8D;           /* Sharp 1px Architectural Hairline Border */
     --color-dark-section: #181A19;     /* Dark Basalt Stage / Footer */
     --color-dark-surface: #202321;     /* Dark Basalt Elevated Card */
     --color-dark-border: #3E453D;      /* Dark Hairline Border */
@@ -121,11 +121,31 @@
 }
 
 .text-clay {
-  color: #8B715E;
+  color: #7A614F;
 }
 
 .border-stone-custom {
-  border-color: #B8B2A4;
+  border-color: #A39C8D;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+  will-change: transform;
+}
+
+.border-stone-custom:hover {
+  transform: translate3d(0, -3px, 0);
+  box-shadow: 0 18px 36px -18px rgba(11, 13, 12, 0.3);
+  border-color: #3A4A2E;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border-stone-custom {
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+    will-change: auto;
+  }
+  .border-stone-custom:hover {
+    transform: none;
+  }
 }
 
 /* Liquid-Fill Forest-Olive Button Kinetics */
@@ -167,7 +187,7 @@
 
 .kinetic-card-trace:hover {
   border-color: #3A4A2E;
-  box-shadow: 0 18px 38px -22px rgba(18, 20, 19, 0.28);
+  box-shadow: 0 20px 40px -20px rgba(11, 13, 12, 0.32);
 }
 
 .btn-primary-olive {
@@ -181,13 +201,13 @@
 
 .btn-secondary-stone {
   background-color: transparent;
-  border: 1px solid #B8B2A4;
-  color: #121413;
+  border: 1px solid #9E9788;
+  color: #0B0D0C;
   transition: all 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .btn-secondary-stone:hover {
-  background-color: rgba(226, 220, 208, 0.65);
-  border-color: #121413;
+  background-color: rgba(226, 220, 208, 0.78);
+  border-color: #0B0D0C;
 }
 
 /* Synchronized GPU-composited glass sheen sweep for Hero product cards */

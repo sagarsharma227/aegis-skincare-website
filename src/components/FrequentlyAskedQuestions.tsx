@@ -174,7 +174,7 @@ export const FrequentlyAskedQuestions: React.FC<FrequentlyAskedQuestionsProps> =
   return (
     <section
       id="aegis-home-faq"
-      className="py-20 lg:py-24 border-b border-[#B8B2A4] bg-transparent text-left relative overflow-hidden"
+      className="py-20 lg:py-24 border-b border-[#9E9788] bg-transparent text-left relative overflow-hidden"
     >
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
@@ -193,7 +193,7 @@ export const FrequentlyAskedQuestions: React.FC<FrequentlyAskedQuestionsProps> =
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif-editorial font-normal text-[#121413] leading-[1.15] tracking-tight">
               FAQ
             </h2>
-            <p className="text-sm sm:text-base text-[#3F4540] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#2D332E] leading-relaxed">
               Straightforward, grounded clarifications on active ingredient percentages, layering order, and daily shave care.
             </p>
           </div>
@@ -204,7 +204,7 @@ export const FrequentlyAskedQuestions: React.FC<FrequentlyAskedQuestionsProps> =
                 id="faq-action-journal"
                 type="button"
                 onClick={() => setCurrentView('journal')}
-                className="px-4 py-2.5 bg-[#F7F5F0] hover:bg-[#E2DCD0] border border-[#B8B2A4] hover:border-[#3A4A2E] rounded-[3px] text-[#121413] font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
+                className="px-4 py-2.5 bg-[#F7F5F0] hover:bg-[#E2DCD0] border border-[#9E9788] hover:border-[#3A4A2E] rounded-[3px] text-[#121413] font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
               >
                 <BookOpen className="w-3.5 h-3.5 text-[#3A4A2E]" />
                 <span>Read The Journal</span>
@@ -214,17 +214,17 @@ export const FrequentlyAskedQuestions: React.FC<FrequentlyAskedQuestionsProps> =
               <button
                 id="faq-action-quiz"
                 type="button"
-                onClick={() => setCurrentView('skin-analyst')}
+                onClick={() => setCurrentView('skin-analysis')}
                 className="btn-liquid-olive px-4 py-2.5 bg-[#3A4A2E] hover:bg-[#2B3821] text-[#F7F5F0] rounded-[3px] font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
               >
                 <Sparkles className="w-3.5 h-3.5 text-[#F7F5F0]" />
-                <span>Skin Analyst</span>
+                <span>Skin Analysis</span>
               </button>
             )}
           </div>
         </motion.div>
 
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#B8B2A4]">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#9E9788]">
           <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none">
             {categories.map((cat) => (
               <button
@@ -235,7 +235,7 @@ export const FrequentlyAskedQuestions: React.FC<FrequentlyAskedQuestionsProps> =
                 className={`px-3.5 py-1.5 rounded-[3px] text-xs font-mono-spec uppercase tracking-wider transition-colors whitespace-nowrap cursor-pointer border ${
                   selectedCategory === cat.id
                     ? 'bg-[#3A4A2E] text-[#F7F5F0] font-semibold border-[#3A4A2E]'
-                    : 'bg-[#F7F5F0] hover:bg-[#E2DCD0] text-[#3F4540] hover:text-[#121413] border-[#B8B2A4]'
+                    : 'bg-[#F7F5F0] hover:bg-[#E2DCD0] text-[#2D332E] hover:text-[#121413] border-[#9E9788]'
                 }`}
               >
                 {cat.label}
@@ -251,7 +251,7 @@ export const FrequentlyAskedQuestions: React.FC<FrequentlyAskedQuestionsProps> =
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search active, routine, or step..."
-              className="w-full pl-9 pr-3 py-2 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[3px] text-xs text-[#121413] placeholder-[#3F4540]/70 focus:outline-none focus:border-[#3A4A2E] transition-colors font-mono-spec"
+              className="w-full pl-9 pr-3 py-2 bg-[#F7F5F0] border border-[#9E9788] rounded-[3px] text-xs text-[#121413] placeholder-[#383E39] focus:outline-none focus:border-[#3A4A2E] transition-colors font-mono-spec"
             />
             {searchQuery && (
               <button
@@ -267,7 +267,7 @@ export const FrequentlyAskedQuestions: React.FC<FrequentlyAskedQuestionsProps> =
 
         <div className="space-y-4">
           {filteredFaqs.length === 0 ? (
-            <div className="py-12 px-6 text-center border border-dashed border-[#B8B2A4] rounded-[4px] bg-[#F7F5F0] space-y-3">
+            <div className="py-12 px-6 text-center border border-dashed border-[#9E9788] rounded-[4px] bg-[#F7F5F0] space-y-3">
               <HelpCircle className="w-8 h-8 text-[#3A4A2E] mx-auto opacity-80" />
               <p className="text-sm font-serif-editorial text-[#121413]">
                 No matching inquiries found for "{searchQuery}".
@@ -302,7 +302,7 @@ export const FrequentlyAskedQuestions: React.FC<FrequentlyAskedQuestionsProps> =
                   className={`border transition-colors duration-200 rounded-[4px] overflow-hidden ${
                     isOpen
                       ? 'border-[#3A4A2E] bg-[#F7F5F0] shadow-[0_14px_30px_-20px_rgba(18,20,19,0.22)]'
-                      : 'border-[#B8B2A4] bg-[#F7F5F0] hover:border-[#3A4A2E]'
+                      : 'border-[#9E9788] bg-[#F7F5F0] hover:border-[#3A4A2E]'
                   }`}
                 >
                   <button
@@ -312,30 +312,30 @@ export const FrequentlyAskedQuestions: React.FC<FrequentlyAskedQuestionsProps> =
                     aria-expanded={isOpen}
                     className="w-full px-5 sm:px-6 py-5 flex items-start justify-between gap-4 text-left cursor-pointer"
                   >
-                    <div className="space-y-1.5 flex-1 pr-2">
-                      <div className="flex items-center gap-2 text-[10px] font-mono-spec uppercase text-[#3A4A2E] font-semibold tracking-wider">
+                    <span className="space-y-1.5 flex-1 pr-2 block">
+                      <span className="flex items-center gap-2 text-[10px] font-mono-spec uppercase text-[#3A4A2E] font-semibold tracking-wider">
                         <span>{faq.categoryLabel}</span>
-                        <span className="text-[#B8B2A4]">·</span>
-                        <span className="text-[#3F4540] tabular-nums">Q{String(index + 1).padStart(2, '0')}</span>
-                      </div>
-                      <h3 className="text-base sm:text-lg font-serif-editorial text-[#121413] font-normal leading-snug">
+                        <span className="text-[#8E8879]">·</span>
+                        <span className="text-[#2D332E] tabular-nums">Q{String(index + 1).padStart(2, '0')}</span>
+                      </span>
+                      <span className="block text-base sm:text-lg font-serif-editorial text-[#121413] font-normal leading-snug">
                         {faq.question}
-                      </h3>
+                      </span>
                       {!isOpen && (
-                        <p className="text-xs text-[#3F4540] pt-0.5 leading-relaxed">
+                        <span className="block text-xs text-[#2D332E] pt-0.5 leading-relaxed">
                           {faq.shortAnswer}
-                        </p>
+                        </span>
                       )}
-                    </div>
-                    <div
-                      className={`p-1.5 rounded-[3px] transition-transform duration-200 mt-1 shrink-0 border ${
+                    </span>
+                    <span
+                      className={`p-1.5 rounded-[3px] transition-transform duration-200 mt-1 shrink-0 border inline-flex items-center justify-center ${
                         isOpen
                           ? 'rotate-180 bg-[#3A4A2E] border-[#3A4A2E] text-[#F7F5F0]'
-                          : 'bg-[#EAE5D9] border-[#B8B2A4] text-[#121413]'
+                          : 'bg-[#EAE5D9] border-[#9E9788] text-[#121413]'
                       }`}
                     >
                       <ChevronDown className="w-4 h-4" />
-                    </div>
+                    </span>
                   </button>
 
                   <AnimatePresence initial={false}>
@@ -348,21 +348,21 @@ export const FrequentlyAskedQuestions: React.FC<FrequentlyAskedQuestionsProps> =
                         transition={{ duration: prefersReducedMotion ? 0 : 0.24, ease: EDITORIAL_EASE }}
                         className="overflow-hidden"
                       >
-                        <div className="px-5 sm:px-6 pb-6 pt-3 border-t border-[#B8B2A4] space-y-4">
-                          <div className="p-3.5 bg-[#EAE5D9] border border-[#B8B2A4] rounded-[3px] text-xs text-[#121413] font-normal leading-relaxed">
+                        <div className="px-5 sm:px-6 pb-6 pt-3 border-t border-[#9E9788] space-y-4">
+                          <div className="p-3.5 bg-[#EAE5D9] border border-[#9E9788] rounded-[3px] text-xs text-[#121413] font-normal leading-relaxed">
                             <strong className="font-mono-spec uppercase text-[10px] text-[#3A4A2E] block mb-1 tracking-wider">
                               Key Takeaway
                             </strong>
                             {faq.shortAnswer}
                           </div>
 
-                          <div className="space-y-3 text-xs sm:text-sm text-[#3F4540] leading-relaxed">
+                          <div className="space-y-3 text-xs sm:text-sm text-[#2D332E] leading-relaxed">
                             {faq.detailedAnswer.map((para, pIdx) => (
                               <p key={pIdx}>{para}</p>
                             ))}
                           </div>
 
-                          <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[#B8B2A4] text-xs font-mono-spec">
+                          <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[#9E9788] text-xs font-mono-spec">
                             {faq.protocolTip && (
                               <div className="text-[#3A4A2E] flex items-start gap-1.5">
                                 <ShieldCheck className="w-3.5 h-3.5 shrink-0 mt-0.5" />
@@ -373,7 +373,7 @@ export const FrequentlyAskedQuestions: React.FC<FrequentlyAskedQuestionsProps> =
                             )}
 
                             {faq.keyActives && faq.keyActives.length > 0 && (
-                              <div className="flex flex-wrap items-center gap-2 shrink-0 text-[10px] text-[#3F4540]">
+                              <div className="flex flex-wrap items-center gap-2 shrink-0 text-[10px] text-[#2D332E]">
                                 <span className="text-[#3A4A2E] uppercase font-semibold">Actives:</span>
                                 <span>{faq.keyActives.join(' · ')}</span>
                               </div>

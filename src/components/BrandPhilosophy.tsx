@@ -35,7 +35,7 @@ export const BrandPhilosophy: React.FC = () => {
   ];
 
   return (
-    <section className="relative bg-transparent text-[#121413] py-16 sm:py-20 border-b border-[#B8B2A4] overflow-hidden">
+    <section className="relative bg-transparent text-[#121413] py-16 sm:py-20 border-b border-[#9E9788] overflow-hidden">
 
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
@@ -67,13 +67,13 @@ export const BrandPhilosophy: React.FC = () => {
                   delay: prefersReducedMotion ? 0 : 0.04 * idx
                 }}
                 whileHover={prefersReducedMotion ? undefined : { y: -4 }}
-                className="kinetic-card-trace space-y-4 p-5 rounded-[4px] bg-[#F7F5F0] border border-[#B8B2A4] hover:border-[#3A4A2E] transition-colors shadow-[0_10px_28px_-22px_rgba(18,20,19,0.18)]"
+                className="kinetic-card-trace space-y-4 p-5 rounded-[4px] bg-[#F7F5F0] border border-[#9E9788] hover:border-[#3A4A2E] transition-colors shadow-[0_10px_28px_-22px_rgba(18,20,19,0.18)]"
               >
                 <Icon className="w-5 h-5 text-[#3A4A2E]" strokeWidth={1.6} />
                 <h3 className="font-mono-spec text-xs tracking-widest text-[#121413] uppercase font-semibold">
                   {pillar.title}
                 </h3>
-                <p className="font-sans text-xs text-[#3F4540] leading-relaxed">
+                <p className="font-sans text-xs text-[#2D332E] leading-relaxed">
                   {pillar.copy}
                 </p>
               </motion.div>

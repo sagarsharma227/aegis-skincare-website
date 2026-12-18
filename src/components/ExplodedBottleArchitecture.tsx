@@ -473,7 +473,7 @@ export const ExplodedBottleArchitecture: React.FC<ExplodedBottleArchitectureProp
                   </div>
                   <div className="w-full px-3">
                     <div className="h-px w-full bg-[#3E453D]" />
-                    <span className="block text-center text-[7.5px] font-mono-spec text-[#D3C9B8]/70 pt-1.5 tracking-widest">
+                    <span className="block text-center text-[7.5px] font-mono-spec text-[#D3C9B8] pt-1.5 tracking-widest">
                       04 · BASALT VESSEL
                     </span>
                   </div>
@@ -552,14 +552,14 @@ export const ExplodedBottleArchitecture: React.FC<ExplodedBottleArchitectureProp
                           : 'bg-[#1A1C1B] border-[#3E453D] hover:border-[#8C9B86]/50'
                       }`}
                     >
-                      <div className="flex items-center justify-between gap-2 text-[10px] font-mono-spec uppercase tracking-wider">
-                        <span className="text-[#8C9B86] font-semibold tabular-nums">
+                      <span className="flex items-center justify-between gap-2 text-[10px] font-mono-spec uppercase tracking-wider">
+                        <span className="text-[#A7B69F] font-semibold tabular-nums">
                           {layer.index} / {layer.telemetryBadge}
                         </span>
-                      </div>
-                      <p className="text-sm font-serif-editorial text-[#ECEAE4] mt-1">
+                      </span>
+                      <span className="block text-sm font-serif-editorial text-[#ECEAE4] mt-1">
                         {layer.componentName}
-                      </p>
+                      </span>
                     </button>
                   );
                 })}
@@ -569,13 +569,13 @@ export const ExplodedBottleArchitecture: React.FC<ExplodedBottleArchitectureProp
             {/* Active Layer Clinical Specification Readout */}
             <div className="bg-[#222523] border border-[#3E453D] rounded-[4px] p-5 sm:p-6 space-y-4">
               <div className="space-y-1">
-                <span className="text-[10px] font-mono-spec uppercase tracking-[0.2em] text-[#8C9B86] block">
+                <span className="text-[10px] font-mono-spec uppercase tracking-[0.2em] text-[#A7B69F] block">
                   SELECTED LAYER // {selectedSpec.index}
                 </span>
                 <h3 className="text-xl font-serif-editorial text-[#ECEAE4]">
                   {selectedSpec.componentName}
                 </h3>
-                <p className="text-[11px] font-mono-spec text-[#D3C9B8]/80">
+                <p className="text-[11px] font-mono-spec text-[#D3C9B8]">
                   {selectedSpec.materialSpec}
                 </p>
               </div>

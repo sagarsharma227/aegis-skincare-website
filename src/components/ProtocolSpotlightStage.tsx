@@ -135,7 +135,7 @@ export const ProtocolSpotlightStage: React.FC<ProtocolSpotlightStageProps> = ({
       ref={stageRef}
       id={cfg.id}
       aria-label={`${cfg.stepCode} Protocol Spotlight`}
-      className="relative bg-transparent text-[#121413] py-16 lg:py-24 border-b border-[#B8B2A4] overflow-hidden text-left"
+      className="relative bg-transparent text-[#121413] py-16 lg:py-24 border-b border-[#9E9788] overflow-hidden text-left"
     >
 
       {/* Synchronized Botanical Radial Aura Behind Bottle */}
@@ -157,7 +157,7 @@ export const ProtocolSpotlightStage: React.FC<ProtocolSpotlightStageProps> = ({
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Step-by-Step Protocol Progression Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#B8B2A4]">
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#9E9788]">
           <div className="flex items-center gap-3 sm:gap-5 text-[10.5px] font-mono-spec uppercase tracking-[0.18em]">
             {STEPS_BAR.map((item, idx) => {
               const isCurrent = idx === cfg.stepIndex;
@@ -173,7 +173,7 @@ export const ProtocolSpotlightStage: React.FC<ProtocolSpotlightStageProps> = ({
                     className={`transition-colors cursor-pointer whitespace-nowrap ${
                       isCurrent
                         ? 'text-[#3A4A2E] font-bold underline underline-offset-4 decoration-[#3A4A2E]'
-                        : 'text-[#3F4540] hover:text-[#121413]'
+                        : 'text-[#2D332E] hover:text-[#121413]'
                     }`}
                   >
                     {item.label}
@@ -188,7 +188,7 @@ export const ProtocolSpotlightStage: React.FC<ProtocolSpotlightStageProps> = ({
             })}
           </div>
 
-          <span className="text-[10.5px] font-mono-spec text-[#3F4540] uppercase tracking-wider tabular-nums font-medium">
+          <span className="text-[10.5px] font-mono-spec text-[#2D332E] uppercase tracking-wider tabular-nums font-medium">
             AEGIS CLEAR ROUTINE · STAGE 0{cfg.stepIndex + 1} / 03
           </span>
         </div>
@@ -207,12 +207,12 @@ export const ProtocolSpotlightStage: React.FC<ProtocolSpotlightStageProps> = ({
               <h2 className="font-serif-editorial text-3xl sm:text-4xl lg:text-[2.65rem] text-[#121413] font-normal leading-[1.1] tracking-tight text-balance">
                 {cfg.headline}
               </h2>
-              <p className="text-xs font-mono-spec uppercase tracking-wider text-[#3F4540] font-medium">
+              <p className="text-xs font-mono-spec uppercase tracking-wider text-[#2D332E] font-medium">
                 {cfg.tagline}
               </p>
             </div>
 
-            <p className="text-sm sm:text-[15px] text-[#3F4540] leading-relaxed max-w-xl">
+            <p className="text-sm sm:text-[15px] text-[#2D332E] leading-relaxed max-w-xl">
               {cfg.clinicalSummary}
             </p>
 
@@ -221,13 +221,13 @@ export const ProtocolSpotlightStage: React.FC<ProtocolSpotlightStageProps> = ({
               {cfg.callouts.map((c) => (
                 <div
                   key={c.label}
-                  className="flex items-center gap-3 pb-2.5 border-b border-[#B8B2A4]"
+                  className="flex items-center gap-3 pb-2.5 border-b border-[#9E9788]"
                 >
                   <span className="w-6 h-px bg-[#3A4A2E] shrink-0" aria-hidden="true" />
                   <span className="text-[11px] font-mono-spec font-semibold text-[#121413] tracking-wider whitespace-nowrap">
                     {c.label}
                   </span>
-                  <span className="text-xs text-[#3F4540] truncate">{c.spec}</span>
+                  <span className="text-xs text-[#2D332E] truncate">{c.spec}</span>
                 </div>
               ))}
             </div>
@@ -258,7 +258,7 @@ export const ProtocolSpotlightStage: React.FC<ProtocolSpotlightStageProps> = ({
               <button
                 type="button"
                 onClick={() => onSelectProduct(product.id)}
-                className="px-4 py-3 rounded-[3px] border border-[#B8B2A4] bg-[#F7F5F0] hover:border-[#121413] text-[#121413] text-xs font-mono-spec uppercase tracking-[0.14em] font-semibold transition-colors inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                className="px-4 py-3 rounded-[3px] border border-[#9E9788] bg-[#F7F5F0] hover:border-[#121413] text-[#121413] text-xs font-mono-spec uppercase tracking-[0.14em] font-semibold transition-colors inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
               >
                 <span>Formula Breakdown</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -278,8 +278,8 @@ export const ProtocolSpotlightStage: React.FC<ProtocolSpotlightStageProps> = ({
                 className="mb-3 flex items-center gap-2.5 text-[10px] font-mono-spec text-[#3A4A2E] uppercase tracking-[0.18em] font-semibold"
               >
                 <span>{product.phLevel || 'pH Balanced'}</span>
-                <span className="h-px flex-1 bg-[#B8B2A4]" />
-                <span className="text-[#3F4540] tabular-nums">{product.volume}</span>
+                <span className="h-px flex-1 bg-[#9E9788]" />
+                <span className="text-[#2D332E] tabular-nums">{product.volume}</span>
               </motion.div>
 
               <motion.button
@@ -296,7 +296,7 @@ export const ProtocolSpotlightStage: React.FC<ProtocolSpotlightStageProps> = ({
                         scale: bottleScale
                       }
                 }
-                className="kinetic-card-trace group relative block w-full [isolation:isolate] aspect-[4/3.6] rounded-[4px] overflow-hidden border border-[#B8B2A4] hover:border-[#3A4A2E] bg-[#181A19] shadow-[0_28px_60px_-24px_rgba(18,20,19,0.34)] cursor-pointer text-left"
+                className="kinetic-card-trace group relative block w-full [isolation:isolate] aspect-[4/3.6] rounded-[4px] overflow-hidden border border-[#9E9788] hover:border-[#3A4A2E] bg-[#181A19] shadow-[0_28px_60px_-24px_rgba(18,20,19,0.34)] cursor-pointer text-left"
               >
                 <AegisImage
                   src={image}
@@ -307,29 +307,29 @@ export const ProtocolSpotlightStage: React.FC<ProtocolSpotlightStageProps> = ({
                 />
 
                 {!prefersReducedMotion && (
-                  <motion.div
+                  <motion.span
                     aria-hidden="true"
                     initial={{ x: '-130%' }}
                     whileInView={{ x: ['-130%', '220%'] }}
                     viewport={{ once: false, amount: 0.35 }}
                     transition={{ duration: 1.6, ease: 'easeInOut' }}
-                    className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/2 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/30 to-transparent"
+                    className="pointer-events-none block absolute inset-y-0 -left-1/3 w-1/2 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/30 to-transparent"
                   />
                 )}
 
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#121413]/90 via-[#121413]/45 to-transparent flex items-end justify-between text-[#F7F5F0]">
-                  <div>
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 pt-10 p-4 bg-gradient-to-t from-[#0B0D0C]/95 via-[#0B0D0C]/75 to-transparent flex items-end justify-between text-[#F7F5F0] drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
+                  <span className="block">
                     <span className="block font-serif-editorial text-lg leading-tight">
                       {product.name}
                     </span>
                     <span className="block text-[10px] font-mono-spec text-[#D6D1C6] uppercase tracking-wider">
                       {product.formulaSpec.split('+').slice(0, 2).join('+')}
                     </span>
-                  </div>
+                  </span>
                   <span className="text-xs font-mono-spec font-semibold tabular-nums">
                     ₹{product.price.toLocaleString('en-IN')}
                   </span>
-                </div>
+                </span>
               </motion.button>
             </div>
           </div>

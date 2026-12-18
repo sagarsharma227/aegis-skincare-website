@@ -2,6 +2,7 @@ import express from "express";
 import path from "path";
 import dotenv from "dotenv";
 import { GoogleGenAI } from "@google/genai";
+import { findProductByIdentifier, getProductPath, SITE_ORIGIN } from "./src/utils/seoRoutes";
 
 dotenv.config();
 
@@ -123,6 +124,8 @@ function getOrderedModels(): ChatModelName[] {
 // AI Skincare Chatbot API endpoint (supports SSE streaming when stream: true)
 app.post("/api/chat", async (req, res) => {
   const wantsStream = Boolean(req.body?.stream);
+  const requestStart = Date.now();
+  const MAX_UPSTREAM_BUDGET_MS = 2600;
 
   try {
     const { message, history, skinContext } = req.body;
@@ -148,24 +151,31 @@ app.post("/api/chat", async (req, res) => {
 
     const safeSkinContext =
       typeof skinContext === "string" && skinContext.trim()
-        ? `\n\nUSER SAVED SKIN LOGBOOK CONTEXT (reference naturally ONLY if relevant to their question; never mention internal JSON keys):\n${skinContext.trim().slice(0, 600)}`
+        ? `\n\nUSER SAVED SKIN LOGBOOK CONTEXT (reference naturally ONLY if directly helpful):\n${skinContext.trim().slice(0, 600)}`
+        : "";
+
+    const recentAssistantReplies = Array.isArray(history)
+      ? history
+          .filter((h) => h?.sender === "assistant" && typeof h?.text === "string")
+          .slice(-2)
+          .map((h) => h.text.slice(0, 90))
+      : [];
+
+    const antiRepeatNote =
+      recentAssistantReplies.length > 0
+        ? `\nANTI-REPETITION RULE: Vary your opening sentence, tone, and bullet structure from previous replies (do NOT start the same way as: ${JSON.stringify(recentAssistantReplies)}).`
         : "";
 
     const systemInstruction = `You are the AEGIS MEN Chief Derma-Consultant, developed under Chief Formulation Scientist Sagar from Delhi.
-Act as a sharp, consultative dermatology & men's grooming advisor — NOT a product salesperson.
+Act as a sharp, practical dermatology & men's grooming advisor — NOT a pushy product salesperson.
 
-HOW TO RESPOND TO ANY SKIN OR GROOMING ISSUE:
-1. **Root-Cause Diagnosis First**: Explain the likely physiological or mechanical cause behind their symptoms (e.g., compromised acid mantle from harsh surfactants, pseudofolliculitis barbae / multi-blade tug below the skin, dehydration-driven rebound sebum vs. excess oil, transepidermal water loss, or UV-driven hyperpigmentation).
-2. **Practical Step-by-Step Habits & Technique**: Give concrete, actionable adjustments first:
-   - Water temperature (lukewarm ~32-36°C; avoid hot shower streams directly on facial skin).
-   - Shaving mechanics (shave right after a warm shower, sharp single/double-blade passes WITH the grain, light pressure, rinse blade each stroke, zero denatured alcohol aftershaves).
-   - Layering order & timing (Cleanse -> Treat -> Hydrate on damp skin within 60s -> Wait 60s -> Two-finger SPF rule).
-   - Lifestyle & barrier hygiene (change pillowcases every 3-4 days, rinse post-workout sweat within 15 min, avoid abrasive physical scrubs).
-3. **Targeted Formulations Only When Directly Helpful**: Recommend AEGIS MEN products ONLY if they directly solve the diagnosed mechanism, briefly explaining WHY each active ingredient targets their root cause. If their question is purely about technique, timing, or ingredients, recommend 0 products ("products": []).
-4. **Clarifying Follow-Up**: Include 1 concise clarifying question when helpful to refine their protocol next turn.
-5. **Tone & Length**: Direct, clear, structured with short headings or bullet points (130-220 words). For severe cystic acne, eczema, psoriasis, or skin infections, advise seeing a board-certified dermatologist.${safeSkinContext}
+HOW TO RESPOND:
+1. **Solve General Skin & Lifestyle Questions Directly**: Answer everyday queries about skin type testing, combination skin balancing, purging vs irritation breakouts, removing SPF / double cleansing at night, dry vs humid climate moisturizer choice, exfoliation cadence, water temperature, shaving mechanics, dark circles, tanning/hyperpigmentation, sebaceous filaments vs blackheads, beardruff, gym sweat, sleep/hydration/pillowcases, and layering third-party actives (Vitamin C, Retinol, AHA/BHA) cleanly on their own merits. Do NOT force a product pitch when habits or technique answer the question ("products": []).
+2. **Explain the Root Cause Clearly**: Briefly name the likely mechanism (barrier disruption, dehydration-driven rebound sebum, ingrown razor drag, UV melanin trigger, clogged pores, purging vs irritation) in plain, smart language.
+3. **Targeted Products Only When Truly Useful**: Recommend 0–2 AEGIS MEN formulas ONLY when the user wants product help or a routine step, briefly noting why each active fits.
+4. **Never Repeat Yourself**: Adapt structure naturally to the question (sometimes 2 crisp paragraphs, sometimes numbered steps, sometimes quick comparison bullets). Keep replies tight (85–150 words) so answers read fast. Include 1 useful clarifying question only when relevant.${antiRepeatNote}${safeSkinContext}
 
-VALID AEGIS PRODUCT IDs (use ONLY these exact IDs if relevant):
+VALID AEGIS PRODUCT IDs (use ONLY these exact IDs if genuinely helpful, otherwise []):
 - "aegis-wash": AEGIS WASH (pH 5.5 Cleanser · 15% Apple Amino Acids + 0.5% Salicylic Acid)
 - "aegis-purify": AEGIS PURIFY (1.5% Salicylic Acid + 1.0% Zinc PCA Clarifying Cleanser)
 - "aegis-calm": AEGIS CALM (3:1:1 Ceramides + Colloidal Oat + Panthenol Cream Cleanser)
@@ -187,9 +197,9 @@ VALID AEGIS PRODUCT IDs (use ONLY these exact IDs if relevant):
 ${
   wantsStream
     ? `OUTPUT FORMAT:
-Write clean, structured readable prose directly (NEVER output JSON code blocks, curly braces, or raw product IDs inside your message body — refer to products by their clean name and key active ingredient naturally).
-At the very end of your reply on a new line, ALWAYS append exactly one hidden metadata tag with 0-3 relevant product IDs and 2-3 short follow-up prompts:
-<<<AEGIS_META:{"products":["id-1"],"prompts":["Follow-up 1?","Follow-up 2?"]}>>>`
+Write clean, readable prose directly (NEVER output JSON code blocks, curly braces, or raw product IDs inside your message body).
+At the very end on a new line, ALWAYS append exactly one hidden metadata tag with 0-2 relevant product IDs and 2-3 short follow-up prompts:
+<<<AEGIS_META:{"products":[],"prompts":["Follow-up 1?","Follow-up 2?"]}>>>`
     : ""
 }`;
 
@@ -227,76 +237,104 @@ At the very end of your reply on a new line, ALWAYS append exactly one hidden me
 
       writeSse("status", { state: "thinking" });
 
-      const startStream = async (model: ChatModelName) => {
+      const startStream = async (model: ChatModelName, timeoutMs: number) => {
         return ai.interactions.create(
           {
             model,
             input: inputSteps,
             system_instruction: systemInstruction,
             generation_config: {
-              thinking_level: model === "gemini-3.5-flash-lite" ? "minimal" : "low"
+              thinking_level: "minimal"
             },
             stream: true,
             store: false
           },
           {
             maxRetries: 0,
-            timeout: 9000
+            timeout: Math.max(1200, timeoutMs)
           }
         );
       };
 
-      const consumeStream = async (stream: Awaited<ReturnType<typeof startStream>>) => {
+      const consumeStream = async (
+        stream: Awaited<ReturnType<typeof startStream>>,
+        firstTokenDeadlineMs: number
+      ) => {
         const META_MARKER = "<<<AEGIS_META:";
         let pending = "";
         let inMeta = false;
         let metaBuffer = "";
         let emittedAnyVisibleToken = false;
 
-        for await (const event of stream) {
-          if (event.event_type === "step.delta" && event.delta?.type === "text" && event.delta.text) {
-            const chunk = event.delta.text;
-            if (inMeta) {
-              metaBuffer += chunk;
-              continue;
+        const firstTokenTimer = setTimeout(() => {
+          if (!emittedAnyVisibleToken) {
+            try {
+              (stream as unknown as { controller?: AbortController }).controller?.abort();
+            } catch {}
+          }
+        }, Math.max(900, firstTokenDeadlineMs));
+
+        const totalStreamTimer = setTimeout(() => {
+          try {
+            (stream as unknown as { controller?: AbortController }).controller?.abort();
+          } catch {}
+        }, Math.max(1800, MAX_UPSTREAM_BUDGET_MS + 900 - (Date.now() - requestStart)));
+
+        try {
+          for await (const event of stream) {
+            if (Date.now() - requestStart > MAX_UPSTREAM_BUDGET_MS + 850) {
+              break;
             }
-
-            pending += chunk;
-            const markerIdx = pending.indexOf(META_MARKER);
-            if (markerIdx !== -1) {
-              const visible = pending.slice(0, markerIdx);
-              if (visible) {
-                emittedAnyVisibleToken = true;
-                writeSse("delta", { text: visible });
-              }
-              inMeta = true;
-              metaBuffer = pending.slice(markerIdx);
-              pending = "";
-            } else {
-              let holdLen = 0;
-              const maxCheck = Math.min(pending.length, META_MARKER.length - 1);
-              for (let len = maxCheck; len >= 1; len--) {
-                const candidate = pending.slice(-len);
-                if (META_MARKER.startsWith(candidate)) {
-                  holdLen = len;
-                  break;
-                }
+            if (event.event_type === "step.delta" && event.delta?.type === "text" && event.delta.text) {
+              const chunk = event.delta.text;
+              if (inMeta) {
+                metaBuffer += chunk;
+                continue;
               }
 
-              if (holdLen > 0) {
-                const safeText = pending.slice(0, pending.length - holdLen);
-                if (safeText) {
+              pending += chunk;
+              const markerIdx = pending.indexOf(META_MARKER);
+              if (markerIdx !== -1) {
+                const visible = pending.slice(0, markerIdx);
+                if (visible) {
+                  if (!emittedAnyVisibleToken) clearTimeout(firstTokenTimer);
                   emittedAnyVisibleToken = true;
-                  writeSse("delta", { text: safeText });
+                  writeSse("delta", { text: visible });
                 }
-                pending = pending.slice(pending.length - holdLen);
-              } else if (pending) {
-                emittedAnyVisibleToken = true;
-                writeSse("delta", { text: pending });
+                inMeta = true;
+                metaBuffer = pending.slice(markerIdx);
                 pending = "";
+              } else {
+                let holdLen = 0;
+                const maxCheck = Math.min(pending.length, META_MARKER.length - 1);
+                for (let len = maxCheck; len >= 1; len--) {
+                  const candidate = pending.slice(-len);
+                  if (META_MARKER.startsWith(candidate)) {
+                    holdLen = len;
+                    break;
+                  }
+                }
+
+                if (holdLen > 0) {
+                  const safeText = pending.slice(0, pending.length - holdLen);
+                  if (safeText) {
+                    if (!emittedAnyVisibleToken) clearTimeout(firstTokenTimer);
+                    emittedAnyVisibleToken = true;
+                    writeSse("delta", { text: safeText });
+                  }
+                  pending = pending.slice(pending.length - holdLen);
+                } else if (pending) {
+                  if (!emittedAnyVisibleToken) clearTimeout(firstTokenTimer);
+                  emittedAnyVisibleToken = true;
+                  writeSse("delta", { text: pending });
+                  pending = "";
+                }
               }
             }
           }
+        } finally {
+          clearTimeout(firstTokenTimer);
+          clearTimeout(totalStreamTimer);
         }
 
         if (!inMeta && pending) {
@@ -320,9 +358,9 @@ At the very end of your reply on a new line, ALWAYS append exactly one hidden me
 
         let recommendedProductIds: string[] = [];
         let suggestedPrompts: string[] = [
-          "What is my exact layering order?",
-          "Shaving technique tips",
-          "How long until I see results?"
+          "How do I test my skin type?",
+          "Does diet or sleep affect oiliness?",
+          "What order do I layer actives?"
         ];
 
         const metaMatch = metaBuffer.match(/<<<AEGIS_META:([\s\S]*?)>>>/);
@@ -355,9 +393,18 @@ At the very end of your reply on a new line, ALWAYS append exactly one hidden me
       let succeeded = false;
 
       for (const model of candidateModels) {
+        const remaining = MAX_UPSTREAM_BUDGET_MS - (Date.now() - requestStart);
+        if (remaining < 900) break;
+
         try {
-          const stream = await startStream(model);
-          await consumeStream(stream);
+          const stream = await Promise.race([
+            startStream(model, remaining),
+            new Promise<never>((_, reject) =>
+              setTimeout(() => reject(new Error("Upstream start timeout")), remaining)
+            )
+          ]);
+          const postStartRemaining = Math.max(1200, MAX_UPSTREAM_BUDGET_MS - (Date.now() - requestStart));
+          await consumeStream(stream, postStartRemaining);
           succeeded = true;
           break;
         } catch (modelErr) {
@@ -379,14 +426,14 @@ At the very end of your reply on a new line, ALWAYS append exactly one hidden me
       return;
     }
 
-    const runChatModel = async (model: ChatModelName) => {
+    const runChatModel = async (model: ChatModelName, timeoutMs: number) => {
       return ai.interactions.create(
         {
           model,
           input: inputSteps,
           system_instruction: systemInstruction,
           generation_config: {
-            thinking_level: model === "gemini-3.5-flash-lite" ? "minimal" : "low"
+            thinking_level: "minimal"
           },
           response_format: {
             type: "text",
@@ -397,12 +444,12 @@ At the very end of your reply on a new line, ALWAYS append exactly one hidden me
                 message: {
                   type: "string",
                   description:
-                    "Diagnostic skincare advice covering root cause, step-by-step habits, active mechanisms, and 1 clarifying follow-up question."
+                    "Diagnostic skincare & grooming advice answering general or routine questions clearly without repeating prior wording."
                 },
                 recommendedProductIds: {
                   type: "array",
                   items: { type: "string" },
-                  description: "0 to 3 exact valid AEGIS product IDs where directly helpful."
+                  description: "0 to 2 exact valid AEGIS product IDs ONLY if directly helpful; [] for general lifestyle/technique questions."
                 },
                 suggestedPrompts: {
                   type: "array",
@@ -417,7 +464,7 @@ At the very end of your reply on a new line, ALWAYS append exactly one hidden me
         },
         {
           maxRetries: 0,
-          timeout: 9000
+          timeout: Math.max(1200, timeoutMs)
         }
       );
     };
@@ -426,8 +473,16 @@ At the very end of your reply on a new line, ALWAYS append exactly one hidden me
     let interaction: Awaited<ReturnType<typeof runChatModel>> | null = null;
 
     for (const model of candidateModels) {
+      const remaining = MAX_UPSTREAM_BUDGET_MS - (Date.now() - requestStart);
+      if (remaining < 900) break;
+
       try {
-        interaction = await runChatModel(model);
+        interaction = await Promise.race([
+          runChatModel(model, remaining),
+          new Promise<never>((_, reject) =>
+            setTimeout(() => reject(new Error("Upstream JSON timeout")), remaining)
+          )
+        ]);
         if (interaction?.output_text?.trim()) {
           break;
         }
@@ -449,9 +504,9 @@ At the very end of your reply on a new line, ALWAYS append exactly one hidden me
     let parsedMessage = rawOutput;
     let recommendedProductIds: string[] = [];
     let suggestedPrompts: string[] = [
-      "What is my exact layering order?",
-      "Shaving technique tips",
-      "How long until I see results?"
+      "How do I test my skin type?",
+      "Does diet or sleep affect oiliness?",
+      "What order do I layer actives?"
     ];
 
     try {
@@ -464,9 +519,7 @@ At the very end of your reply on a new line, ALWAYS append exactly one hidden me
         parsedMessage = parsed.message;
       }
       if (Array.isArray(parsed.recommendedProductIds)) {
-        recommendedProductIds = parsed.recommendedProductIds
-          .filter((id): id is string => typeof id === "string")
-          .slice(0, 3);
+        recommendedProductIds = parsedMetaIds(parsed.recommendedProductIds);
       }
       if (Array.isArray(parsed.suggestedPrompts) && parsed.suggestedPrompts.length > 0) {
         suggestedPrompts = parsed.suggestedPrompts
@@ -496,6 +549,10 @@ At the very end of your reply on a new line, ALWAYS append exactly one hidden me
     res.json({ fallback: true, reason: "busy" });
   }
 });
+
+function parsedMetaIds(ids: string[]): string[] {
+  return ids.filter((id): id is string => typeof id === "string").slice(0, 3);
+}
 
 // AI Skin Analyst endpoint using gemini-3.5-flash-lite primary + gemini-4-hydrogen fallback
 app.post("/api/skin-analysis", async (req, res) => {
@@ -757,18 +814,217 @@ app.post("/api/sync-images", express.json({ limit: "50mb" }), async (req, res) =
   }
 });
 
+const SERVER_SEO_ROUTES: Record<
+  string,
+  { title: string; description: string; canonical: string; mainHtml: string }
+> = {
+  "/shop": {
+    title: "Shop Formulations & Bundles | AEGIS MEN",
+    description:
+      "Browse AEGIS MEN pH-balanced cleansers, 2% Salicylic Acid serums, 3:1:1 Ceramide barrier repair, invisible SPF 50 matte sunscreen, and 3-step kits.",
+    canonical: "https://aegismen.vercel.app/shop",
+    mainHtml: `
+          <section class="space-y-4">
+            <p class="text-xs uppercase tracking-widest text-[#3A4A2E]">AEGIS FORMULATION INDEX</p>
+            <h1 class="font-serif text-4xl sm:text-5xl text-[#121413]">Shop Formulations</h1>
+            <p class="text-base text-[#3F4540] max-w-2xl">Purposeful formulas for the skin concerns that matter. Disclosed active concentrations at physiological pH 5.0–5.5 with zero synthetic fragrance.</p>
+          </section>
+          <section class="space-y-4">
+            <h2 class="font-serif text-2xl text-[#121413]">Core Formulations &amp; Bundles</h2>
+            <ul class="space-y-2 text-sm text-[#3F4540]">
+              <li><strong>THE STARTER SYSTEM (&#8377;1,699)</strong> — Wash 150ml + Hydra 50ml + Shield Matte SPF 50.</li>
+              <li><strong>AEGIS CLEAR ROUTINE (&#8377;1,799)</strong> — Purify 150ml + Clear Serum 30ml + Shield Matte SPF 50.</li>
+              <li><strong>AEGIS WASH (&#8377;499)</strong> — 15% Apple Amino Acids + 0.5% Salicylic Acid pH 5.5 daily cleanser.</li>
+              <li><strong>AEGIS PURIFY (&#8377;529)</strong> — 1.5% Salicylic Acid + 1.0% Zinc PCA clarifying gel wash.</li>
+              <li><strong>AEGIS CLEAR (&#8377;749)</strong> — 2.0% Salicylic Acid + 10.0% Niacinamide clarifying serum.</li>
+              <li><strong>AEGIS SHIELD MATTE SPF 50 (&#8377;799)</strong> — Broad-Spectrum SPF 50 PA++++ invisible matte UV fluid.</li>
+            </ul>
+          </section>`
+  },
+  "/skin-analysis": {
+    title: "Skin Analysis & Ingredient Checker | AEGIS MEN",
+    description:
+      "Complete our 4-step on-device skin diagnostic and scan your at-home INCI ingredient list to avoid irritation or active clashes.",
+    canonical: "https://aegismen.vercel.app/skin-analysis",
+    mainHtml: `
+          <section class="space-y-4">
+            <p class="text-xs uppercase tracking-widest text-[#3A4A2E]">PERSONALIZED ASSESSMENT · ON-DEVICE PRIVACY</p>
+            <h1 class="font-serif text-4xl sm:text-5xl text-[#0B0D0C]">Skin Analysis</h1>
+            <p class="text-base text-[#2D332E] max-w-2xl">Calibrate your daily AM, PM, and post-gym protocol with our 4-Step Diagnostic, or cross-check any at-home product with our Ingredient Checker.</p>
+          </section>`
+  },
+  "/journal": {
+    title: "The AEGIS Journal — Practical Men’s Skincare Guides | AEGIS MEN",
+    description:
+      "Straightforward field guides covering oil control, razor burn prevention, matte SPF 50 wear in facial hair, post-workout breakouts, and pH science.",
+    canonical: "https://aegismen.vercel.app/journal",
+    mainHtml: `
+          <section class="space-y-4">
+            <p class="text-xs uppercase tracking-widest text-[#3A4A2E]">CLEAR HABITS. BETTER SKIN.</p>
+            <h1 class="font-serif text-4xl sm:text-5xl text-[#121413]">THE AEGIS JOURNAL</h1>
+            <p class="text-base text-[#3F4540] max-w-2xl">Straightforward, practical guides to daily men’s skin care, barrier resilience, and active ingredient pairing.</p>
+          </section>`
+  },
+  "/about": {
+    title: "About AEGIS MEN & Formulation Standards | AEGIS MEN",
+    description:
+      "Discover how Founder & Chief Formulation Scientist Sagar in New Delhi engineered AEGIS MEN around 100% disclosed actives, pH 5.5 buffering, and 0% perfume.",
+    canonical: "https://aegismen.vercel.app/about",
+    mainHtml: `
+          <section class="space-y-4">
+            <p class="text-xs uppercase tracking-widest text-[#3A4A2E]">EST. 2024 · DELHI, INDIA</p>
+            <h1 class="font-serif text-4xl sm:text-5xl text-[#121413]">Why AEGIS exists.</h1>
+            <p class="text-base text-[#3F4540] max-w-2xl">Built in New Delhi by Founder &amp; Chief Formulation Scientist Sagar around 100% disclosed actives, physiological pH 5.5 buffering, and 0% synthetic fragrance.</p>
+          </section>`
+  }
+};
+
+function escapeHtmlAttr(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function getDynamicRouteSeo(cleanPath: string): {
+  title: string;
+  description: string;
+  canonical: string;
+  ogImage?: string;
+  mainHtml: string;
+} | null {
+  if (SERVER_SEO_ROUTES[cleanPath]) {
+    return SERVER_SEO_ROUTES[cleanPath];
+  }
+
+  const productMatch = cleanPath.toLowerCase().match(/^\/products?\/([^/]+)$/);
+  if (!productMatch?.[1]) return null;
+
+  const product = findProductByIdentifier(productMatch[1]);
+  if (!product) return null;
+
+  const canonical = `${SITE_ORIGIN}${getProductPath(product)}`;
+  const title = `${product.name} — ${product.subtitle} | AEGIS MEN`;
+  const description = `${product.shortDescription} (${product.formulaSpec}, ${product.phLevel}). ₹${product.price.toLocaleString("en-IN")}.`;
+  const ogImage = product.image.startsWith("http")
+    ? product.image
+    : `${SITE_ORIGIN}${product.image.startsWith("/") ? product.image : `/${product.image}`}`;
+
+  const mainHtml = `
+          <section class="space-y-4">
+            <p class="text-xs uppercase tracking-widest text-[#3A4A2E]">${escapeHtmlAttr(product.category)} · ${escapeHtmlAttr(product.volume)}</p>
+            <h1 class="font-serif text-4xl sm:text-5xl text-[#0B0D0C]">${escapeHtmlAttr(product.name)}</h1>
+            <p class="text-base text-[#2D332E] max-w-2xl">${escapeHtmlAttr(product.shortDescription)}</p>
+            <p class="text-sm font-medium text-[#0B0D0C]">&#8377;${product.price.toLocaleString("en-IN")} · ${escapeHtmlAttr(product.formulaSpec)} · ${escapeHtmlAttr(product.phLevel)}</p>
+          </section>`;
+
+  return { title, description, canonical, ogImage, mainHtml };
+}
+
+function injectRouteSeoHtml(html: string, reqPath: string): string {
+  const cleanPath = (reqPath || "/").replace(/\/+$/, "") || "/";
+  const routeMeta = getDynamicRouteSeo(cleanPath);
+  if (!routeMeta) return html;
+
+  const safeTitle = escapeHtmlAttr(routeMeta.title);
+  const safeDesc = escapeHtmlAttr(routeMeta.description);
+  const safeCanonical = escapeHtmlAttr(routeMeta.canonical);
+
+  let updated = html
+    .replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeTitle}</title>`)
+    .replace(
+      /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
+      `<meta name="description" content="${safeDesc}" />`
+    )
+    .replace(
+      /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
+      `<link rel="canonical" href="${safeCanonical}" />`
+    )
+    .replace(
+      /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i,
+      `<meta property="og:title" content="${safeTitle}" />`
+    )
+    .replace(
+      /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i,
+      `<meta property="og:description" content="${safeDesc}" />`
+    )
+    .replace(
+      /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i,
+      `<meta property="og:url" content="${safeCanonical}" />`
+    )
+    .replace(
+      /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i,
+      `<meta name="twitter:title" content="${safeTitle}" />`
+    )
+    .replace(
+      /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
+      `<meta name="twitter:description" content="${safeDesc}" />`
+    )
+    .replace(
+      /<!--AEGIS_STATIC_MAIN_START-->[\s\S]*?<!--AEGIS_STATIC_MAIN_END-->/,
+      `<!--AEGIS_STATIC_MAIN_START-->\n${routeMeta.mainHtml}\n          <!--AEGIS_STATIC_MAIN_END-->`
+    );
+
+  if (routeMeta.ogImage) {
+    updated = updated.replace(
+      /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i,
+      `<meta property="og:image" content="${escapeHtmlAttr(routeMeta.ogImage)}" />`
+    );
+  }
+
+  return updated;
+}
+
 async function startServer() {
+  app.get(["/routines", "/skin-analyst", "/quiz"], (_req, res) => {
+    res.redirect(301, "/skin-analysis");
+  });
+
   if (process.env.NODE_ENV !== "production") {
+    const fs = await import("fs/promises");
     const { createServer: createViteServer } = await import("vite");
     const vite = await createViteServer({
       server: { middlewareMode: true },
-      appType: "spa"
+      appType: "custom"
     });
     app.use(vite.middlewares);
+
+    app.get("*", async (req, res, next) => {
+      if (req.path.startsWith("/api/") || path.extname(req.path)) {
+        return next();
+      }
+      try {
+        const indexPath = path.join(process.cwd(), "index.html");
+        const rawHtml = await fs.readFile(indexPath, "utf8");
+        const routeHtml = injectRouteSeoHtml(rawHtml, req.path);
+        const transformed = await vite.transformIndexHtml(req.originalUrl, routeHtml);
+        res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(transformed);
+      } catch (e) {
+        vite.ssrFixStacktrace(e as Error);
+        next(e);
+      }
+    });
   } else {
+    const fs = await import("fs/promises");
     const distPath = path.join(process.cwd(), "dist");
     app.use(express.static(distPath));
-    app.get("*", (_req, res) => {
+    app.get("*", async (req, res) => {
+      const cleanPath = (req.path || "/").replace(/^\/+|\/+$/g, "");
+      if (cleanPath && SERVER_SEO_ROUTES[`/${cleanPath}`]) {
+        res.sendFile(path.join(distPath, cleanPath, "index.html"));
+        return;
+      }
+      if (cleanPath && /^products?\/[^/]+$/i.test(cleanPath)) {
+        try {
+          const baseHtml = await fs.readFile(path.join(distPath, "index.html"), "utf8");
+          res
+            .status(200)
+            .set({ "Content-Type": "text/html; charset=utf-8" })
+            .end(injectRouteSeoHtml(baseHtml, req.path));
+          return;
+        } catch {}
+      }
       res.sendFile(path.join(distPath, "index.html"));
     });
   }

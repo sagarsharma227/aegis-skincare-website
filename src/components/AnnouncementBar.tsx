@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 
 const MESSAGES = [
+  'FREE EXPRESS SHIPPING OVER ₹999 · 2–4 BUSINESS DAY DISPATCH · 14-DAY FORMULATION GUARANTEE',
   'FLAGSHIP PROTOCOL: AEGIS CLEAR ROUTINE · PURIFY, CLEAR & SHIELD MATTE SPF 50',
-  'FREE SHIPPING ON ALL COMPLETE CLEAR ROUTINES · 60-DAY GUARANTEE',
-  'INVISIBLE MATTE FINISH, SPF 50 PA++++ & ZERO WHITE CAST'
+  'PHYSIOLOGICAL pH 5.0–5.5 FORMULATIONS · 100% DISCLOSED ACTIVES · ZERO FRAGRANCE'
 ];
 
 export const AnnouncementBar: React.FC = () => {
@@ -19,7 +19,7 @@ export const AnnouncementBar: React.FC = () => {
   return (
     <aside
       aria-label="Announcement"
-      className="bg-[#181A19] text-[#F7F5F0] text-[10.5px] font-mono-spec py-2 px-4 text-center border-b border-[#3E453D] tracking-wider"
+      className="relative z-40 bg-[#181A19] text-[#F7F5F0] text-[10.5px] font-mono-spec py-2 px-4 text-center border-b border-[#3E453D] tracking-wider"
     >
       <div className="max-w-7xl mx-auto flex items-center justify-center">
         <span className="font-medium truncate">{MESSAGES[index]}</span>

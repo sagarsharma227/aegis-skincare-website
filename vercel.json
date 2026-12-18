@@ -1,0 +1,28 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/routines",
+      "destination": "/skin-analysis",
+      "permanent": true
+    },
+    {
+      "source": "/skin-analyst",
+      "destination": "/skin-analysis",
+      "permanent": true
+    },
+    {
+      "source": "/quiz",
+      "destination": "/skin-analysis",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

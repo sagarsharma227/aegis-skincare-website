@@ -59,12 +59,12 @@ const FormulationHomeCard: React.FC<{
         }
         onSelect();
       }}
-      className="kinetic-card-trace group bg-[#F7F5F0] border border-[#B8B2A4] hover:border-[#3A4A2E] rounded-[4px] p-5 sm:p-6 flex flex-col justify-between text-left transition-colors shadow-[0_14px_34px_-22px_rgba(18,20,19,0.22)] cursor-pointer"
+      className="kinetic-card-trace group bg-[#F7F5F0] border border-[#9E9788] hover:border-[#3A4A2E] rounded-[4px] p-5 sm:p-6 flex flex-col justify-between text-left transition-colors shadow-[0_14px_34px_-22px_rgba(18,20,19,0.22)] cursor-pointer"
     >
       <div className="space-y-4">
         <div className="flex items-center justify-between text-[10px] font-mono-spec uppercase tracking-wider text-[#3A4A2E] font-semibold">
           <span>{stepTag}</span>
-          <span className="text-[#3F4540] tabular-nums">{product.phLevel || 'pH Balanced'}</span>
+          <span className="text-[#2D332E] tabular-nums">{product.phLevel || 'pH Balanced'}</span>
         </div>
 
         <button
@@ -73,7 +73,7 @@ const FormulationHomeCard: React.FC<{
             e.stopPropagation();
             onSelect();
           }}
-          className="relative block w-full aspect-[4/3.2] rounded-[3px] overflow-hidden border border-[#B8B2A4] bg-[#EAE5D9] cursor-pointer"
+          className="relative block w-full aspect-[4/3.2] rounded-[3px] overflow-hidden border border-[#9E9788] bg-[#EAE5D9] cursor-pointer"
           aria-label={`Inspect ${product.name}`}
         >
           <AegisImage
@@ -99,19 +99,19 @@ const FormulationHomeCard: React.FC<{
               {product.name}
             </button>
           </h3>
-          <p className="text-xs text-[#3F4540] leading-relaxed">
+          <p className="text-xs text-[#2D332E] leading-relaxed">
             {product.shortDescription}
           </p>
         </div>
       </div>
 
-      <div className="mt-5 pt-4 border-t border-[#B8B2A4] flex items-center justify-between gap-3">
+      <div className="mt-5 pt-4 border-t border-[#9E9788] flex items-center justify-between gap-3">
         <div className="font-mono-spec tabular-nums">
           <span className="text-base font-semibold text-[#121413]">
             ₹{product.price.toLocaleString('en-IN')}
           </span>
           {product.originalPrice && (
-            <span className="ml-1.5 text-xs text-[#3F4540] line-through">
+            <span className="ml-1.5 text-xs text-[#2D332E] line-through">
               ₹{product.originalPrice.toLocaleString('en-IN')}
             </span>
           )}
@@ -177,7 +177,7 @@ export const HomeFormulationsSection: React.FC<HomeFormulationsSectionProps> = (
     <section
       id="aegis-home-formulations"
       aria-label="Shop Clarifying Formulations"
-      className="relative bg-transparent text-[#121413] py-20 lg:py-24 border-b border-[#B8B2A4] overflow-hidden text-left"
+      className="relative bg-transparent text-[#121413] py-20 lg:py-24 border-b border-[#9E9788] overflow-hidden text-left"
     >
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
@@ -189,7 +189,7 @@ export const HomeFormulationsSection: React.FC<HomeFormulationsSectionProps> = (
             <h2 className="font-serif-editorial text-3xl sm:text-4xl lg:text-[2.75rem] text-[#121413] font-normal leading-[1.1] tracking-tight text-balance">
               Individual Clarifying Formulas.
             </h2>
-            <p className="text-sm text-[#3F4540] leading-relaxed">
+            <p className="text-sm text-[#2D332E] leading-relaxed">
               Every bottle inside the AEGIS CLEAR ROUTINE is calibrated to operate standalone or in sequence without pilling or barrier irritation.
             </p>
           </div>
@@ -197,7 +197,7 @@ export const HomeFormulationsSection: React.FC<HomeFormulationsSectionProps> = (
           <button
             type="button"
             onClick={() => setCurrentView('shop')}
-            className="px-4 py-2.5 rounded-[3px] border border-[#B8B2A4] bg-[#F7F5F0] hover:border-[#121413] text-[#121413] text-xs font-mono-spec uppercase tracking-[0.14em] font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer whitespace-nowrap self-start md:self-auto"
+            className="px-4 py-2.5 rounded-[3px] border border-[#9E9788] bg-[#F7F5F0] hover:border-[#121413] text-[#121413] text-xs font-mono-spec uppercase tracking-[0.14em] font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer whitespace-nowrap self-start md:self-auto"
           >
             <span>Open Full Catalog</span>
             <ArrowRight className="w-3.5 h-3.5" />

@@ -181,10 +181,10 @@ export const NewsletterSection: React.FC<NewsletterSectionProps> = ({ onSuccessT
                         disabled={status === 'loading'}
                         aria-invalid={isInvalid}
                         aria-describedby={isInvalid ? 'newsletter-email-error' : undefined}
-                        className={`w-full px-4 py-3 bg-[#EAE5D9] text-xs font-mono-spec text-[#121413] placeholder:text-[#3F4540]/70 rounded-[3px] transition-colors disabled:opacity-50 ${
+                        className={`w-full px-4 py-3 bg-[#EAE5D9] text-xs font-mono-spec text-[#0B0D0C] placeholder:text-[#383E39] rounded-[3px] transition-colors disabled:opacity-50 ${
                           isInvalid
                             ? 'border-2 border-[#9E382B] focus:border-[#9E382B] focus:outline-none'
-                            : 'border border-[#B8B2A4] focus:outline-none focus:border-[#3A4A2E]'
+                            : 'border border-[#9E9788] focus:outline-none focus:border-[#2B3821]'
                         }`}
                       />
                       {isInvalid && (
@@ -222,7 +222,7 @@ export const NewsletterSection: React.FC<NewsletterSectionProps> = ({ onSuccessT
                   </motion.div>
                 )}
 
-                <div className="flex items-center justify-between text-[10px] font-mono-spec text-[#3F4540] pt-2 px-1">
+                <div className="flex items-center justify-between text-[10px] font-mono-spec text-[#2D332E] pt-2 px-1">
                   <span>Frequency: 1–2 dispatches monthly</span>
                   <span>Unsubscribe anytime</span>
                 </div>

@@ -29,14 +29,14 @@ export const Bestsellers: React.FC<BestsellersProps> = ({
     .filter((p): p is (typeof PRODUCTS)[number] => Boolean(p));
 
   return (
-    <section className="py-20 sm:py-24 bg-[#FAF9F7] border-b border-[#E2DDD5]">
+    <section className="py-20 sm:py-24 bg-[#FAF9F7] border-b border-[#9E9788]">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
           <div>
-            <h2 className="font-serif-editorial text-3xl sm:text-4xl text-[#1A1C1B] mb-2">
+            <h2 className="font-serif-editorial text-3xl sm:text-4xl text-[#0B0D0C] mb-2">
               THE ESSENTIALS
             </h2>
-            <p className="font-sans text-[#5E645F] text-sm">
+            <p className="font-sans text-[#2D332E] text-sm">
               Everything you need. Nothing you don't.
             </p>
           </div>

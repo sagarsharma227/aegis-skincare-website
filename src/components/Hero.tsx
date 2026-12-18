@@ -238,15 +238,15 @@ const HeroPedestalCard: React.FC<HeroPedestalCardProps> = ({
 
           {/* Single Brisk Diagonal Specular Sheen on Active Card Focus/Hover */}
           {!prefersReducedMotion && isSpotlight && (
-            <div
+            <span
               key={`sheen-${activeSpotlightIndex}-${hoverSheenKey}-${slot.id}`}
               aria-hidden="true"
-              className="aegis-glass-sheen-sweep pointer-events-none absolute inset-y-0 -left-1/2 w-2/3 bg-gradient-to-r from-transparent via-white/45 to-transparent"
+              className="aegis-glass-sheen-sweep pointer-events-none block absolute inset-y-0 -left-1/2 w-2/3 bg-gradient-to-r from-transparent via-white/45 to-transparent"
             />
           )}
 
-          {/* Clean Bottom-Edge Gradient Scrim: Product Name + Price ONLY */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 p-3 sm:p-4 bg-gradient-to-t from-[#0B0D0C]/92 via-[#0B0D0C]/62 to-transparent flex items-baseline justify-between gap-2 text-left">
+          {/* Darker Contrast Gradient Scrim Behind Label Strip Over Bottle Photography */}
+          <span className="pointer-events-none absolute inset-x-0 bottom-0 pt-12 sm:pt-14 p-3 sm:p-4 bg-gradient-to-t from-[#0B0D0C]/96 via-[#0B0D0C]/80 to-transparent flex items-baseline justify-between gap-2 text-left">
             <motion.span
               initial={prefersReducedMotion ? false : { opacity: 0.82, y: 5 }}
               animate={{ opacity: 1, y: 0 }}
@@ -255,7 +255,7 @@ const HeroPedestalCard: React.FC<HeroPedestalCardProps> = ({
                 delay: prefersReducedMotion ? 0 : 0.08 + index * 0.045,
                 ease: CINEMATIC_ORBIT_EASE
               }}
-              className="font-serif-editorial text-xs sm:text-base text-[#F7F5F0] leading-tight truncate"
+              className="font-serif-editorial text-xs sm:text-base text-[#F7F5F0] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] leading-tight truncate"
             >
               {product.name}
             </motion.span>
@@ -267,11 +267,11 @@ const HeroPedestalCard: React.FC<HeroPedestalCardProps> = ({
                 delay: prefersReducedMotion ? 0 : 0.14 + index * 0.045,
                 ease: CINEMATIC_ORBIT_EASE
               }}
-              className="text-[10.5px] sm:text-xs font-mono-spec text-[#F7F5F0] font-semibold tabular-nums shrink-0"
+              className="text-[10.5px] sm:text-xs font-mono-spec text-[#F7F5F0] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] font-semibold tabular-nums shrink-0"
             >
               ₹{product.price.toLocaleString('en-IN')}
             </motion.span>
-          </div>
+          </span>
         </button>
 
         {/* Architectural Floating Glass-Slab Plinth */}
@@ -423,7 +423,7 @@ export const Hero: React.FC<HeroProps> = ({
       ref={heroRef}
       id="aegis-hero"
       aria-label="AEGIS CLEAR ROUTINE Flagship Hero Showcase"
-      className="relative bg-transparent text-[#0B0D0C] border-b border-[#B8B2A4] pt-14 sm:pt-16 lg:pt-20 pb-16 sm:pb-22 lg:pb-24 overflow-hidden select-none"
+      className="relative bg-transparent text-[#0B0D0C] border-b border-[#9E9788] pt-14 sm:pt-16 lg:pt-20 pb-16 sm:pb-22 lg:pb-24 overflow-hidden select-none"
     >
       {/* Subtle Radial Olive Depth Aura Behind Hero Copy */}
       <motion.div
@@ -596,8 +596,8 @@ export const Hero: React.FC<HeroProps> = ({
           />
 
           {/* Clean Compact Stage Top Label */}
-          <div className="relative z-20 flex items-center justify-between pb-4 border-b border-[#3E453D]/80 text-[10px] font-mono-spec uppercase tracking-[0.2em]">
-            <span className="text-[#8C9B86] font-semibold">DAILY SYSTEM</span>
+          <div className="relative z-20 flex items-center justify-between pb-4 border-b border-[#3E453D] text-[10px] font-mono-spec uppercase tracking-[0.2em]">
+            <span className="text-[#9CAF88] font-semibold">DAILY SYSTEM</span>
           </div>
 
           {/* Scroll-Linked Concentric Architectural Drafting Rings Behind Floating Pedestals */}
@@ -653,7 +653,7 @@ export const Hero: React.FC<HeroProps> = ({
                     className={`relative pb-2 transition-colors cursor-pointer ${
                       isCurrent
                         ? 'text-[#F7F5F0] font-bold'
-                        : 'text-[#B8B2A4] hover:text-[#F7F5F0]'
+                        : 'text-[#EAE5D9] hover:text-[#F7F5F0]'
                     }`}
                   >
                     <span>{slot.step}</span>
@@ -666,7 +666,7 @@ export const Hero: React.FC<HeroProps> = ({
                             : { duration: 0.36, ease: CINEMATIC_ORBIT_EASE }
                         }
                         aria-hidden="true"
-                        className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-[#8C9B86]"
+                        className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-[#9CAF88]"
                       />
                     )}
                   </button>

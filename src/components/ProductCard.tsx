@@ -67,9 +67,21 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     setTimeout(() => setIsJustAdded(false), 1200);
   };
 
+  const handleCardKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.target !== e.currentTarget) return;
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      onSelectProduct?.(product.id);
+    }
+  };
+
   return (
     <motion.div
       id={`product-card-${product.id}`}
+      role="button"
+      tabIndex={0}
+      aria-label={`View ${product.name} details`}
+      onKeyDown={handleCardKeyDown}
       onPointerDown={(e) => {
         pointerStartRef.current = { x: e.clientX, y: e.clientY };
       }}
@@ -86,7 +98,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.05 }}
       transition={FAST_SPRING}
-      className="kinetic-card-trace group h-full flex-1 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] p-4.5 sm:p-6 flex flex-col justify-between transition-colors duration-200 hover:border-[#3A4A2E] select-none cursor-pointer shadow-[0_12px_28px_-22px_rgba(18,20,19,0.2)]"
+      className="kinetic-card-trace group h-full flex-1 bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] p-4.5 sm:p-6 flex flex-col justify-between transition-colors duration-200 hover:border-[#3A4A2E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A4A2E] select-none cursor-pointer shadow-[0_12px_28px_-22px_rgba(18,20,19,0.2)]"
     >
       {/* Top Meta & Wishlist */}
       <div className="space-y-4">
@@ -113,10 +125,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               e.stopPropagation();
               onToggleWishlist(product.id);
             }}
+            aria-label={isWishlisted ? `Remove ${product.name} from saved items` : `Save ${product.name} to wishlist`}
+            aria-pressed={isWishlisted}
             className={`p-1.5 rounded-[3px] border transition-colors cursor-pointer shrink-0 ${
               isWishlisted
                 ? "bg-[#3A4A2E] border-[#3A4A2E] text-[#F7F5F0]"
-                : "bg-[#EAE5D9] border-[#B8B2A4] text-[#3F4540] hover:text-[#121413] hover:border-[#3A4A2E]"
+                : "bg-[#EAE5D9] border-[#9E9788] text-[#2D332E] hover:text-[#121413] hover:border-[#3A4A2E]"
             }`}
             title={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
           >
@@ -127,7 +141,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         {/* Product Imagery */}
         <div
           id={`product-card-img-${product.id}`}
-          className="relative aspect-square bg-[#EAE5D9] rounded-[3px] overflow-hidden flex items-center justify-center border border-[#B8B2A4] group-hover:border-[#3A4A2E] transition-colors duration-200"
+          className="relative aspect-square bg-[#EAE5D9] rounded-[3px] overflow-hidden flex items-center justify-center border border-[#9E9788] group-hover:border-[#3A4A2E] transition-colors duration-200"
         >
           <AegisImage
             src={image}
@@ -136,9 +150,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             className="w-full h-full object-cover block"
             fallbackSrc={`/${product.id}.jpg`}
           >
-            <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-[#121413]/88 via-[#121413]/45 to-transparent pointer-events-none z-20">
+            <div className="absolute inset-x-0 bottom-0 pt-8 p-3 bg-gradient-to-t from-[#0B0D0C]/94 via-[#0B0D0C]/68 to-transparent pointer-events-none z-20">
               <div className="flex justify-between items-end">
-                <span className="text-[10px] font-mono-spec font-semibold tracking-[0.12em] text-[#F7F5F0]">
+                <span className="text-[10px] font-mono-spec font-semibold tracking-[0.12em] text-[#F7F5F0] drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
                   AEGIS · {specCode}
                 </span>
               </div>
@@ -161,19 +175,27 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             {product.name}
           </h3>
 
-          <p className="text-xs text-[#3F4540] font-medium">{product.subtitle}</p>
+          <p className="text-xs text-[#2D332E] font-medium">{product.subtitle}</p>
 
-          <p className="text-xs text-[#3F4540] pt-1 leading-relaxed">
+          {(product.formulaSpec || product.volume || product.phLevel) && (
+            <p className="text-[10px] font-mono-spec text-[#3A4A2E] font-semibold tracking-wide leading-snug">
+              {product.formulaSpec}
+              {product.volume ? ` · ${product.volume}` : ""}
+              {product.phLevel ? ` · pH ${product.phLevel}` : ""}
+            </p>
+          )}
+
+          <p className="text-xs text-[#2D332E] pt-0.5 leading-relaxed">
             {product.shortDescription}
           </p>
         </div>
       </div>
 
       {/* Purchase Plan Toggle */}
-      <div className="mt-4 pt-3.5 border-t border-[#B8B2A4] space-y-2.5">
+      <div className="mt-4 pt-3.5 border-t border-[#9E9788] space-y-2.5">
         <div
           onClick={(e) => e.stopPropagation()}
-          className="bg-[#EAE5D9] border border-[#B8B2A4] rounded-[3px] p-1.5 space-y-1.5"
+          className="bg-[#EAE5D9] border border-[#9E9788] rounded-[3px] p-1.5 space-y-1.5"
         >
           <div className="grid grid-cols-2 gap-1 text-[9.5px] font-mono-spec">
             <button
@@ -181,8 +203,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               onClick={() => setPurchaseType("one-time")}
               className={`px-2 py-1.5 rounded-[2px] font-semibold transition-colors cursor-pointer text-center ${
                 purchaseType === "one-time"
-                  ? "bg-[#F7F5F0] text-[#121413] border border-[#B8B2A4]"
-                  : "text-[#3F4540] hover:text-[#121413]"
+                  ? "bg-[#F7F5F0] text-[#121413] border border-[#9E9788]"
+                  : "text-[#2D332E] hover:text-[#121413]"
               }`}
             >
               One-Time
@@ -202,7 +224,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </div>
 
           {purchaseType === "subscription" && (
-            <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-[#B8B2A4] text-[9px] font-mono-spec">
+            <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-[#9E9788] text-[9px] font-mono-spec">
               <span className="text-[#3A4A2E] font-semibold uppercase tracking-wider">
                 + Free Express
               </span>
@@ -212,7 +234,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 onChange={(e) =>
                   setDeliveryFrequency(Number(e.target.value) as DeliveryFrequency)
                 }
-                className="bg-[#F7F5F0] border border-[#B8B2A4] rounded-[2px] px-1.5 py-0.5 text-[9.5px] font-mono-spec text-[#121413] focus:outline-hidden focus:border-[#3A4A2E] cursor-pointer"
+                className="bg-[#F7F5F0] border border-[#9E9788] rounded-[2px] px-1.5 py-0.5 text-[9.5px] font-mono-spec text-[#121413] focus:outline-hidden focus:border-[#3A4A2E] cursor-pointer"
               >
                 {DELIVERY_FREQUENCIES.map((days) => (
                   <option key={days} value={days}>
@@ -232,18 +254,18 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 ₹{activePrice.toLocaleString("en-IN")}
               </span>
               {purchaseType === "subscription" ? (
-                <span className="text-xs text-[#3F4540] line-through">
+                <span className="text-xs text-[#2D332E] line-through">
                   ₹{product.price.toLocaleString("en-IN")}
                 </span>
               ) : (
                 product.originalPrice && (
-                  <span className="text-xs text-[#3F4540] line-through">
+                  <span className="text-xs text-[#2D332E] line-through">
                     ₹{product.originalPrice.toLocaleString("en-IN")}
                   </span>
                 )
               )}
             </div>
-            <div className="flex items-center gap-1 text-[11px] text-[#3F4540] tabular-nums">
+            <div className="flex items-center gap-1 text-[11px] text-[#2D332E] tabular-nums">
               <Star className="w-3 h-3 fill-[#3A4A2E] text-[#3A4A2E]" />
               <span className="font-semibold text-[#121413]">{product.rating}</span>
               <span>({product.reviewCount})</span>

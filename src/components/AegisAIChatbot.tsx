@@ -13,6 +13,7 @@ import {
   Check,
   ArrowUpRight
 } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
 
 interface AegisAIChatbotProps {
   onSelectProduct: (productId: string) => void;
@@ -135,6 +136,7 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
   onAddToCart,
   onOpenQuiz
 }) => {
+  const prefersReducedMotion = !!useReducedMotion();
   const [isOpen, setIsOpen] = useState(false);
   const [inputText, setInputText] = useState('');
   const [isTyping, setIsTyping] = useState(false);
@@ -153,11 +155,11 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       quickActions: [
         'Build my routine',
+        'How do I find my skin type?',
+        'Dark circles & puffy eyes',
         'I have acne',
         'My skin is dry',
-        "I'm oily",
-        'What should I use first?',
-        'Explain an ingredient'
+        'Order of Vitamin C & Retinol'
       ]
     }
   ];
@@ -188,12 +190,19 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
     } catch {}
   }, [messages]);
 
-  // Focus input and play brief greeting expression when opened
+  // Focus input, support Escape to close, and play brief greeting expression when opened
   useEffect(() => {
     if (!isOpen) {
       setHeaderTransientExpression(null);
       return;
     }
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
 
     setHeaderTransientExpression('greeting');
     const focusTimer = setTimeout(() => inputRef.current?.focus(), 150);
@@ -202,6 +211,7 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
     }, 1600);
 
     return () => {
+      window.removeEventListener('keydown', handleKeyDown);
       clearTimeout(focusTimer);
       clearTimeout(greetingTimer);
     };
@@ -285,7 +295,7 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
         sender: 'assistant',
         text: safeFallbackText,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        quickActions: ['Build my routine', 'I have acne & oily skin', 'Open Skin Analyst']
+        quickActions: ['Build my routine', 'I have acne & oily skin', 'Open Skin Analysis']
       };
       setMessages((prev) => {
         if (hasFirstToken) {
@@ -337,21 +347,21 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
             onMouseLeave={() => setIsLauncherHovered(false)}
             onFocus={() => setIsLauncherHovered(true)}
             onBlur={() => setIsLauncherHovered(false)}
-            className="group flex items-center gap-3 pl-2.5 pr-4 py-2.5 bg-[#181A19] hover:bg-[#202523] text-[#F7F5F0] rounded-full shadow-[0_14px_30px_-6px_rgba(18,20,19,0.55),0_0_0_1px_rgba(52,211,153,0.45)] border border-[#34D399]/60 hover:border-[#5EEAD4] transition-all hover:scale-[1.03] active:scale-95 focus:outline-hidden cursor-pointer"
+            className="group flex items-center gap-3 pl-2.5 pr-4 py-2.5 bg-[#181A19] hover:bg-[#202421] text-[#F7F5F0] rounded-full shadow-[0_14px_30px_-6px_rgba(18,20,19,0.55),0_0_0_1px_rgba(140,155,134,0.45)] border border-[#8C9B86]/70 hover:border-[#9CAF88] transition-all hover:scale-[1.03] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8C9B86] cursor-pointer"
             aria-label="Open AEGIS AI Skincare Guide"
           >
             <AegisAIAvatar
               size={34}
               expression={isLauncherHovered ? 'hover' : 'idle'}
             />
-            <div className="text-left">
+            <span className="block text-left">
               <span className="block text-xs font-mono-spec tracking-wider font-semibold uppercase text-[#F7F5F0]">
                 AEGIS AI
               </span>
               <span className="block text-[9.5px] text-[#D6D1C6] font-mono-spec">
                 Skincare Guide
               </span>
-            </div>
+            </span>
           </button>
         )}
       </div>
@@ -361,8 +371,9 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
         <div
           id="aegis-ai-chat-modal"
           role="dialog"
-          aria-label="AEGIS AI Chat Window"
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[calc(100vw-32px)] sm:w-[420px] h-[580px] max-h-[85vh] bg-[#F7F5F0] border border-[#B8B2A4] rounded-lg shadow-2xl flex flex-col overflow-hidden text-left"
+          aria-modal="true"
+          aria-label="AEGIS AI Skincare Guide"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[calc(100vw-32px)] sm:w-[420px] h-[560px] max-h-[82dvh] bg-[#F7F5F0] border border-[#B8B2A4] rounded-lg shadow-2xl flex flex-col overflow-hidden text-left"
         >
           {/* Header */}
           <div
@@ -378,7 +389,7 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
                     AEGIS AI
                   </span>
                 </div>
-                <p className="text-[10px] font-mono-spec text-[#8C9B86] tracking-wider">
+                <p className="text-[10px] font-mono-spec text-[#A7B69F] tracking-wider">
                   {isStreaming
                     ? 'Writing clinical protocol...'
                     : isTyping
@@ -391,7 +402,7 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
             <div className="flex items-center gap-1">
               <button
                 onClick={handleClearChat}
-                className="p-1.5 text-[#8C9B86] hover:text-[#FAF9F7] rounded transition-colors cursor-pointer"
+                className="p-1.5 text-[#A7B69F] hover:text-[#FAF9F7] rounded transition-colors cursor-pointer"
                 title="Reset conversation"
                 aria-label="Clear chat"
               >
@@ -400,7 +411,7 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
               <button
                 id="aegis-ai-close-btn"
                 onClick={() => setIsOpen(false)}
-                className="p-1.5 text-[#8C9B86] hover:text-[#FAF9F7] rounded transition-colors cursor-pointer"
+                className="p-1.5 text-[#A7B69F] hover:text-[#FAF9F7] rounded transition-colors cursor-pointer"
                 title="Close chat"
                 aria-label="Close chat window"
               >
@@ -412,16 +423,23 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
           {/* Messages Scroll Area */}
           <div className="flex-1 p-4 overflow-y-auto space-y-4 bg-[#FAF9F7] text-xs leading-relaxed">
             {/* Clinical Notice Tag */}
-            <div className="p-2.5 bg-[#F2EFE9] border border-[#E2DDD5] rounded-[4px] text-[10px] font-mono-spec text-[#5E645F] flex items-start gap-2">
-              <ShieldAlert className="w-3.5 h-3.5 text-[#526442] shrink-0 mt-0.5" />
+            <div className="p-2.5 bg-[#F2EFE9] border border-[#A39C8D] rounded-[4px] text-[10px] font-mono-spec text-[#383E39] flex items-start gap-2">
+              <ShieldAlert className="w-3.5 h-3.5 text-[#3A4A2E] shrink-0 mt-0.5" />
               <span>
                 Educational guide based on AEGIS formulas. Not medical advice. For clinical skin conditions, consult a certified dermatologist.
               </span>
             </div>
 
             {messages.map((msg) => (
-              <div
+              <motion.div
                 key={msg.id}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 14, scale: 0.985 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : { type: 'spring', stiffness: 360, damping: 28 }
+                }
                 className={`flex gap-2.5 ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 {msg.sender === 'assistant' && (
@@ -437,7 +455,7 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
                   className={`max-w-[85%] rounded-[6px] p-3 space-y-2.5 ${
                     msg.sender === 'user'
                       ? 'bg-[#1A1C1B] text-[#FAF9F7] rounded-br-none'
-                      : 'bg-[#F2EFE9] text-[#1A1C1B] border border-[#E2DDD5] rounded-bl-none shadow-2xs'
+                      : 'bg-[#F2EFE9] text-[#1A1C1B] border border-[#A39C8D] rounded-bl-none shadow-2xs'
                   }`}
                 >
                   <FormattedMessageContent
@@ -448,7 +466,7 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
 
                   {/* Recommended Products Card Grid */}
                   {msg.recommendedProducts && msg.recommendedProducts.length > 0 && (
-                    <div className="pt-2.5 border-t border-[#E2DDD5]/70 space-y-2">
+                    <div className="pt-2.5 border-t border-[#A39C8D]/70 space-y-2">
                       <span className="text-[9px] font-mono-spec font-bold uppercase tracking-wider text-[#526442] block">
                         RECOMMENDED FORMULATIONS
                       </span>
@@ -463,163 +481,181 @@ export const AegisAIChatbot: React.FC<AegisAIChatbotProps> = ({
                             <div
                               key={product.id}
                               onClick={() => onSelectProduct(product.id)}
-                              className="group/rec bg-[#FAF9F7] hover:bg-white border border-[#E2DDD5] hover:border-[#8C9B86] rounded-[4px] p-2.5 flex items-center gap-3 text-left transition-all cursor-pointer shadow-2xs"
+                              className="group/rec bg-[#FAF9F7] hover:bg-white border border-[#A39C8D] hover:border-[#8C9B86] rounded-[4px] p-2.5 flex items-center gap-3 text-left transition-all cursor-pointer shadow-2xs"
                             >
-                              <div className="w-13 h-13 shrink-0 rounded-[3px] overflow-hidden border border-[#E2DDD5]">
+                              <div className="w-13 h-13 shrink-0 rounded-[3px] overflow-hidden border border-[#A39C8D]">
                                 <ProductPackagingView product={product} size="xs" />
                               </div>
                               <div className="flex-1 min-w-0 space-y-0.5">
-                                <div className="flex items-center gap-1.5">
-                                  <span className="text-[8.5px] font-mono-spec text-[#5E645F] uppercase tracking-wider">
-                                    {product.stepNumber}
-                                  </span>
+                                  <div className="flex items-center gap-1.5">
+                                    <span className="text-[8.5px] font-mono-spec text-[#383E39] uppercase tracking-wider">
+                                      {product.stepNumber}
+                                    </span>
+                                  </div>
+                                  <h4 className="font-semibold text-xs text-[#1A1C1B] group-hover/rec:text-[#3A4A2E] transition-colors truncate flex items-center gap-1">
+                                    <span className="truncate">{product.name}</span>
+                                    <ArrowUpRight className="w-3 h-3 shrink-0 opacity-75 group-hover/rec:opacity-100" />
+                                  </h4>
+                                  <p className="text-[9.5px] font-mono-spec text-[#3A4A2E] truncate">
+                                    {keyActive}
+                                  </p>
+                                  <div className="flex items-center gap-2 pt-0.5">
+                                    <span className="text-[11px] font-mono-spec font-semibold text-[#1A1C1B]">
+                                      ₹{product.price.toLocaleString('en-IN')}
+                                    </span>
+                                    <span className="text-[9px] font-mono-spec text-[#383E39] underline decoration-[#3A4A2E]/60 group-hover/rec:text-[#3A4A2E]">
+                                      View details
+                                    </span>
+                                  </div>
                                 </div>
-                                <h4 className="font-semibold text-xs text-[#1A1C1B] group-hover/rec:text-[#526442] transition-colors truncate flex items-center gap-1">
-                                  <span className="truncate">{product.name}</span>
-                                  <ArrowUpRight className="w-3 h-3 shrink-0 opacity-60 group-hover/rec:opacity-100" />
-                                </h4>
-                                <p className="text-[9.5px] font-mono-spec text-[#526442] truncate">
-                                  {keyActive}
-                                </p>
-                                <div className="flex items-center gap-2 pt-0.5">
-                                  <span className="text-[11px] font-mono-spec font-semibold text-[#1A1C1B]">
-                                    ₹{product.price.toLocaleString('en-IN')}
-                                  </span>
-                                  <span className="text-[9px] font-mono-spec text-[#5E645F] underline decoration-[#8C9B86]/60 group-hover/rec:text-[#526442]">
-                                    View details
-                                  </span>
-                                </div>
-                              </div>
 
-                              <div className="flex items-center shrink-0">
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    onAddToCart(product, 1);
-                                    setAddedProductIds((prev) => ({ ...prev, [product.id]: true }));
-                                    setTimeout(() => {
-                                      setAddedProductIds((prev) => ({ ...prev, [product.id]: false }));
-                                    }, 1400);
-                                  }}
-                                  className={`px-2.5 py-1.5 text-[10px] font-mono-spec rounded-[3px] uppercase tracking-wider flex items-center gap-1 cursor-pointer transition-colors shadow-xs ${
-                                    isAdded
-                                      ? 'bg-[#1A1C1B] text-[#D3C9B8]'
-                                      : 'bg-[#526442] hover:bg-[#3E453D] text-[#FAF9F7]'
-                                  }`}
-                                  title="Add to Bag"
-                                >
-                                  {isAdded ? (
-                                    <>
-                                      <Check className="w-3 h-3 text-[#8C9B86]" />
-                                      <span>Added</span>
-                                    </>
-                                  ) : (
-                                    <>
-                                      <ShoppingBag className="w-3 h-3" />
-                                      <span>Add to Bag</span>
-                                    </>
-                                  )}
-                                </button>
+                                <div className="flex items-center shrink-0">
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      onAddToCart(product, 1);
+                                      setAddedProductIds((prev) => ({ ...prev, [product.id]: true }));
+                                      setTimeout(() => {
+                                        setAddedProductIds((prev) => ({ ...prev, [product.id]: false }));
+                                      }, 1400);
+                                    }}
+                                    className={`px-2.5 py-1.5 text-[10px] font-mono-spec rounded-[3px] uppercase tracking-wider flex items-center gap-1 cursor-pointer transition-colors shadow-xs ${
+                                      isAdded
+                                        ? 'bg-[#1A1C1B] text-[#E4EAE3]'
+                                        : 'bg-[#3A4A2E] hover:bg-[#2B3821] text-[#FAF9F7]'
+                                    }`}
+                                    title="Add to Bag"
+                                  >
+                                    {isAdded ? (
+                                      <>
+                                        <Check className="w-3 h-3 text-[#A7B69F]" />
+                                        <span>Added</span>
+                                      </>
+                                    ) : (
+                                      <>
+                                        <ShoppingBag className="w-3 h-3" />
+                                        <span>Add to Bag</span>
+                                      </>
+                                    )}
+                                  </button>
+                                </div>
                               </div>
-                            </div>
-                          );
-                        })}
+                            );
+                          })}
+                        </div>
                       </div>
+                    )}
+
+                    {/* Quick Action Suggestion Chips */}
+                    {msg.quickActions && msg.quickActions.length > 0 && (
+                      <div className="pt-2 border-t border-[#A39C8D]/70 flex flex-wrap gap-1.5">
+                        {msg.quickActions.map((action, idx) => (
+                          <button
+                            key={idx}
+                            onClick={() => {
+                              const lower = action.toLowerCase();
+                              if (
+                                lower.includes('quiz') ||
+                                lower.includes('skin analyst') ||
+                                lower.includes('skin analysis')
+                              ) {
+                                setIsOpen(false);
+                                onOpenQuiz();
+                              } else {
+                                handleSend(action);
+                              }
+                            }}
+                            className="px-2 py-1 bg-[#FAF9F7] hover:bg-[#F2EFE9] text-[#3A4A2E] border border-[#9E9788] rounded-full text-[10px] font-mono-spec tracking-tight transition-colors text-left cursor-pointer"
+                          >
+                            {action}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+
+                    <div className="flex justify-end text-[8.5px] font-mono-spec text-[#383E39]">
+                      {msg.timestamp}
+                    </div>
+                  </div>
+
+                  {msg.sender === 'user' && (
+                    <div className="w-6 h-6 rounded-full bg-[#1A1C1B] text-[#FAF9F7] flex items-center justify-center shrink-0 mt-1">
+                      <User className="w-3.5 h-3.5" />
                     </div>
                   )}
-
-                  {/* Quick Action Suggestion Chips */}
-                  {msg.quickActions && msg.quickActions.length > 0 && (
-                    <div className="pt-2 border-t border-[#E2DDD5]/50 flex flex-wrap gap-1.5">
-                      {msg.quickActions.map((action, idx) => (
-                        <button
-                          key={idx}
-                          onClick={() => {
-                            const lower = action.toLowerCase();
-                            if (lower.includes('quiz') || lower.includes('skin analyst')) {
-                              setIsOpen(false);
-                              onOpenQuiz();
-                            } else {
-                              handleSend(action);
-                            }
-                          }}
-                          className="px-2 py-1 bg-[#FAF9F7] hover:bg-[#F2EFE9] text-[#526442] border border-[#E2DDD5] rounded-full text-[10px] font-mono-spec tracking-tight transition-colors text-left"
-                        >
-                          {action}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-
-                  <div className="flex justify-end text-[8px] font-mono-spec text-[#8F948C]">
-                    {msg.timestamp}
-                  </div>
-                </div>
-
-                {msg.sender === 'user' && (
-                  <div className="w-6 h-6 rounded-full bg-[#1A1C1B] text-[#FAF9F7] flex items-center justify-center shrink-0 mt-1">
-                    <User className="w-3.5 h-3.5" />
-                  </div>
-                )}
-              </div>
-            ))}
+                </motion.div>
+              ))}
 
             {/* Typing Indicator */}
             {isTyping && (
-              <div className="flex items-center gap-2 text-[#5E645F] text-xs font-mono-spec">
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : { type: 'spring', stiffness: 360, damping: 28 }
+                }
+                className="flex items-center gap-2 text-[#383E39] text-xs font-mono-spec"
+              >
                 <AegisAIAvatar size={24} expression="thinking" />
-                <div className="bg-[#F2EFE9] border border-[#E2DDD5] rounded-full px-3 py-1.5 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 bg-[#526442] rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
-                  <span className="w-1.5 h-1.5 bg-[#526442] rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
-                  <span className="w-1.5 h-1.5 bg-[#526442] rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
+                <div className="bg-[#F2EFE9] border border-[#A39C8D] rounded-full px-3 py-1.5 flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 bg-[#3A4A2E] rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
+                  <span className="w-1.5 h-1.5 bg-[#3A4A2E] rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
+                  <span className="w-1.5 h-1.5 bg-[#3A4A2E] rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
                 </div>
-              </div>
+              </motion.div>
             )}
 
             <div ref={messagesEndRef} />
           </div>
 
           {/* Quick Starter Chips (Above Input) */}
-          <div className="px-3 py-2 bg-[#F2EFE9] border-t border-[#E2DDD5] flex items-center gap-1.5 overflow-x-auto whitespace-nowrap text-[10px] font-mono-spec">
-            <span className="text-[#8F948C] text-[9px] uppercase tracking-wider shrink-0">Ask:</span>
+          <div className="px-3 py-2 bg-[#F2EFE9] border-t border-[#A39C8D] flex items-center gap-1.5 overflow-x-auto whitespace-nowrap text-[10px] font-mono-spec">
+            <span className="text-[#4A504B] font-semibold text-[9px] uppercase tracking-wider shrink-0">Ask:</span>
             <button
+              type="button"
               onClick={() => handleSend('Build my routine')}
-              className="px-2 py-0.5 bg-[#FAF9F7] hover:bg-[#F2EFE9] border border-[#E2DDD5] rounded text-[#1A1C1B] shrink-0"
+              className="px-2 py-0.5 bg-[#FAF9F7] hover:bg-[#EAE5D9] border border-[#9E9788] rounded text-[#1A1C1B] shrink-0 cursor-pointer"
             >
               Build Routine
             </button>
             <button
+              type="button"
               onClick={() => handleSend('I have acne & oily skin')}
-              className="px-2 py-0.5 bg-[#FAF9F7] hover:bg-[#F2EFE9] border border-[#E2DDD5] rounded text-[#1A1C1B] shrink-0"
+              className="px-2 py-0.5 bg-[#FAF9F7] hover:bg-[#EAE5D9] border border-[#9E9788] rounded text-[#1A1C1B] shrink-0 cursor-pointer"
             >
               Acne / Oil
             </button>
             <button
+              type="button"
               onClick={() => handleSend('My skin is dry after shaving')}
-              className="px-2 py-0.5 bg-[#FAF9F7] hover:bg-[#F2EFE9] border border-[#E2DDD5] rounded text-[#1A1C1B] shrink-0"
+              className="px-2 py-0.5 bg-[#FAF9F7] hover:bg-[#EAE5D9] border border-[#9E9788] rounded text-[#1A1C1B] shrink-0 cursor-pointer"
             >
               Razor Burn
             </button>
             <button
+              type="button"
               onClick={() => handleSend('Tell me about sunscreen')}
-              className="px-2 py-0.5 bg-[#FAF9F7] hover:bg-[#F2EFE9] border border-[#E2DDD5] rounded text-[#1A1C1B] shrink-0"
+              className="px-2 py-0.5 bg-[#FAF9F7] hover:bg-[#EAE5D9] border border-[#9E9788] rounded text-[#1A1C1B] shrink-0 cursor-pointer"
             >
               SPF 50
             </button>
           </div>
 
           {/* Message Input Box */}
-          <div className="p-3 bg-[#FAF9F7] border-t border-[#E2DDD5] flex items-end gap-2">
+          <div className="p-3 bg-[#FAF9F7] border-t border-[#A39C8D] flex items-end gap-2">
             <textarea
               ref={inputRef}
               id="aegis-ai-input"
+              aria-label="Ask AEGIS AI a skincare question"
               rows={1}
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder="Ask about skin concerns, ingredients, or routine..."
-              className="flex-1 resize-none bg-white border border-[#E2DDD5] rounded-[4px] px-3 py-2 text-xs text-[#1A1C1B] placeholder:text-[#8F948C] focus:outline-hidden focus:border-[#526442] max-h-24"
+              className="flex-1 resize-none bg-white border border-[#9E9788] rounded-[4px] px-3 py-2 text-xs text-[#1A1C1B] placeholder:text-[#383E39] focus:outline-hidden focus:border-[#3A4A2E] max-h-24"
             />
             <button
               id="aegis-ai-send-btn"

@@ -1,35 +1,60 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { NavView, Product, CartItem, PurchaseType, DeliveryFrequency } from './types';
 import { PRODUCTS } from './data/products';
 import { AnnouncementBar } from './components/AnnouncementBar';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { GlobalScrollAtmosphere } from './components/GlobalScrollAtmosphere';
+import { AmbientGridBackground } from './components/AmbientGridBackground';
 import { ProtocolSpotlightStage } from './components/ProtocolSpotlightStage';
 import { BrandPhilosophy } from './components/BrandPhilosophy';
 import { ClinicalComparison } from './components/ClinicalComparison';
 import { CustomerReviews } from './components/CustomerReviews';
 import { FrequentlyAskedQuestions } from './components/FrequentlyAskedQuestions';
 import { NewsletterSection } from './components/NewsletterSection';
-import { ProductDetailModal } from './components/ProductDetailModal';
-import { SkinAnalystView } from './components/SkinAnalystView';
-import { ShopView } from './components/ShopView';
-import { RoutinesView } from './components/RoutinesView';
-import { IngredientsView } from './components/IngredientsView';
-import { JournalView } from './components/JournalView';
-import { AboutView } from './components/AboutView';
-import { CartDrawer } from './components/CartDrawer';
-import { WishlistDrawer } from './components/WishlistDrawer';
-import { SearchModal } from './components/SearchModal';
-import { CheckoutModal } from './components/CheckoutModal';
-import { TrustPolicyModal, TrustPolicyTab } from './components/TrustPolicyModal';
 import { Footer } from './components/Footer';
 import { Toast } from './components/Toast';
-import { AegisAIChatbot } from './components/AegisAIChatbot';
+import type { TrustPolicyTab } from './components/TrustPolicyModal';
 import { useAssetPreload } from './hooks/useAssetPreload';
 import { useEditorialHeadingReveal } from './hooks/useEditorialHeadingReveal';
+import { applyDocumentSeo, getProductPath, getViewPath, resolveLocationToView } from './utils/seoRoutes';
 import { ChevronUp } from 'lucide-react';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'motion/react';
+
+const ProductDetailModal = lazy(() => import('./components/ProductDetailModal'));
+const ProductDetailView = lazy(() => import('./components/ProductDetailView'));
+const SkinAnalystView = lazy(() =>
+  import('./components/SkinAnalystView').then((m) => ({ default: m.SkinAnalystView }))
+);
+const ShopView = lazy(() =>
+  import('./components/ShopView').then((m) => ({ default: m.ShopView }))
+);
+const IngredientsView = lazy(() =>
+  import('./components/IngredientsView').then((m) => ({ default: m.IngredientsView }))
+);
+const JournalView = lazy(() =>
+  import('./components/JournalView').then((m) => ({ default: m.JournalView }))
+);
+const AboutView = lazy(() =>
+  import('./components/AboutView').then((m) => ({ default: m.AboutView }))
+);
+const CartDrawer = lazy(() =>
+  import('./components/CartDrawer').then((m) => ({ default: m.CartDrawer }))
+);
+const WishlistDrawer = lazy(() =>
+  import('./components/WishlistDrawer').then((m) => ({ default: m.WishlistDrawer }))
+);
+const SearchModal = lazy(() =>
+  import('./components/SearchModal').then((m) => ({ default: m.SearchModal }))
+);
+const CheckoutModal = lazy(() =>
+  import('./components/CheckoutModal').then((m) => ({ default: m.CheckoutModal }))
+);
+const TrustPolicyModal = lazy(() =>
+  import('./components/TrustPolicyModal').then((m) => ({ default: m.TrustPolicyModal }))
+);
+const AegisAIChatbot = lazy(() =>
+  import('./components/AegisAIChatbot').then((m) => ({ default: m.AegisAIChatbot }))
+);
 
 export function App() {
   useAssetPreload();
@@ -95,7 +120,14 @@ export function App() {
     syncImages();
   }, []);
 
-  const [currentView, setCurrentView] = useState<NavView>('home');
+  const [currentView, setCurrentView] = useState<NavView>(() => {
+    if (typeof window === 'undefined') return 'home';
+    return resolveLocationToView(window.location.pathname, window.location.hash).view;
+  });
+  const [routeProductId, setRouteProductId] = useState<string | null>(() => {
+    if (typeof window === 'undefined') return null;
+    return resolveLocationToView(window.location.pathname, window.location.hash).productId || null;
+  });
   const [journalInitialArticleId, setJournalInitialArticleId] = useState<string | null>(null);
   const [selectedProductId, setSelectedProductId] = useState<string | null>(null);
 
@@ -197,60 +229,83 @@ export function App() {
     } catch {}
   }, [wishlistIds]);
 
+  const activeRouteProduct = routeProductId
+    ? PRODUCTS.find((p) => p.id === routeProductId) || null
+    : null;
+
   useEffect(() => {
-    const handleHash = () => {
-      const hash = window.location.hash.replace('#', '');
-      if (hash === 'sagar') {
-        setCurrentView('about');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
+    applyDocumentSeo(currentView, activeRouteProduct);
+  }, [currentView, activeRouteProduct]);
+
+  useEffect(() => {
+    const syncRouteFromLocation = () => {
+      const { view, normalizedPath, shouldReplaceHistory, productId } = resolveLocationToView(
+        window.location.pathname,
+        window.location.hash
+      );
+      setCurrentView(view);
+      setRouteProductId(productId || null);
+      if (shouldReplaceHistory && window.location.pathname + window.location.hash !== normalizedPath) {
+        window.history.replaceState(null, '', normalizedPath);
       }
-      if (hash === 'quiz') {
-        setCurrentView('skin-analyst');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
-      if (hash === 'tracker') {
-        setCurrentView('home');
-        window.history.replaceState(null, '', '#home');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
-      const validViews: NavView[] = [
-        'home',
-        'shop',
-        'skin-analyst',
-        'routines',
-        'ingredients',
-        'journal',
-        'about'
-      ];
-      if (validViews.includes(hash as NavView)) {
-        setCurrentView(hash as NavView);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.location.hash === '#aegis-home-faq') {
+        setTimeout(() => {
+          document.getElementById('aegis-home-faq')?.scrollIntoView({ behavior: 'smooth' });
+        }, 120);
       }
     };
-    handleHash();
-    window.addEventListener('hashchange', handleHash);
-    return () => window.removeEventListener('hashchange', handleHash);
+
+    syncRouteFromLocation();
+    window.addEventListener('popstate', syncRouteFromLocation);
+    window.addEventListener('hashchange', syncRouteFromLocation);
+    return () => {
+      window.removeEventListener('popstate', syncRouteFromLocation);
+      window.removeEventListener('hashchange', syncRouteFromLocation);
+    };
   }, []);
 
   const changeView = (view: NavView) => {
-    if (view === 'skin-analyst' || view === 'quiz') {
-      setCurrentView('skin-analyst');
-      window.location.hash = 'skin-analyst';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
+    const normalizedView: NavView =
+      view === 'quiz' || view === 'skin-analyst' || view === 'routines'
+        ? 'skin-analysis'
+        : view;
+    const targetPath = getViewPath(normalizedView, activeRouteProduct);
+    if (normalizedView !== 'product') {
+      setRouteProductId(null);
     }
-    setCurrentView(view);
-    window.location.hash = view;
+    setCurrentView(normalizedView);
+    if (window.location.pathname !== targetPath || window.location.hash) {
+      window.history.pushState(null, '', targetPath);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const openProductFullPage = (product: Product) => {
+    const targetPath = getProductPath(product);
+    setRouteProductId(product.id);
+    setCurrentView('product');
+    setSelectedProductId(null);
+    setRecentlyViewedIds((prev) => {
+      const filtered = prev.filter((id) => id !== product.id);
+      const updated = [product.id, ...filtered].slice(0, 6);
+      try {
+        localStorage.setItem('aegis_recently_viewed', JSON.stringify(updated));
+      } catch {}
+      return updated;
+    });
+    if (window.location.pathname !== targetPath || window.location.hash) {
+      window.history.pushState(null, '', targetPath);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const openJournalArticle = (articleId: string) => {
     setJournalInitialArticleId(articleId);
+    setRouteProductId(null);
     setCurrentView('journal');
-    window.location.hash = 'journal';
+    if (window.location.pathname !== '/journal' || window.location.hash) {
+      window.history.pushState(null, '', '/journal');
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -429,6 +484,9 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#EAE5D9] text-[#121413] font-sans antialiased flex flex-col justify-between selection:bg-[#3A4A2E] selection:text-[#F7F5F0] relative">
+      {/* Continuous Shared Ambient Architectural Grid & Scroll Atmosphere Across All Views */}
+      <AmbientGridBackground />
+
       {/* Quick Scroll-to-Top Floating Button */}
       <AnimatePresence>
         {showScrollTop && (
@@ -439,7 +497,7 @@ export function App() {
             exit={{ opacity: 0, scale: 0.8, y: 16 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="fixed bottom-6 left-5 sm:left-6 z-40 p-2.5 rounded-full bg-[#F7F5F0]/95 hover:bg-[#3A4A2E] text-[#121413] hover:text-[#F7F5F0] border border-[#B8B2A4] shadow-md backdrop-blur-md cursor-pointer flex items-center justify-center hover:scale-105 active:scale-90 transition-all"
+            className="fixed bottom-5 left-4 sm:bottom-6 sm:left-6 z-40 p-2.5 rounded-full bg-[#F7F5F0]/95 hover:bg-[#3A4A2E] text-[#0B0D0C] hover:text-[#F7F5F0] border border-[#9E9788] shadow-md backdrop-blur-md cursor-pointer flex items-center justify-center hover:scale-105 active:scale-90 transition-all"
             aria-label="Scroll to top"
             title="Scroll to top"
           >
@@ -471,12 +529,9 @@ export function App() {
       />
 
       {/* Main Content Views */}
-      <main id="main-content" className="flex-1" tabIndex={-1}>
+      <main id="main-content" className="flex-1 relative z-10" tabIndex={-1}>
         {currentView === 'home' && (
-          <div className="relative bg-[#EAE5D9] text-[#121413]">
-            {/* Continuous Top-to-Bottom Synchronized Background 3D Layer */}
-            <GlobalScrollAtmosphere />
-
+          <div className="relative bg-transparent text-[#121413]">
             <div className="relative z-10">
               {/* 1. Sole Flagship Hero: AEGIS CLEAR ROUTINE (Purify, Clear, Shield 3D Triad) */}
               <Hero
@@ -529,55 +584,86 @@ export function App() {
           </div>
         )}
 
-        {currentView === 'shop' && (
-          <ShopView
-            onSelectProduct={handleSelectProduct}
-            onAddToCart={handleAddToCart}
-            onToggleWishlist={handleToggleWishlist}
-            wishlistIds={wishlistIds}
-            recentlyViewedIds={recentlyViewedIds}
-          />
-        )}
+        <Suspense
+          fallback={
+            currentView !== 'home' ? (
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center text-xs font-mono-spec uppercase tracking-widest text-[#2D332E]">
+                Loading Formulation View...
+              </div>
+            ) : null
+          }
+        >
+          {currentView === 'shop' && (
+            <ShopView
+              onSelectProduct={handleSelectProduct}
+              onAddToCart={handleAddToCart}
+              onToggleWishlist={handleToggleWishlist}
+              wishlistIds={wishlistIds}
+              recentlyViewedIds={recentlyViewedIds}
+            />
+          )}
 
-        {(currentView === 'skin-analyst' || currentView === 'quiz') && (
-          <SkinAnalystView
-            setCurrentView={changeView}
-            onSelectProduct={handleSelectProduct}
-            onAddToCart={handleAddToCart}
-            onAddMultipleToCart={handleAddMultipleToCart}
-            onOpenJournalArticle={openJournalArticle}
-          />
-        )}
+          {currentView === 'product' && activeRouteProduct && (
+            <ProductDetailView
+              product={activeRouteProduct}
+              setCurrentView={changeView}
+              onAddToCart={handleAddToCart}
+              onAddMultipleToCart={handleAddMultipleToCart}
+              onToggleWishlist={handleToggleWishlist}
+              onSelectProduct={(productId) => {
+                const nextProd = PRODUCTS.find((p) => p.id === productId);
+                if (nextProd) openProductFullPage(nextProd);
+              }}
+              isWishlisted={wishlistIds.includes(activeRouteProduct.id)}
+              onShowToast={showToast}
+            />
+          )}
 
-        {currentView === 'routines' && (
-          <RoutinesView
-            setCurrentView={changeView}
-            onSelectProduct={handleSelectProduct}
-            onAddToCart={handleAddToCart}
-            onAddMultipleToCart={handleAddMultipleToCart}
-          />
-        )}
+          {currentView === 'product' && !activeRouteProduct && (
+            <ShopView
+              onSelectProduct={handleSelectProduct}
+              onAddToCart={handleAddToCart}
+              onToggleWishlist={handleToggleWishlist}
+              wishlistIds={wishlistIds}
+              recentlyViewedIds={recentlyViewedIds}
+            />
+          )}
 
-        {currentView === 'ingredients' && (
-          <IngredientsView
-            setCurrentView={changeView}
-            onSelectProduct={handleSelectProduct}
-          />
-        )}
+          {(currentView === 'skin-analysis' ||
+            currentView === 'skin-analyst' ||
+            currentView === 'routines' ||
+            currentView === 'quiz') && (
+            <SkinAnalystView
+              setCurrentView={changeView}
+              onSelectProduct={handleSelectProduct}
+              onAddToCart={handleAddToCart}
+              onAddMultipleToCart={handleAddMultipleToCart}
+              onOpenJournalArticle={openJournalArticle}
+              onShowToast={showToast}
+            />
+          )}
 
-        {currentView === 'journal' && (
-          <JournalView
-            setCurrentView={changeView}
-            onSelectProduct={handleSelectProduct}
-            onAddToCart={handleAddToCart}
-            initialArticleId={journalInitialArticleId}
-            onConsumeInitialArticle={() => setJournalInitialArticleId(null)}
-          />
-        )}
+          {currentView === 'ingredients' && (
+            <IngredientsView
+              setCurrentView={changeView}
+              onSelectProduct={handleSelectProduct}
+            />
+          )}
 
-        {currentView === 'about' && (
-          <AboutView setCurrentView={changeView} />
-        )}
+          {currentView === 'journal' && (
+            <JournalView
+              setCurrentView={changeView}
+              onSelectProduct={handleSelectProduct}
+              onAddToCart={handleAddToCart}
+              initialArticleId={journalInitialArticleId}
+              onConsumeInitialArticle={() => setJournalInitialArticleId(null)}
+            />
+          )}
+
+          {currentView === 'about' && (
+            <AboutView setCurrentView={changeView} />
+          )}
+        </Suspense>
       </main>
 
       {/* Dark Editorial Footer */}
@@ -586,82 +672,103 @@ export function App() {
         onOpenTrustPolicy={handleOpenTrustPolicy}
       />
 
-      {/* Cart Drawer */}
-      <CartDrawer
-        isOpen={isCartOpen}
-        onClose={() => setIsCartOpen(false)}
-        items={cartItems}
-        onUpdateQuantity={handleUpdateQuantity}
-        onRemoveItem={handleRemoveItem}
-        onUpdateSubscription={handleUpdateCartSubscription}
-        onOpenCheckout={() => {
-          setIsCartOpen(false);
-          setIsCheckoutOpen(true);
-        }}
-        setCurrentView={changeView}
-      />
-
-      {/* Wishlist Drawer */}
-      <WishlistDrawer
-        isOpen={isWishlistOpen}
-        onClose={() => setIsWishlistOpen(false)}
-        wishlistIds={wishlistIds}
-        onToggleWishlist={handleToggleWishlist}
-        onAddToCart={handleAddToCart}
-        onSelectProduct={handleSelectProduct}
-        setCurrentView={changeView}
-      />
-
-      {/* Global Search Modal */}
-      <SearchModal
-        isOpen={isSearchOpen}
-        onClose={() => setIsSearchOpen(false)}
-        onSelectProduct={handleSelectProduct}
-        setCurrentView={changeView}
-      />
-
-      {/* Product Detail Modal */}
-      <AnimatePresence mode="wait">
-        {selectedProduct && (
-          <ProductDetailModal
-            key={selectedProduct.id}
-            product={selectedProduct}
-            onClose={() => setSelectedProductId(null)}
-            onAddToCart={handleAddToCart}
-            onAddMultipleToCart={handleAddMultipleToCart}
-            onToggleWishlist={handleToggleWishlist}
-            onSelectProduct={handleSelectProduct}
-            isWishlisted={wishlistIds.includes(selectedProduct.id)}
-            onShowToast={showToast}
+      {/* Lazy Modals & Drawers */}
+      {isCartOpen && (
+        <Suspense fallback={null}>
+          <CartDrawer
+            isOpen={isCartOpen}
+            onClose={() => setIsCartOpen(false)}
+            items={cartItems}
+            onUpdateQuantity={handleUpdateQuantity}
+            onRemoveItem={handleRemoveItem}
+            onUpdateSubscription={handleUpdateCartSubscription}
+            onOpenCheckout={() => {
+              setIsCartOpen(false);
+              setIsCheckoutOpen(true);
+            }}
+            setCurrentView={changeView}
+            onAddToCart={(product) => handleAddToCart(product, 1)}
           />
-        )}
-      </AnimatePresence>
+        </Suspense>
+      )}
 
-      {/* Checkout Modal */}
-      <CheckoutModal
-        isOpen={isCheckoutOpen}
-        onClose={() => setIsCheckoutOpen(false)}
-        items={cartItems}
-        onClearCart={handleClearCart}
-      />
+      {isWishlistOpen && (
+        <Suspense fallback={null}>
+          <WishlistDrawer
+            isOpen={isWishlistOpen}
+            onClose={() => setIsWishlistOpen(false)}
+            wishlistIds={wishlistIds}
+            onToggleWishlist={handleToggleWishlist}
+            onAddToCart={handleAddToCart}
+            onSelectProduct={handleSelectProduct}
+            setCurrentView={changeView}
+          />
+        </Suspense>
+      )}
 
-      {/* Trust, Legal Policies & Contact Modal */}
-      <TrustPolicyModal
-        isOpen={isTrustPolicyOpen}
-        initialTab={trustPolicyTab}
-        onClose={() => setIsTrustPolicyOpen(false)}
-        onNavigateShop={() => changeView('shop')}
-      />
+      {isSearchOpen && (
+        <Suspense fallback={null}>
+          <SearchModal
+            isOpen={isSearchOpen}
+            onClose={() => setIsSearchOpen(false)}
+            onSelectProduct={handleSelectProduct}
+            setCurrentView={changeView}
+          />
+        </Suspense>
+      )}
+
+      <Suspense fallback={null}>
+        <AnimatePresence mode="wait">
+          {selectedProduct && (
+            <ProductDetailModal
+              key={selectedProduct.id}
+              product={selectedProduct}
+              onClose={() => setSelectedProductId(null)}
+              onAddToCart={handleAddToCart}
+              onAddMultipleToCart={handleAddMultipleToCart}
+              onToggleWishlist={handleToggleWishlist}
+              onSelectProduct={handleSelectProduct}
+              onOpenFullPage={openProductFullPage}
+              isWishlisted={wishlistIds.includes(selectedProduct.id)}
+              onShowToast={showToast}
+            />
+          )}
+        </AnimatePresence>
+      </Suspense>
+
+      {isCheckoutOpen && (
+        <Suspense fallback={null}>
+          <CheckoutModal
+            isOpen={isCheckoutOpen}
+            onClose={() => setIsCheckoutOpen(false)}
+            items={cartItems}
+            onClearCart={handleClearCart}
+          />
+        </Suspense>
+      )}
+
+      {isTrustPolicyOpen && (
+        <Suspense fallback={null}>
+          <TrustPolicyModal
+            isOpen={isTrustPolicyOpen}
+            initialTab={trustPolicyTab}
+            onClose={() => setIsTrustPolicyOpen(false)}
+            onNavigateShop={() => changeView('shop')}
+          />
+        </Suspense>
+      )}
 
       {/* Global Toast Notification */}
       <Toast message={toastMessage} onClose={() => setToastMessage(null)} />
 
       {/* AEGIS AI Skincare Guide Chatbot */}
-      <AegisAIChatbot
-        onSelectProduct={handleSelectProduct}
-        onAddToCart={handleAddToCart}
-        onOpenQuiz={() => changeView('skin-analyst')}
-      />
+      <Suspense fallback={null}>
+        <AegisAIChatbot
+          onSelectProduct={handleSelectProduct}
+          onAddToCart={handleAddToCart}
+          onOpenQuiz={() => changeView('skin-analysis')}
+        />
+      </Suspense>
     </div>
   );
 }

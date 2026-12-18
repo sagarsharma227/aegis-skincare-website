@@ -2,6 +2,7 @@ export type NavView =
   | 'home'
   | 'shop'
   | 'product'
+  | 'skin-analysis'
   | 'skin-analyst'
   | 'quiz'
   | 'routines'
@@ -81,6 +82,8 @@ export interface ProductReview {
   verified?: boolean;
   verifiedBuyer?: boolean;
   skinType?: string;
+  routineProtocol?: string;
+  usageDuration?: string;
   productName?: string;
   title: string;
   comment: string;

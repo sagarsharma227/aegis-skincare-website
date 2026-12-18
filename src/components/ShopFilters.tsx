@@ -82,7 +82,7 @@ export const ShopFilters: React.FC<ShopFiltersProps> = ({
               className={`group cursor-pointer p-3 sm:p-4 border rounded-[3px] transition-colors text-center flex flex-col items-center justify-center min-h-[75px] sm:min-h-[85px] select-none ${
                 isActive
                   ? 'bg-[#3A4A2E] border-[#3A4A2E] text-[#F7F5F0]'
-                  : 'bg-[#EAE5D9] border-[#B8B2A4] text-[#3F4540] hover:border-[#3A4A2E] hover:text-[#121413]'
+                  : 'bg-[#EAE5D9] border-[#9E9788] text-[#2D332E] hover:border-[#3A4A2E] hover:text-[#121413]'
               }`}
             >
               <span
@@ -102,8 +102,8 @@ export const ShopFilters: React.FC<ShopFiltersProps> = ({
   };
 
   return (
-    <div className="bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] p-6 sm:p-8 space-y-6">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 border-b border-[#B8B2A4] pb-5">
+    <div className="bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] p-6 sm:p-8 space-y-6">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 border-b border-[#9E9788] pb-5">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-2 text-[10px] font-mono-spec tracking-[0.2em] uppercase text-[#3A4A2E] font-semibold">
             <Filter className="w-3.5 h-3.5" />
@@ -118,7 +118,7 @@ export const ShopFilters: React.FC<ShopFiltersProps> = ({
               ? 'Shop by Category'
               : 'Shop by Skin Type'}
           </h2>
-          <p className="font-sans text-[#3F4540] text-xs sm:text-sm max-w-xl">
+          <p className="font-sans text-[#2D332E] text-xs sm:text-sm max-w-xl">
             {viewMode === 'all'
               ? 'Select targeted concerns, formula steps, and specific skin profiles.'
               : activeTab === 'concern'
@@ -130,7 +130,7 @@ export const ShopFilters: React.FC<ShopFiltersProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="flex items-center gap-1 bg-[#EAE5D9] p-1 border border-[#B8B2A4] rounded-[3px]">
+          <div className="flex items-center gap-1 bg-[#EAE5D9] p-1 border border-[#9E9788] rounded-[3px]">
             <button
               id="shop-filter-tab-concern"
               type="button"
@@ -141,7 +141,7 @@ export const ShopFilters: React.FC<ShopFiltersProps> = ({
               className={`px-3 py-1.5 rounded-[2px] text-xs font-mono-spec uppercase font-semibold tracking-wider transition-colors whitespace-nowrap cursor-pointer ${
                 viewMode === 'tabs' && activeTab === 'concern'
                   ? 'bg-[#3A4A2E] text-[#F7F5F0]'
-                  : 'text-[#3F4540] hover:text-[#121413]'
+                  : 'text-[#2D332E] hover:text-[#121413]'
               }`}
             >
               CONCERN
@@ -157,7 +157,7 @@ export const ShopFilters: React.FC<ShopFiltersProps> = ({
               className={`px-3 py-1.5 rounded-[2px] text-xs font-mono-spec uppercase font-semibold tracking-wider transition-colors whitespace-nowrap cursor-pointer ${
                 viewMode === 'tabs' && activeTab === 'category'
                   ? 'bg-[#3A4A2E] text-[#F7F5F0]'
-                  : 'text-[#3F4540] hover:text-[#121413]'
+                  : 'text-[#2D332E] hover:text-[#121413]'
               }`}
             >
               CATEGORY
@@ -173,7 +173,7 @@ export const ShopFilters: React.FC<ShopFiltersProps> = ({
               className={`px-3 py-1.5 rounded-[2px] text-xs font-mono-spec uppercase font-semibold tracking-wider transition-colors whitespace-nowrap cursor-pointer ${
                 viewMode === 'tabs' && activeTab === 'skintype'
                   ? 'bg-[#3A4A2E] text-[#F7F5F0]'
-                  : 'text-[#3F4540] hover:text-[#121413]'
+                  : 'text-[#2D332E] hover:text-[#121413]'
               }`}
             >
               SKIN TYPE
@@ -187,7 +187,7 @@ export const ShopFilters: React.FC<ShopFiltersProps> = ({
             className={`px-3 py-1.5 text-xs font-mono-spec rounded-[3px] border transition-colors cursor-pointer whitespace-nowrap ${
               viewMode === 'all'
                 ? 'bg-[#3A4A2E] text-[#F7F5F0] border-[#3A4A2E] font-semibold'
-                : 'bg-[#EAE5D9] text-[#121413] border-[#B8B2A4] hover:border-[#3A4A2E]'
+                : 'bg-[#EAE5D9] text-[#121413] border-[#9E9788] hover:border-[#3A4A2E]'
             }`}
           >
             {viewMode === 'all' ? 'TABS VIEW' : 'EXPAND ALL'}
@@ -198,7 +198,7 @@ export const ShopFilters: React.FC<ShopFiltersProps> = ({
               id="shop-filter-clear-top-btn"
               type="button"
               onClick={onResetAll}
-              className="px-2.5 py-1.5 text-[11px] font-mono-spec text-[#3A4A2E] hover:text-[#121413] border border-[#B8B2A4] rounded-[3px] bg-[#EAE5D9] hover:border-[#3A4A2E] transition-colors flex items-center gap-1 cursor-pointer whitespace-nowrap"
+              className="px-2.5 py-1.5 text-[11px] font-mono-spec text-[#3A4A2E] hover:text-[#121413] border border-[#9E9788] rounded-[3px] bg-[#EAE5D9] hover:border-[#3A4A2E] transition-colors flex items-center gap-1 cursor-pointer whitespace-nowrap"
               title="Reset all filters"
             >
               <RotateCcw className="w-3 h-3" />
@@ -228,7 +228,7 @@ export const ShopFilters: React.FC<ShopFiltersProps> = ({
             {renderGrid(categories, selectedCategory, onSelectCategory)}
           </div>
 
-          <div className="space-y-3 pt-4 border-t border-[#B8B2A4]">
+          <div className="space-y-3 pt-4 border-t border-[#9E9788]">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-mono-spec tracking-wider uppercase font-semibold text-[#121413]">
                 02 / SKIN CONCERN
@@ -246,7 +246,7 @@ export const ShopFilters: React.FC<ShopFiltersProps> = ({
             {renderGrid(concerns, selectedConcern, onSelectConcern)}
           </div>
 
-          <div className="space-y-3 pt-4 border-t border-[#B8B2A4]">
+          <div className="space-y-3 pt-4 border-t border-[#9E9788]">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-mono-spec tracking-wider uppercase font-semibold text-[#121413]">
                 03 / SKIN TYPE
@@ -273,14 +273,14 @@ export const ShopFilters: React.FC<ShopFiltersProps> = ({
       )}
 
       {hasActiveFilters && (
-        <div className="pt-4 border-t border-[#B8B2A4] flex flex-wrap items-center justify-between gap-3 text-xs font-mono-spec">
+        <div className="pt-4 border-t border-[#9E9788] flex flex-wrap items-center justify-between gap-3 text-xs font-mono-spec">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-[#3A4A2E] uppercase text-[10px] font-semibold tracking-wider">
               ACTIVE FILTERS:
             </span>
 
             {selectedCategory !== 'all' && (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#EAE5D9] border border-[#B8B2A4] text-[#121413] rounded-[2px] text-[11px]">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#EAE5D9] border border-[#9E9788] text-[#121413] rounded-[2px] text-[11px]">
                 <span>Category: {categories.find((c) => c.id === selectedCategory)?.label}</span>
                 <button
                   type="button"
@@ -293,7 +293,7 @@ export const ShopFilters: React.FC<ShopFiltersProps> = ({
             )}
 
             {selectedConcern !== 'all' && (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#EAE5D9] border border-[#B8B2A4] text-[#121413] rounded-[2px] text-[11px]">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#EAE5D9] border border-[#9E9788] text-[#121413] rounded-[2px] text-[11px]">
                 <span>Concern: {concerns.find((c) => c.id === selectedConcern)?.label}</span>
                 <button
                   type="button"
@@ -306,7 +306,7 @@ export const ShopFilters: React.FC<ShopFiltersProps> = ({
             )}
 
             {selectedSkinType !== 'all' && (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#EAE5D9] border border-[#B8B2A4] text-[#121413] rounded-[2px] text-[11px]">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#EAE5D9] border border-[#9E9788] text-[#121413] rounded-[2px] text-[11px]">
                 <span>Skin Type: {skinTypes.find((s) => s.id === selectedSkinType)?.label}</span>
                 <button
                   type="button"

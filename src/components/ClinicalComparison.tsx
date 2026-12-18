@@ -13,7 +13,7 @@ export const ClinicalComparison: React.FC = () => {
   const prefersReducedMotion = !!useReducedMotion();
 
   return (
-    <section className="relative bg-transparent text-[#121413] py-20 lg:py-28 border-b border-[#B8B2A4] overflow-hidden">
+    <section className="relative bg-transparent text-[#121413] py-20 lg:py-28 border-b border-[#9E9788] overflow-hidden">
 
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
@@ -31,7 +31,7 @@ export const ClinicalComparison: React.FC = () => {
             Why Conventional Grooming <br />
             <span className="italic text-[#3A4A2E]">Strips The Barrier.</span>
           </h2>
-          <p className="text-xs sm:text-sm text-[#3F4540] max-w-xl mx-auto leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#2D332E] max-w-xl mx-auto leading-relaxed">
             Comparing typical high-alkaline body/face washes with our buffered, lipid-respecting formulations.
           </p>
         </div>
@@ -44,9 +44,9 @@ export const ClinicalComparison: React.FC = () => {
             viewport={{ once: true, amount: 0.15 }}
             transition={FAST_SPRING}
             whileHover={prefersReducedMotion ? undefined : { y: -4 }}
-            className="kinetic-card-trace p-8 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] space-y-6 transition-colors duration-200 shadow-[0_12px_30px_-22px_rgba(18,20,19,0.18)]"
+            className="kinetic-card-trace p-8 bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] space-y-6 transition-colors duration-200 shadow-[0_12px_30px_-22px_rgba(18,20,19,0.18)]"
           >
-            <div className="space-y-1 pb-4 border-b border-[#B8B2A4]">
+            <div className="space-y-1 pb-4 border-b border-[#9E9788]">
               <span className="text-[10px] font-mono-spec text-[#9E382B] font-bold uppercase tracking-widest">
                 CONVENTIONAL PRODUCTS
               </span>
@@ -55,12 +55,12 @@ export const ClinicalComparison: React.FC = () => {
               </h3>
             </div>
 
-            <div className="space-y-4 text-xs text-[#3F4540]">
+            <div className="space-y-4 text-xs text-[#2D332E]">
               <div className="flex items-start gap-3">
                 <X className="w-4 h-4 text-[#9E382B] shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-[#121413] block">Alkaline Soap Bases (pH 8.0 - 10.0)</strong>
-                  <p className="text-[11px] text-[#3F4540]">Disrupts the acid mantle, triggering rebound sebum production.</p>
+                  <p className="text-[11px] text-[#2D332E]">Disrupts the acid mantle, triggering rebound sebum production.</p>
                 </div>
               </div>
 
@@ -68,7 +68,7 @@ export const ClinicalComparison: React.FC = () => {
                 <X className="w-4 h-4 text-[#9E382B] shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-[#121413] block">Heavy Synthetic Perfumes &amp; Menthol</strong>
-                  <p className="text-[11px] text-[#3F4540]">Creates a temporary cooling sensation that leads to micro-irritation and redness.</p>
+                  <p className="text-[11px] text-[#2D332E]">Creates a temporary cooling sensation that leads to micro-irritation and redness.</p>
                 </div>
               </div>
 
@@ -76,7 +76,7 @@ export const ClinicalComparison: React.FC = () => {
                 <X className="w-4 h-4 text-[#9E382B] shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-[#121413] block">Denatured Alcohol Astringents</strong>
-                  <p className="text-[11px] text-[#3F4540]">Extracts crucial intercellular lipids, leaving freshly-shaved skin raw and tight.</p>
+                  <p className="text-[11px] text-[#2D332E]">Extracts crucial intercellular lipids, leaving freshly-shaved skin raw and tight.</p>
                 </div>
               </div>
 
@@ -84,7 +84,7 @@ export const ClinicalComparison: React.FC = () => {
                 <X className="w-4 h-4 text-[#9E382B] shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-[#121413] block">Heavy Chalky Sunscreens</strong>
-                  <p className="text-[11px] text-[#3F4540]">Leaves a greasy residue that clings visibly to facial stubble and beards.</p>
+                  <p className="text-[11px] text-[#2D332E]">Leaves a greasy residue that clings visibly to facial stubble and beards.</p>
                 </div>
               </div>
             </div>
@@ -99,7 +99,7 @@ export const ClinicalComparison: React.FC = () => {
             className="kinetic-card-trace p-8 bg-[#181A19] border border-[#3E453D] rounded-[4px] space-y-6 relative transition-colors duration-200 shadow-[0_18px_40px_-22px_rgba(18,20,19,0.45)]"
           >
             <div className="space-y-1 pb-4 border-b border-[#3E453D]">
-              <span className="text-[10px] font-mono-spec text-[#8C9B86] font-bold uppercase tracking-widest">
+              <span className="text-[10px] font-mono-spec text-[#9CAF88] font-bold uppercase tracking-widest">
                 THE AEGIS ARCHITECTURE
               </span>
               <h3 className="font-serif-editorial text-2xl text-[#F7F5F0]">
@@ -109,34 +109,34 @@ export const ClinicalComparison: React.FC = () => {
 
             <div className="space-y-4 text-xs text-[#D6D1C6]">
               <div className="flex items-start gap-3">
-                <Check className="w-4 h-4 text-[#8C9B86] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#9CAF88] shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-[#F7F5F0] block">Physiological pH 5.5 Buffering</strong>
-                  <p className="text-[11px] text-[#D6D1C6]/85">Maintains natural microbiome defenses while lifting away daily grime.</p>
+                  <p className="text-[11px] text-[#EAE5D9]">Maintains natural microbiome defenses while lifting away daily grime.</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <Check className="w-4 h-4 text-[#8C9B86] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#9CAF88] shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-[#F7F5F0] block">100% Fragrance-Free &amp; Calming</strong>
-                  <p className="text-[11px] text-[#D6D1C6]/85">Fortified with Centella Asiatica and Phytosphingosine to soothe razor burn.</p>
+                  <p className="text-[11px] text-[#EAE5D9]">Fortified with Centella Asiatica and Phytosphingosine to soothe razor burn.</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <Check className="w-4 h-4 text-[#8C9B86] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#9CAF88] shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-[#F7F5F0] block">3:1:1 Essential Lipid Emulsion</strong>
-                  <p className="text-[11px] text-[#D6D1C6]/85">Replenishes natural ceramides, cholesterol, and fatty acids to seal moisture.</p>
+                  <p className="text-[11px] text-[#EAE5D9]">Replenishes natural ceramides, cholesterol, and fatty acids to seal moisture.</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <Check className="w-4 h-4 text-[#8C9B86] shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#9CAF88] shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-[#F7F5F0] block">100% Clear Photoprotection</strong>
-                  <p className="text-[11px] text-[#D6D1C6]/85">Water-gel SPF 50 that melts invisibly into skin and facial hair within seconds.</p>
+                  <p className="text-[11px] text-[#EAE5D9]">Water-gel SPF 50 that melts invisibly into skin and facial hair within seconds.</p>
                 </div>
               </div>
             </div>

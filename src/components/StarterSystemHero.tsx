@@ -108,18 +108,18 @@ const SynchronizedStepCard: React.FC<{
 
         <div className="space-y-1.5 mb-3">
           <div className="flex items-center justify-between text-[10px] font-mono-spec font-semibold tracking-wider">
-            <span className={isActive ? 'text-[#8C9B86]' : 'text-[#8C9B86]/80'}>
+            <span className="text-[#A7B69F]">
               {item.role}
             </span>
-            <span className="text-[#D3C9B8]/80 tabular-nums">{item.time}</span>
+            <span className="text-[#D3C9B8] tabular-nums">{item.time}</span>
           </div>
-          <h4 className="text-xs sm:text-sm font-serif-editorial text-[#ECEAE4] font-normal leading-tight group-hover/card:text-[#8C9B86] transition-colors">
+          <h4 className="text-xs sm:text-sm font-serif-editorial text-[#ECEAE4] font-normal leading-tight group-hover/card:text-[#A7B69F] transition-colors">
             {item.product.name}
           </h4>
-          <p className="text-[10px] font-mono-spec text-[#8C9B86]/90 line-clamp-1">
+          <p className="text-[10px] font-mono-spec text-[#A7B69F] line-clamp-1">
             {item.highlight}
           </p>
-          <p className="text-[10.5px] text-[#D3C9B8]/85 line-clamp-2 leading-relaxed">
+          <p className="text-[10.5px] text-[#E4EAE3] line-clamp-2 leading-relaxed">
             {item.benefit}
           </p>
         </div>
@@ -352,10 +352,10 @@ export const StarterSystemHero: React.FC<StarterSystemHeroProps> = ({
                   ))}
                 </div>
                 <span className="font-semibold">5.0 / 5.0</span>
-                <span className="text-[#D3C9B8]/75">(528 reviews)</span>
+                <span className="text-[#D3C9B8]">(528 reviews)</span>
               </div>
-              <div className="flex items-center gap-2 text-[#8C9B86] font-semibold uppercase tracking-wider tabular-nums">
-                <span className="w-1.5 h-1.5 rounded-[1px] bg-[#8C9B86]" />
+              <div className="flex items-center gap-2 text-[#A7B69F] font-semibold uppercase tracking-wider tabular-nums">
+                <span className="w-1.5 h-1.5 rounded-[1px] bg-[#A7B69F]" />
                 <span>IN STOCK · 60-DAY SUPPLY · SAVE ₹298</span>
               </div>
             </motion.div>
@@ -392,7 +392,7 @@ export const StarterSystemHero: React.FC<StarterSystemHeroProps> = ({
                   <ShieldCheck className="w-4 h-4 text-[#8C9B86]" />
                   <span>UNIFIED 3-PIECE CLINICAL SUITE</span>
                 </div>
-                <span className="text-[#D3C9B8]/80 tracking-wider uppercase font-semibold tabular-nums">
+                <span className="text-[#D3C9B8] tracking-wider uppercase font-semibold tabular-nums">
                   60–75 DAY SUPPLY
                 </span>
               </div>
@@ -414,30 +414,30 @@ export const StarterSystemHero: React.FC<StarterSystemHeroProps> = ({
                       fallbackSrc="/aegis-starter-bundle.jpg"
                     >
                       {/* Bottom Info Bar */}
-                      <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#1A1C1B]/95 via-[#1A1C1B]/60 to-transparent pointer-events-none flex items-end justify-between z-20">
-                        <div>
-                          <span className="text-[10px] font-mono-spec font-semibold tracking-[0.16em] text-[#8C9B86] uppercase block">
+                      <span className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#1A1C1B]/95 via-[#1A1C1B]/65 to-transparent pointer-events-none flex items-end justify-between z-20">
+                        <span className="block">
+                          <span className="text-[10px] font-mono-spec font-semibold tracking-[0.16em] text-[#A7B69F] uppercase block">
                             THE HERO KIT
                           </span>
                           <span className="text-sm sm:text-base font-serif-editorial text-[#ECEAE4]">
                             {starterBundle.name}
                           </span>
-                        </div>
-                        <span className="text-[10px] font-mono-spec text-[#D3C9B8] hidden sm:inline uppercase tabular-nums">
+                        </span>
+                        <span className="text-[10px] font-mono-spec text-[#E4EAE3] hidden sm:inline uppercase tabular-nums">
                           Complete 3-Step Protocol · ₹1,699 (Save ₹298)
                         </span>
-                      </div>
+                      </span>
                     </AegisImage>
                   </motion.div>
                 </div>
 
                 {/* Synergistic 3 Formulations Lineup with Progressive Sequence Draw */}
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between text-[11px] font-mono-spec text-[#D3C9B8]/80 uppercase">
+                  <div className="flex items-center justify-between text-[11px] font-mono-spec text-[#D3C9B8] uppercase">
                     <span className="font-semibold text-[#ECEAE4]">
                       The 3 Synergistic Formulations
                     </span>
-                    <span className="text-[#8C9B86] tabular-nums">
+                    <span className="text-[#A7B69F] tabular-nums">
                       Step {String(activeStep + 1).padStart(2, '0')} / 03 Selected
                     </span>
                   </div>
@@ -473,7 +473,7 @@ export const StarterSystemHero: React.FC<StarterSystemHeroProps> = ({
                     <strong className="text-[#ECEAE4] font-mono-spec text-[11px] uppercase tracking-wider block">
                       THE COMPLETE 3-STEP TRIAD
                     </strong>
-                    <p className="text-[#D3C9B8]/85 text-[11.5px]">
+                    <p className="text-[#E4EAE3] text-[11.5px]">
                       WASH (150ml) + REPAIR (50ml) + SHIELD SPF 50 (50ml). Full-size clinical
                       formulas.
                     </p>
@@ -481,12 +481,12 @@ export const StarterSystemHero: React.FC<StarterSystemHeroProps> = ({
                   <button
                     type="button"
                     onClick={() => {
-                      setCurrentView('routines');
+                      setCurrentView('skin-analysis');
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="text-xs font-mono-spec text-[#8C9B86] hover:text-[#ECEAE4] font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
+                    className="text-xs font-mono-spec text-[#A7B69F] hover:text-[#ECEAE4] font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
                   >
-                    <span>Explore Daily Routines</span>
+                    <span>Open Skin Analysis</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -555,7 +555,7 @@ export const StarterSystemHero: React.FC<StarterSystemHeroProps> = ({
                     className={`px-2.5 py-1 text-[10px] font-mono-spec uppercase rounded-[2px] transition-colors flex items-center gap-1.5 cursor-pointer tabular-nums ${
                       activeRoutine === 'am'
                         ? 'bg-[#526442] text-[#ECEAE4] font-semibold'
-                        : 'text-[#D3C9B8]/75 hover:text-[#ECEAE4]'
+                        : 'text-[#D3C9B8] hover:text-[#ECEAE4]'
                     }`}
                   >
                     <Sun className="w-3 h-3" />
@@ -568,7 +568,7 @@ export const StarterSystemHero: React.FC<StarterSystemHeroProps> = ({
                     className={`px-2.5 py-1 text-[10px] font-mono-spec uppercase rounded-[2px] transition-colors flex items-center gap-1.5 cursor-pointer tabular-nums ${
                       activeRoutine === 'pm'
                         ? 'bg-[#526442] text-[#ECEAE4] font-semibold'
-                        : 'text-[#D3C9B8]/75 hover:text-[#ECEAE4]'
+                        : 'text-[#D3C9B8] hover:text-[#ECEAE4]'
                     }`}
                   >
                     <Moon className="w-3 h-3" />
@@ -608,13 +608,13 @@ export const StarterSystemHero: React.FC<StarterSystemHeroProps> = ({
                               : 'bg-[#1A1C1B] border-[#3E453D] hover:border-[#8C9B86]/50'
                           }`}
                         >
-                          <div className="flex items-center justify-between text-[10px] font-mono-spec gap-2">
+                          <span className="flex items-center justify-between text-[10px] font-mono-spec gap-2">
                             <strong className="text-[#ECEAE4] uppercase font-semibold tracking-wider">
                               {step.title}
                             </strong>
-                            <span className="text-[#8C9B86] shrink-0">{step.spec}</span>
-                          </div>
-                          <p className="text-[#D3C9B8]/85 leading-relaxed">{step.description}</p>
+                            <span className="text-[#A7B69F] shrink-0">{step.spec}</span>
+                          </span>
+                          <span className="block text-[#E4EAE3] leading-relaxed">{step.description}</span>
                         </motion.button>
                       );
                     })}
@@ -648,18 +648,18 @@ export const StarterSystemHero: React.FC<StarterSystemHeroProps> = ({
                               : 'bg-[#1A1C1B] border-[#3E453D] hover:border-[#8C9B86]/50'
                           }`}
                         >
-                          <div className="flex items-center justify-between text-[10px] font-mono-spec gap-2">
+                          <span className="flex items-center justify-between text-[10px] font-mono-spec gap-2">
                             <strong className="text-[#ECEAE4] uppercase font-semibold tracking-wider">
                               {step.title}
                             </strong>
-                            <span className="text-[#8C9B86] shrink-0">{step.spec}</span>
-                          </div>
-                          <p className="text-[#D3C9B8]/85 leading-relaxed">{step.description}</p>
+                            <span className="text-[#A7B69F] shrink-0">{step.spec}</span>
+                          </span>
+                          <span className="block text-[#E4EAE3] leading-relaxed">{step.description}</span>
                         </motion.button>
                       );
                     })}
 
-                    <div className="p-3 bg-[#1A1C1B]/70 rounded-[3px] border border-dashed border-[#3E453D] text-center py-2.5 text-[#8C9B86]/80 text-[11px] font-mono-spec">
+                    <div className="p-3 bg-[#1A1C1B]/70 rounded-[3px] border border-dashed border-[#3E453D] text-center py-2.5 text-[#A7B69F] text-[11px] font-mono-spec">
                       <span>(SPF not required at night)</span>
                     </div>
                   </motion.div>
@@ -690,19 +690,19 @@ export const StarterSystemHero: React.FC<StarterSystemHeroProps> = ({
                 </div>
 
                 <div className="space-y-2 text-xs font-mono-spec border-y border-[#3E453D] py-3.5 tabular-nums">
-                  <div className="flex justify-between text-[#D3C9B8]/85">
+                  <div className="flex justify-between text-[#E4EAE3]">
                     <span>01. AEGIS WASH (150ml)</span>
                     <span>₹499</span>
                   </div>
-                  <div className="flex justify-between text-[#D3C9B8]/85">
+                  <div className="flex justify-between text-[#E4EAE3]">
                     <span>02. AEGIS HYDRA (50ml)</span>
                     <span>₹699</span>
                   </div>
-                  <div className="flex justify-between text-[#D3C9B8]/85">
+                  <div className="flex justify-between text-[#E4EAE3]">
                     <span>03. AEGIS SHIELD MATTE SPF 50 (50ml)</span>
                     <span>₹799</span>
                   </div>
-                  <div className="flex justify-between text-[#8C9B86] font-semibold pt-1.5 border-t border-[#3E453D]">
+                  <div className="flex justify-between text-[#A7B69F] font-semibold pt-1.5 border-t border-[#3E453D]">
                     <span>Routine Synergy Discount</span>
                     <span>- ₹298</span>
                   </div>
@@ -713,12 +713,12 @@ export const StarterSystemHero: React.FC<StarterSystemHeroProps> = ({
                     <span className="text-2xl sm:text-3xl font-serif-editorial text-[#ECEAE4] font-normal">
                       ₹1,699
                     </span>
-                    <span className="text-[10px] font-mono-spec text-[#D3C9B8]/75 block mt-0.5">
+                    <span className="text-[10px] font-mono-spec text-[#D3C9B8] block mt-0.5">
                       ALL TAXES INCLUDED · FREE EXPRESS DELIVERY
                     </span>
                   </div>
                   <div className="text-right">
-                    <span className="text-xs line-through text-[#D3C9B8]/60 font-mono-spec mr-2">
+                    <span className="text-xs line-through text-[#D3C9B8] font-mono-spec mr-2">
                       ₹1,997
                     </span>
                     <span className="px-2 py-0.5 bg-[#526442] text-[#ECEAE4] border border-[#8C9B86]/50 text-[10px] font-mono-spec font-semibold rounded-[2px]">
@@ -743,7 +743,7 @@ export const StarterSystemHero: React.FC<StarterSystemHeroProps> = ({
                 >
                   {isAdded ? (
                     <>
-                      <Check className="w-4 h-4 text-[#8C9B86]" />
+                      <Check className="w-4 h-4 text-[#A7B69F]" />
                       <span>ADDED SYSTEM TO BAG</span>
                     </>
                   ) : (
@@ -768,7 +768,7 @@ export const StarterSystemHero: React.FC<StarterSystemHeroProps> = ({
               </div>
 
               {/* Trust Badges */}
-              <div className="grid grid-cols-2 gap-2 text-[10px] font-mono-spec text-[#D3C9B8]/80 pt-3 border-t border-[#3E453D]">
+              <div className="grid grid-cols-2 gap-2 text-[10px] font-mono-spec text-[#E4EAE3] pt-3 border-t border-[#3E453D]">
                 <div className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-3 h-3 text-[#8C9B86] shrink-0" />
                   <span>Dermatologist Approved</span>

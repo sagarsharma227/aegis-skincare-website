@@ -42,7 +42,7 @@ const JournalReadingHero: React.FC<{
     <motion.div
       layoutId={prefersReducedMotion ? undefined : `journal-cover-${article.id}`}
       transition={prefersReducedMotion ? { duration: 0 } : EXPAND_SPRING}
-      className="relative w-full aspect-16/9 lg:aspect-[21/9] bg-[#181A19] rounded-[4px] overflow-hidden border border-[#B8B2A4] shadow-md group/hero"
+      className="relative w-full aspect-16/9 lg:aspect-[21/9] bg-[#181A19] rounded-[4px] overflow-hidden border border-[#9E9788] shadow-md group/hero"
     >
       <img
         src={article.image}
@@ -62,8 +62,8 @@ const RelatedJournalProductCard: React.FC<{
   onAddClick: (product: Product) => void;
 }> = ({ product, onSelectProduct, isAdded, onAddClick }) => {
   return (
-    <div className="kinetic-card-trace bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] p-5 space-y-3.5 shadow-sm text-left">
-      <div className="flex items-center justify-between text-[10px] font-mono-spec uppercase text-[#3A4A2E] font-bold pb-2 border-b border-[#B8B2A4]">
+    <div className="kinetic-card-trace bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] p-5 space-y-3.5 shadow-sm text-left">
+      <div className="flex items-center justify-between text-[10px] font-mono-spec uppercase text-[#3A4A2E] font-bold pb-2 border-b border-[#9E9788]">
         <span>FEATURED FORMULA</span>
         <span>{product.stepNumber}</span>
       </div>
@@ -71,7 +71,7 @@ const RelatedJournalProductCard: React.FC<{
       {/* Clean Clinical Formula Specification (Zero Bottles / Clean Architecture) */}
       <div
         onClick={() => onSelectProduct && onSelectProduct(product.id)}
-        className="p-3 bg-[#EAE5D9] rounded-[3px] border border-[#B8B2A4] space-y-1.5 cursor-pointer hover:border-[#3A4A2E] transition-colors"
+        className="p-3 bg-[#EAE5D9] rounded-[3px] border border-[#9E9788] space-y-1.5 cursor-pointer hover:border-[#3A4A2E] transition-colors"
       >
         <div className="flex items-center justify-between text-[9px] font-mono-spec font-bold text-[#3A4A2E]">
           <span>{product.stepCategory || 'TARGETED ACTIVE'}</span>
@@ -83,13 +83,13 @@ const RelatedJournalProductCard: React.FC<{
       </div>
 
       <div className="space-y-1">
-        <h4
+        <h3
           onClick={() => onSelectProduct && onSelectProduct(product.id)}
           className="font-serif-editorial text-lg font-medium text-[#121413] hover:text-[#3A4A2E] transition-colors cursor-pointer"
         >
           {product.name}
-        </h4>
-        <p className="text-xs text-[#3F4540]">{product.subtitle}</p>
+        </h3>
+        <p className="text-xs text-[#2D332E]">{product.subtitle}</p>
         <div className="flex items-baseline justify-between pt-2">
           <span className="font-mono-spec font-bold text-[#121413] text-base tabular-nums">
             ₹{product.price.toLocaleString("en-IN")}
@@ -100,7 +100,7 @@ const RelatedJournalProductCard: React.FC<{
         </div>
       </div>
 
-      <div className="space-y-2 pt-2 border-t border-[#B8B2A4]">
+      <div className="space-y-2 pt-2 border-t border-[#9E9788]">
         <button
           type="button"
           onClick={() => onAddClick(product)}
@@ -159,14 +159,14 @@ const JournalCard: React.FC<{
         damping: 26,
         delay: prefersReducedMotion ? 0 : (index % 3) * 0.05,
       }}
-      className="kinetic-card-trace group bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] overflow-hidden flex flex-col justify-between hover:border-[#3A4A2E] transition-colors duration-200 shadow-[0_14px_30px_-22px_rgba(18,20,19,0.2)] text-left cursor-pointer"
+      className="kinetic-card-trace group bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] overflow-hidden flex flex-col justify-between hover:border-[#3A4A2E] transition-colors duration-200 shadow-[0_14px_30px_-22px_rgba(18,20,19,0.2)] text-left cursor-pointer"
     >
       <div className="space-y-4">
         {/* Shared-Layout Expandable Cover Image */}
         <motion.div
           layoutId={prefersReducedMotion ? undefined : `journal-cover-${article.id}`}
           transition={prefersReducedMotion ? { duration: 0 } : EXPAND_SPRING}
-          className="aspect-16/9 bg-[#181A19] overflow-hidden relative group/img border-b border-[#B8B2A4]"
+          className="aspect-16/9 bg-[#181A19] overflow-hidden relative group/img border-b border-[#9E9788]"
         >
           <img
             src={article.image}
@@ -190,7 +190,7 @@ const JournalCard: React.FC<{
 
         {/* Article Summary & Details */}
         <div className="p-6 sm:p-7 space-y-3">
-          <div className="text-[11px] font-mono-spec text-[#3F4540] flex items-center gap-2">
+          <div className="text-[11px] font-mono-spec text-[#2D332E] flex items-center gap-2">
             <span>{article.date}</span>
             <span>·</span>
             <span className="text-[#3A4A2E] font-semibold">Everyday Skin Guide</span>
@@ -200,12 +200,12 @@ const JournalCard: React.FC<{
             {article.title}
           </h3>
 
-          <p className="text-xs sm:text-sm text-[#3F4540] leading-relaxed pt-1">
+          <p className="text-xs sm:text-sm text-[#2D332E] leading-relaxed pt-1">
             {article.summary}
           </p>
 
           {article.clinicalKeypoints && article.clinicalKeypoints.length > 0 && (
-            <div className="mt-3 p-3.5 bg-[#EAE5D9] rounded-[3px] border border-[#B8B2A4] space-y-1.5">
+            <div className="mt-3 p-3.5 bg-[#EAE5D9] rounded-[3px] border border-[#9E9788] space-y-1.5">
               <span className="text-[9px] font-mono-spec text-[#3A4A2E] font-bold uppercase tracking-wider block">
                 ESSENTIALS TAKEAWAY
               </span>
@@ -218,7 +218,7 @@ const JournalCard: React.FC<{
       </div>
 
       {/* Footer / Author & Read Action */}
-      <div className="p-6 sm:p-7 pt-4 border-t border-[#B8B2A4]/70 mt-2 flex items-center justify-between text-[11px] font-mono-spec text-[#3F4540]">
+      <div className="p-6 sm:p-7 pt-4 border-t border-[#9E9788]/70 mt-2 flex items-center justify-between text-[11px] font-mono-spec text-[#2D332E]">
         <div className="flex items-center gap-1.5">
           <User className="w-3.5 h-3.5 text-[#3A4A2E]" />
           <span className="text-[#121413] font-medium">{article.author}</span>
@@ -281,7 +281,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
   }, [readingArticle]);
 
   const handleCopyCitation = (article: JournalArticle) => {
-    const citation = `${article.author}. "${article.title}." AEGIS Journal (${article.date}). https://aegis-men.com/journal/${article.slug}`;
+    const citation = `${article.author}. "${article.title}." AEGIS Journal (${article.date}). https://aegismen.vercel.app/journal`;
     if (navigator.clipboard) {
       navigator.clipboard.writeText(citation);
       setCopiedLink(true);
@@ -298,12 +298,12 @@ export const JournalView: React.FC<JournalViewProps> = ({
   };
 
   return (
-    <div id="aegis-journal-root" className="min-h-screen bg-[#EAE5D9] text-[#121413] pb-24">
+    <div id="aegis-journal-root" className="relative z-10 min-h-screen bg-transparent text-[#121413] pb-24">
       {/* Editorial Journal Top Ribbon */}
       <div className="bg-[#181A19] text-[#F7F5F0] py-2.5 px-4 text-center border-b border-[#3E453D]">
         <div className="max-w-7xl mx-auto flex items-center justify-between text-[11px] font-mono-spec">
           <div className="flex items-center gap-2">
-            <BookOpen className="w-3.5 h-3.5 text-[#8C9B86]" />
+            <BookOpen className="w-3.5 h-3.5 text-[#A7B69F]" />
             <span className="font-semibold tracking-wider uppercase">
               THE AEGIS JOURNAL · CLEAR HABITS. BETTER SKIN.
             </span>
@@ -325,7 +325,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
               className="space-y-8 sm:space-y-10"
             >
               {/* Back to Index Navigation */}
-              <div className="flex items-center justify-between border-b border-[#B8B2A4] pb-4">
+              <div className="flex items-center justify-between border-b border-[#9E9788] pb-4">
                 <button
                   id="journal-back-btn"
                   type="button"
@@ -340,7 +340,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
                   <button
                     type="button"
                     onClick={() => handleCopyCitation(readingArticle)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-[#F7F5F0] hover:bg-[#E2DCD0] border border-[#B8B2A4] text-[#121413] text-[11px] font-mono-spec uppercase rounded-[3px] transition-colors cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 bg-[#F7F5F0] hover:bg-[#E2DCD0] border border-[#9E9788] text-[#121413] text-[11px] font-mono-spec uppercase rounded-[3px] transition-colors cursor-pointer"
                   >
                     {copiedLink ? (
                       <>
@@ -349,7 +349,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
                       </>
                     ) : (
                       <>
-                        <Share2 className="w-3.5 h-3.5 text-[#3F4540]" />
+                        <Share2 className="w-3.5 h-3.5 text-[#2D332E]" />
                         <span>Share Guide</span>
                       </>
                     )}
@@ -368,7 +368,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
                 <div className="lg:col-span-8 space-y-10 text-left">
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono-spec font-bold uppercase text-[#3A4A2E]">
-                      <span className="px-2 py-0.5 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[2px]">
+                      <span className="px-2 py-0.5 bg-[#F7F5F0] border border-[#9E9788] rounded-[2px]">
                         {readingArticle.category}
                       </span>
                       <span>·</span>
@@ -384,19 +384,19 @@ export const JournalView: React.FC<JournalViewProps> = ({
                     </h1>
 
                     {readingArticle.subtitle && (
-                      <p className="text-base sm:text-lg font-serif-editorial italic text-[#3F4540] leading-relaxed">
+                      <p className="text-base sm:text-lg font-serif-editorial italic text-[#2D332E] leading-relaxed">
                         {readingArticle.subtitle}
                       </p>
                     )}
 
-                    <div className="pt-3 flex items-center gap-3 border-t border-[#B8B2A4] text-xs font-mono-spec text-[#3F4540]">
+                    <div className="pt-3 flex items-center gap-3 border-t border-[#9E9788] text-xs font-mono-spec text-[#2D332E]">
                       <div className="w-8 h-8 rounded-[3px] bg-[#3A4A2E] text-[#F7F5F0] flex items-center justify-center font-bold">
                         {readingArticle.author.charAt(0)}
                       </div>
                       <div>
                         <strong className="text-[#121413] block">{readingArticle.author}</strong>
                         {readingArticle.authorRole && (
-                          <span className="text-[11px] text-[#3F4540]">{readingArticle.authorRole}</span>
+                          <span className="text-[11px] text-[#2D332E]">{readingArticle.authorRole}</span>
                         )}
                       </div>
                     </div>
@@ -404,7 +404,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
 
                   {/* Key Takeaways Box (Full 1px Architectural Border, No Left Accent Bar) */}
                   {readingArticle.clinicalKeypoints && (
-                    <div className="p-6 sm:p-7 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] space-y-4 shadow-xs">
+                    <div className="p-6 sm:p-7 bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] space-y-4 shadow-xs">
                       <div className="flex items-center gap-2 text-[#3A4A2E] text-xs font-mono-spec font-bold uppercase tracking-wider">
                         <Sparkles className="w-4 h-4" />
                         <span>WHAT YOU WILL LEARN</span>
@@ -412,9 +412,9 @@ export const JournalView: React.FC<JournalViewProps> = ({
                       <p className="text-sm font-medium text-[#121413] leading-relaxed">
                         {readingArticle.summary}
                       </p>
-                      <ul className="space-y-2.5 pt-2 border-t border-[#B8B2A4]">
+                      <ul className="space-y-2.5 pt-2 border-t border-[#9E9788]">
                         {readingArticle.clinicalKeypoints.map((point, i) => (
-                          <li key={i} className="flex items-start gap-2.5 text-xs text-[#3F4540]">
+                          <li key={i} className="flex items-start gap-2.5 text-xs text-[#2D332E]">
                             <CheckCircle2 className="w-4 h-4 text-[#3A4A2E] shrink-0 mt-0.5" />
                             <span>{point}</span>
                           </li>
@@ -431,7 +431,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
                           return (
                             <h2
                               key={idx}
-                              className="text-2xl font-serif-editorial text-[#121413] font-semibold tracking-tight pt-4 border-b border-[#B8B2A4] pb-2"
+                              className="text-2xl font-serif-editorial text-[#121413] font-semibold tracking-tight pt-4 border-b border-[#9E9788] pb-2"
                             >
                               {block.replace("## ", "")}
                             </h2>
@@ -441,7 +441,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
                           return (
                             <blockquote
                               key={idx}
-                              className="p-5 my-4 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] italic text-[#121413] font-serif-editorial text-base sm:text-lg leading-relaxed"
+                              className="p-5 my-4 bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] italic text-[#121413] font-serif-editorial text-base sm:text-lg leading-relaxed"
                             >
                               “{block.replace("> ", "").replace(/^"|"$/g, "")}”
                             </blockquote>
@@ -451,7 +451,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
                           return (
                             <div
                               key={idx}
-                              className="flex items-start gap-2.5 text-sm sm:text-base text-[#3F4540] font-sans leading-relaxed pl-2"
+                              className="flex items-start gap-2.5 text-sm sm:text-base text-[#2D332E] font-sans leading-relaxed pl-2"
                             >
                               <span className="text-[#3A4A2E] font-bold mt-0.5">•</span>
                               <p>{block.replace("• ", "")}</p>
@@ -461,7 +461,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
                         return (
                           <p
                             key={idx}
-                            className="text-sm sm:text-base text-[#3F4540] font-sans leading-relaxed"
+                            className="text-sm sm:text-base text-[#2D332E] font-sans leading-relaxed"
                           >
                             {block}
                           </p>
@@ -472,11 +472,11 @@ export const JournalView: React.FC<JournalViewProps> = ({
                   {/* Further Reading / References */}
                   {((readingArticle.references && readingArticle.references.length > 0) ||
                     (readingArticle.studies && readingArticle.studies.length > 0)) && (
-                    <div className="pt-6 border-t border-[#B8B2A4] space-y-3">
+                    <div className="pt-6 border-t border-[#9E9788] space-y-3">
                       <h3 className="text-xs font-mono-spec uppercase text-[#3A4A2E] font-bold tracking-wider">
                         SOURCES &amp; FURTHER READING
                       </h3>
-                      <ul className="space-y-1.5 text-xs font-mono-spec text-[#3F4540]">
+                      <ul className="space-y-1.5 text-xs font-mono-spec text-[#2D332E]">
                         {(readingArticle.references || readingArticle.studies || []).map((ref, idx) => (
                           <li key={idx} className="flex items-start gap-2">
                             <span>[{idx + 1}]</span>
@@ -519,15 +519,15 @@ export const JournalView: React.FC<JournalViewProps> = ({
                     );
                   })()}
 
-                  <div className="p-5 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] space-y-2.5 text-xs font-mono-spec text-[#3F4540] text-left">
+                  <div className="p-5 bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] space-y-2.5 text-xs font-mono-spec text-[#2D332E] text-left">
                     <div className="flex items-center gap-2 text-[#121413] font-bold uppercase text-[11px]">
                       <ShieldCheck className="w-4 h-4 text-[#3A4A2E]" />
                       <span>PLAIN-ENGLISH PROMISE</span>
                     </div>
-                    <p className="text-[11px] text-[#3F4540] leading-relaxed">
+                    <p className="text-[11px] text-[#2D332E] leading-relaxed">
                       Every guide is reviewed for practical accuracy so you know exactly what each ingredient does without deciphering lab jargon.
                     </p>
-                    <div className="pt-2 border-t border-[#B8B2A4] flex items-center justify-between text-[10px] text-[#3A4A2E] font-bold uppercase">
+                    <div className="pt-2 border-t border-[#9E9788] flex items-center justify-between text-[10px] text-[#3A4A2E] font-bold uppercase">
                       <span>CLEAR GUIDANCE</span>
                       <span>ZERO FLUFF</span>
                     </div>
@@ -546,20 +546,20 @@ export const JournalView: React.FC<JournalViewProps> = ({
             >
               {/* Masthead */}
               <div className="text-left space-y-4 max-w-3xl">
-                <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#F7F5F0] border border-[#B8B2A4] rounded-[3px] text-[10px] font-mono-spec uppercase font-bold text-[#3A4A2E]">
+                <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#F7F5F0] border border-[#9E9788] rounded-[3px] text-[10px] font-mono-spec uppercase font-bold text-[#3A4A2E]">
                   <BookOpen className="w-3.5 h-3.5" />
                   <span>CLEAR HABITS. BETTER SKIN.</span>
                 </div>
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif-editorial font-normal text-[#121413] leading-[1.08] tracking-tight">
                   THE AEGIS JOURNAL
                 </h1>
-                <p className="text-base sm:text-lg text-[#3F4540] leading-relaxed">
+                <p className="text-base sm:text-lg text-[#2D332E] leading-relaxed">
                   Straightforward guides to daily skin care.
                 </p>
               </div>
 
               {/* Category Filter Tabs */}
-              <div className="flex flex-wrap items-center gap-2 pb-3 border-b border-[#B8B2A4]">
+              <div className="flex flex-wrap items-center gap-2 pb-3 border-b border-[#9E9788]">
                 {categories.map((cat) => (
                   <button
                     key={cat}
@@ -568,7 +568,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
                     className={`px-3.5 py-1.5 rounded-[3px] text-[11px] font-mono-spec uppercase font-semibold transition-colors cursor-pointer ${
                       selectedCategory === cat
                         ? "bg-[#3A4A2E] text-[#F7F5F0]"
-                        : "bg-[#F7F5F0] text-[#3F4540] hover:text-[#121413] hover:border-[#3A4A2E] border border-[#B8B2A4]"
+                        : "bg-[#F7F5F0] text-[#2D332E] hover:text-[#121413] hover:border-[#3A4A2E] border border-[#9E9788]"
                     }`}
                   >
                     {cat}
@@ -592,12 +592,12 @@ export const JournalView: React.FC<JournalViewProps> = ({
               {/* Personalized Routine Diagnostic Prompt */}
               <div className="p-8 sm:p-10 bg-[#181A19] text-[#F7F5F0] rounded-[4px] border border-[#3E453D] relative overflow-hidden text-left shadow-md">
                 <div className="max-w-2xl space-y-3 relative z-10">
-                  <span className="text-[10px] font-mono-spec uppercase tracking-[0.2em] text-[#8C9B86] block font-bold">
+                  <span className="text-[10px] font-mono-spec uppercase tracking-[0.2em] text-[#A7B69F] block font-bold">
                     60-SECOND ROUTINE CHECK
                   </span>
-                  <h3 className="text-2xl sm:text-3xl font-serif-editorial text-[#F7F5F0]">
+                  <h2 className="text-2xl sm:text-3xl font-serif-editorial text-[#F7F5F0]">
                     Not sure where to start?
-                  </h3>
+                  </h2>
                   <p className="text-xs sm:text-sm text-[#D6D1C6] leading-relaxed">
                     Answer five quick questions about your oiliness, shaving schedule, and sun exposure to get a tailored 3-step routine.
                   </p>
@@ -605,12 +605,12 @@ export const JournalView: React.FC<JournalViewProps> = ({
                     <button
                       type="button"
                       onClick={() => {
-                        setCurrentView("skin-analyst");
+                        setCurrentView("skin-analysis");
                         window.scrollTo({ top: 0, behavior: "smooth" });
                       }}
                       className="btn-liquid-olive px-6 py-3 bg-[#3A4A2E] hover:bg-[#2B3821] text-[#F7F5F0] text-xs font-mono-spec uppercase font-bold tracking-wider rounded-[3px] transition-colors cursor-pointer"
                     >
-                      OPEN SKIN ANALYST
+                      OPEN SKIN ANALYSIS
                     </button>
                   </div>
                 </div>

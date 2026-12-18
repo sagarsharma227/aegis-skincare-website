@@ -82,14 +82,14 @@ export const GlobalScrollAtmosphere: React.FC = () => {
       {/* 1. Crisp Scroll-Driven Architectural Grid Lines */}
       <motion.div
         style={{ y: gridY, x: gridX }}
-        className="absolute -inset-56 opacity-[0.09] will-change-transform"
+        className="absolute -inset-56 opacity-[0.15] sm:opacity-[0.11] will-change-transform"
       >
         <div
           className="w-full h-full"
           style={{
             backgroundImage:
               'linear-gradient(to right, #3A4A2E 1px, transparent 1px), linear-gradient(to bottom, #3A4A2E 1px, transparent 1px)',
-            backgroundSize: '48px 48px'
+            backgroundSize: '42px 42px'
           }}
         />
       </motion.div>
@@ -231,17 +231,17 @@ export const GlobalScrollAtmosphere: React.FC = () => {
         </svg>
       </motion.div>
 
-      {/* 5. Outer Gutter Rotating Botanical Geometric Medallions */}
+      {/* 5. Continuous Rotating Botanical Geometric Medallions (Visible on mobile, tablet & desktop) */}
       <motion.div
         style={{
           rotate: medallionRotateCW,
           scale: velocityScale,
           y: velocityShift
         }}
-        className="hidden md:flex items-center justify-center fixed top-[22%] -left-24 lg:-left-20 w-56 h-56 rounded-full border border-dashed border-[#3A4A2E]/30 will-change-transform"
+        className="flex items-center justify-center fixed top-[20%] -left-14 sm:-left-20 lg:-left-16 w-32 sm:w-48 lg:w-56 h-32 sm:h-48 lg:h-56 rounded-full border border-dashed border-[#3A4A2E]/30 opacity-70 sm:opacity-85 pointer-events-none will-change-transform"
       >
         <div className="w-[72%] h-[72%] rounded-full border border-[#8B715E]/35" />
-        <div className="absolute w-2.5 h-2.5 rounded-full bg-[#3A4A2E]/45 top-0 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+        <div className="absolute w-2.5 h-2.5 rounded-full bg-[#3A4A2E]/55 top-0 left-1/2 -translate-x-1/2 -translate-y-1/2" />
       </motion.div>
 
       <motion.div
@@ -250,32 +250,32 @@ export const GlobalScrollAtmosphere: React.FC = () => {
           scale: velocityScale,
           y: velocityShift
         }}
-        className="hidden md:flex items-center justify-center fixed bottom-[18%] -right-24 lg:-right-20 w-64 h-64 rounded-full border border-dashed border-[#3A4A2E]/28 will-change-transform"
+        className="flex items-center justify-center fixed bottom-[16%] -right-14 sm:-right-20 lg:-right-16 w-36 sm:w-52 lg:w-64 h-36 sm:h-52 lg:h-64 rounded-full border border-dashed border-[#3A4A2E]/30 opacity-70 sm:opacity-85 pointer-events-none will-change-transform"
       >
-        <div className="w-[68%] h-[68%] rounded-full border border-[#3A4A2E]/30" />
-        <div className="absolute w-3 h-3 rounded-full bg-[#526442]/45 bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2" />
+        <div className="w-[68%] h-[68%] rounded-full border border-[#3A4A2E]/35" />
+        <div className="absolute w-3 h-3 rounded-full bg-[#526442]/55 bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2" />
       </motion.div>
 
-      {/* 6. Visible Left & Right Continuous Architectural Scroll Spine Rails */}
-      <div className="hidden md:block fixed top-20 bottom-12 left-4 lg:left-7 w-px bg-[#3A4A2E]/20">
+      {/* 6. Visible Left & Right Continuous Architectural Scroll Spine Rails (Mobile, Tablet & Desktop) */}
+      <div className="fixed top-16 sm:top-20 bottom-8 sm:bottom-12 left-1.5 sm:left-4 lg:left-7 w-[1.5px] bg-[#3A4A2E]/25 pointer-events-none z-0">
         <motion.div
           style={{ top: railDotTop }}
-          className="absolute -left-[4px] w-[9px] h-[9px] rounded-full bg-[#3A4A2E] ring-4 ring-[#3A4A2E]/15"
+          className="absolute -left-[3.5px] w-[8.5px] h-[8.5px] rounded-full bg-[#3A4A2E] ring-3 ring-[#3A4A2E]/20"
         />
         <motion.div
           style={{ y: railTicksY }}
-          className="absolute inset-x-0 -top-24 -bottom-24 flex flex-col justify-between items-start py-6 opacity-55"
+          className="absolute inset-x-0 -top-20 -bottom-20 flex flex-col justify-between items-start py-4 opacity-50"
         >
           {[0, 1, 2, 3, 4, 5, 6, 7].map((tick) => (
-            <span key={tick} className="block w-2.5 h-px bg-[#3A4A2E]/45" />
+            <span key={tick} className="block w-2 sm:w-2.5 h-px bg-[#3A4A2E]/45" />
           ))}
         </motion.div>
       </div>
 
-      <div className="hidden md:block fixed top-20 bottom-12 right-4 lg:right-7 w-px bg-[#3A4A2E]/20">
+      <div className="fixed top-16 sm:top-20 bottom-8 sm:bottom-12 right-1.5 sm:right-4 lg:right-7 w-[1.5px] bg-[#3A4A2E]/25 pointer-events-none z-0">
         <motion.div
           style={{ top: railDotTop }}
-          className="absolute -right-[4px] w-[9px] h-[9px] rounded-full bg-[#8B715E] ring-4 ring-[#8B715E]/15"
+          className="absolute -right-[3.5px] w-[8.5px] h-[8.5px] rounded-full bg-[#8B715E] ring-3 ring-[#8B715E]/20"
         />
       </div>
     </div>

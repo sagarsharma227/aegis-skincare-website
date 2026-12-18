@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Product } from '../types';
 import { X, Check, Minus, ShoppingBag } from 'lucide-react';
 import { ProductPackagingView } from './ProductPackagingView';
@@ -18,17 +18,32 @@ export const ProductComparisonModal: React.FC<ProductComparisonModalProps> = ({
   onAddToCart,
   onSelectProduct
 }) => {
+  useEffect(() => {
+    if (products.length === 0) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [products.length, onClose]);
+
   if (products.length === 0) return null;
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-[#121413]/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6" onClick={onClose}>
-      <div className="bg-[#F7F5F0] border border-[#B8B2A4] rounded-[4px] w-full max-w-5xl overflow-hidden shadow-2xl relative my-6" onClick={(e) => e.stopPropagation()}>
-        <div className="px-6 py-4 bg-[#EAE5D9] border-b border-[#B8B2A4] flex items-center justify-between">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Compare formulations side by side"
+        className="bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] w-full max-w-5xl overflow-hidden shadow-2xl relative my-6"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="px-6 py-4 bg-[#EAE5D9] border-b border-[#9E9788] flex items-center justify-between">
           <div className="space-y-0.5 text-left">
             <span className="text-[10px] font-mono-spec text-[#3A4A2E] font-bold uppercase tracking-widest">
               FORMULATION MATRIX
             </span>
-            <h2 className="text-xl font-serif-editorial text-[#121413]">
+            <h2 className="text-xl font-serif-editorial text-[#0B0D0C]">
               Compare Products Side by Side
             </h2>
           </div>
@@ -36,7 +51,7 @@ export const ProductComparisonModal: React.FC<ProductComparisonModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-[3px] bg-[#F7F5F0] hover:bg-[#E2DCD0] text-[#121413] transition-colors border border-[#B8B2A4] cursor-pointer"
+            className="p-2 rounded-[3px] bg-[#F7F5F0] hover:bg-[#E2DCD0] text-[#121413] transition-colors border border-[#9E9788] cursor-pointer"
             aria-label="Close comparison modal"
           >
             <X className="w-4 h-4" />
@@ -46,8 +61,8 @@ export const ProductComparisonModal: React.FC<ProductComparisonModalProps> = ({
         <div className="p-6 overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[600px]">
             <thead>
-              <tr className="border-b border-[#B8B2A4]">
-                <th className="py-4 px-3 text-[11px] font-mono-spec text-[#3F4540] uppercase w-1/4">
+              <tr className="border-b border-[#9E9788]">
+                <th className="py-4 px-3 text-[11px] font-mono-spec text-[#2D332E] uppercase w-1/4">
                   ATTRIBUTE
                 </th>
                 {products.map((p) => (
@@ -60,7 +75,7 @@ export const ProductComparisonModal: React.FC<ProductComparisonModalProps> = ({
                         <button
                           type="button"
                           onClick={() => onRemoveProduct(p.id)}
-                          className="text-[#3F4540] hover:text-[#9E382B] p-1 text-xs cursor-pointer"
+                          className="text-[#2D332E] hover:text-[#9E382B] p-1 text-xs cursor-pointer"
                           title="Remove from comparison"
                         >
                           <X className="w-3.5 h-3.5" />
@@ -69,7 +84,7 @@ export const ProductComparisonModal: React.FC<ProductComparisonModalProps> = ({
 
                       <div
                         onClick={() => onSelectProduct(p.id)}
-                        className="cursor-pointer aspect-square w-20 h-20 bg-[#181A19] rounded-[3px] overflow-hidden border border-[#B8B2A4]"
+                        className="cursor-pointer aspect-square w-20 h-20 bg-[#181A19] rounded-[3px] overflow-hidden border border-[#9E9788]"
                       >
                         <ProductPackagingView
                           product={p}
@@ -104,9 +119,9 @@ export const ProductComparisonModal: React.FC<ProductComparisonModalProps> = ({
               </tr>
             </thead>
 
-            <tbody className="text-xs text-[#121413] divide-y divide-[#B8B2A4]/60">
+            <tbody className="text-xs text-[#0B0D0C] divide-y divide-[#9E9788]/60">
               <tr>
-                <td className="py-3 px-3 font-mono-spec text-[#3F4540] text-[11px] uppercase">
+                <td className="py-3 px-3 font-mono-spec text-[#2D332E] text-[11px] uppercase">
                   Best For
                 </td>
                 {products.map((p) => (
@@ -117,13 +132,13 @@ export const ProductComparisonModal: React.FC<ProductComparisonModalProps> = ({
               </tr>
 
               <tr>
-                <td className="py-3 px-3 font-mono-spec text-[#3F4540] text-[11px] uppercase">
+                <td className="py-3 px-3 font-mono-spec text-[#2D332E] text-[11px] uppercase">
                   Finish
                 </td>
                 {products.map((p) => (
                   <td key={p.id} className="py-3 px-3">
                     <span className="font-medium text-[#121413]">Fluid</span>
-                    <span className="block text-[11px] text-[#3F4540]">
+                    <span className="block text-[11px] text-[#2D332E]">
                       {p.beforeYouBuy?.finish || 'Matte'}
                     </span>
                   </td>
@@ -131,7 +146,7 @@ export const ProductComparisonModal: React.FC<ProductComparisonModalProps> = ({
               </tr>
 
               <tr>
-                <td className="py-3 px-3 font-mono-spec text-[#3F4540] text-[11px] uppercase">
+                <td className="py-3 px-3 font-mono-spec text-[#2D332E] text-[11px] uppercase">
                   Key Active Complex
                 </td>
                 {products.map((p) => (
@@ -144,30 +159,30 @@ export const ProductComparisonModal: React.FC<ProductComparisonModalProps> = ({
               </tr>
 
               <tr>
-                <td className="py-3 px-3 font-mono-spec text-[#3F4540] text-[11px] uppercase">
+                <td className="py-3 px-3 font-mono-spec text-[#2D332E] text-[11px] uppercase">
                   AM / PM Application
                 </td>
                 {products.map((p) => (
                   <td key={p.id} className="py-3 px-3">
                     <div className="space-y-1 text-[11px] font-mono-spec">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[#3F4540]">AM:</span>
+                        <span className="text-[#2D332E]">AM:</span>
                         {p.comparison?.amUse !== false ? (
                           <span className="text-[#3A4A2E] font-semibold flex items-center gap-1">
                             <Check className="w-3 h-3" /> Yes
                           </span>
                         ) : (
-                          <span className="text-[#3F4540]">Optional</span>
+                          <span className="text-[#2D332E]">Optional</span>
                         )}
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[#3F4540]">PM:</span>
+                        <span className="text-[#2D332E]">PM:</span>
                         {p.comparison?.pmUse !== false ? (
                           <span className="text-[#3A4A2E] font-semibold flex items-center gap-1">
                             <Check className="w-3 h-3" /> Yes
                           </span>
                         ) : (
-                          <span className="text-[#3F4540] flex items-center gap-1">
+                          <span className="text-[#2D332E] flex items-center gap-1">
                             <Minus className="w-3 h-3" /> Not Needed
                           </span>
                         )}
@@ -178,7 +193,7 @@ export const ProductComparisonModal: React.FC<ProductComparisonModalProps> = ({
               </tr>
 
               <tr>
-                <td className="py-3 px-3 font-mono-spec text-[#3F4540] text-[11px] uppercase">
+                <td className="py-3 px-3 font-mono-spec text-[#2D332E] text-[11px] uppercase">
                   Physiological pH
                 </td>
                 {products.map((p) => (
@@ -189,7 +204,7 @@ export const ProductComparisonModal: React.FC<ProductComparisonModalProps> = ({
               </tr>
 
               <tr>
-                <td className="py-3 px-3 font-mono-spec text-[#3F4540] text-[11px] uppercase">
+                <td className="py-3 px-3 font-mono-spec text-[#2D332E] text-[11px] uppercase">
                   Target Skin Type
                 </td>
                 {products.map((p) => (
@@ -202,7 +217,7 @@ export const ProductComparisonModal: React.FC<ProductComparisonModalProps> = ({
           </table>
         </div>
 
-        <div className="p-4 bg-[#EAE5D9] border-t border-[#B8B2A4] text-center text-xs font-mono-spec text-[#3F4540]">
+        <div className="p-4 bg-[#EAE5D9] border-t border-[#9E9788] text-center text-xs font-mono-spec text-[#2D332E]">
           All AEGIS formulations are 100% fragrance-free, sulfate-free, and pH balanced for optimal skin tolerance.
         </div>
       </div>

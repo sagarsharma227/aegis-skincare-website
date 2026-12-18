@@ -10,7 +10,7 @@ interface AegisImageProps {
   fallbackSrc?: string;
   loading?: 'lazy' | 'eager';
   priority?: boolean;
-  onClick?: (e: React.MouseEvent<HTMLDivElement>) => void;
+  onClick?: (e: React.MouseEvent<HTMLSpanElement>) => void;
   children?: React.ReactNode;
 }
 
@@ -84,26 +84,27 @@ export const AegisImage: React.FC<AegisImageProps> = ({
   const activeSrc = candidates[candidateIndex] || '';
 
   return (
-    <div
+    <span
       onClick={onClick}
-      className={`relative overflow-hidden bg-[#E2DCD0] ${containerClassName}`}
+      className={`block relative overflow-hidden bg-[#E2DCD0] ${containerClassName}`}
     >
       {hasFatalError || !activeSrc ? (
-        <div className="w-full h-full min-h-[140px] bg-[#181A19] text-[#F7F5F0] flex flex-col items-center justify-center p-4 text-center border border-[#3E453D]">
-          <AegisMonogram size={28} showWordmark={false} color="#8C9B86" accentColor="#D6D1C6" />
+        <span className="w-full h-full min-h-[140px] bg-[#181A19] text-[#F7F5F0] flex flex-col items-center justify-center p-4 text-center border border-[#3E453D]">
+          <AegisMonogram size={28} showWordmark={false} color="#A7B69F" accentColor="#D6D1C6" />
           <span className="mt-3 font-serif-editorial text-sm tracking-wide text-[#F7F5F0] leading-snug">
             {alt}
           </span>
-          <span className="mt-1 font-mono-spec text-[9px] uppercase tracking-[0.2em] text-[#8C9B86]">
+          <span className="mt-1 font-mono-spec text-[9px] uppercase tracking-[0.2em] text-[#A7B69F]">
             AEGIS MEN FORMULATION
           </span>
-        </div>
+        </span>
       ) : (
         <img
           src={activeSrc}
           alt={alt}
           loading={priority ? 'eager' : loading}
           decoding={priority ? 'sync' : 'async'}
+          fetchPriority={priority ? 'high' : 'auto'}
           referrerPolicy="no-referrer"
           onError={handleError}
           className={`w-full h-full object-cover block ${className}`}
@@ -111,6 +112,6 @@ export const AegisImage: React.FC<AegisImageProps> = ({
       )}
 
       {children}
-    </div>
+    </span>
   );
 };

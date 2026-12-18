@@ -24,14 +24,14 @@ export const ShopByConcern: React.FC<ShopByConcernProps> = ({
   ];
 
   return (
-    <div className="bg-[#FAF9F7] border border-[#E2DDD5] rounded-[4px] p-6 sm:p-8">
+    <div className="bg-[#FAF9F7] border border-[#9E9788] rounded-[4px] p-6 sm:p-8">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
-          <span className="text-[10px] font-mono-spec tracking-[0.2em] uppercase text-[#526442] font-semibold block mb-1">
+          <span className="text-[10px] font-mono-spec tracking-[0.2em] uppercase text-[#3A4A2E] font-semibold block mb-1">
             TARGETED FORMULATIONS
           </span>
-          <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[#1A1C1B]">Shop by Concern</h2>
-          <p className="font-sans text-[#5E645F] text-xs sm:text-sm mt-1 max-w-xl">
+          <h2 className="font-serif-editorial text-2xl sm:text-3xl text-[#0B0D0C]">Shop by Concern</h2>
+          <p className="font-sans text-[#2D332E] text-xs sm:text-sm mt-1 max-w-xl">
             Filter our active formulas by your primary skin concern.
           </p>
         </div>
@@ -66,8 +66,8 @@ export const ShopByConcern: React.FC<ShopByConcernProps> = ({
               }}
               className={`group cursor-pointer p-3 sm:p-4 border rounded-[3px] transition-all text-center flex flex-col items-center justify-center min-h-[75px] sm:min-h-[85px] select-none ${
                 isActive
-                  ? 'bg-[#1A1C1B] border-[#1A1C1B] text-[#FAF9F7] shadow-xs'
-                  : 'bg-[#F2EFE9] border-[#E2DDD5] text-[#1A1C1B] hover:border-[#526442] hover:bg-[#FAF9F7]'
+                  ? 'bg-[#0B0D0C] border-[#0B0D0C] text-[#F7F5F0] shadow-xs'
+                  : 'bg-[#F2EFE9] border-[#9E9788] text-[#121413] hover:border-[#3A4A2E] hover:bg-[#FAF9F7]'
               }`}
             >
               <span
