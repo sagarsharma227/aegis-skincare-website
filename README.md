@@ -1,16 +1,18 @@
 # AEGIS MEN
 
-AEGIS MEN is a personal portfolio website exploring a modern men’s skincare shopping experience. Created through vibe coding with 100% AI assistance at zero cost, it brings together guided skin analysis, multilingual chatbot support, and product discovery shaped around individual needs.
+AEGIS MEN is a personal portfolio website exploring a modern men’s skincare shopping experience. It combines guided skin analysis, multilingual chatbot support, and need-based product discovery.
+
+The website was created through vibe coding with 100% AI assistance using zero-cost tools.
 
 ## Overview
 
-Visitors can explore skincare products, routines, and bundles; use the skin analysis and ingredient checker; or ask the AEGIS AI chatbot for guidance. The responsive website combines these tools with an animated storefront.
+AEGIS MEN brings product browsing, skincare guidance, and educational content together in one responsive website. Visitors can explore products and routines, complete a guided skin analysis, check ingredients, or chat with the AEGIS AI guide.
 
 ## Key Features
 
 ### Skin Analysis
 
-A four-question multiple-choice flow gathers information about a visitor’s skin. An optional daylight photo can be added for tailored routine suggestions.
+A four-question multiple-choice flow gathers information about a visitor’s skin. An optional daylight photo can be added to support tailored routine suggestions.
 
 ### Multilingual Chatbot
 
@@ -18,7 +20,7 @@ The AEGIS AI chatbot supports English, Hinglish, and Hindi. Visitors can ask abo
 
 ### Product Discovery
 
-Visitors can browse products by concern, skin type, ingredient, size, price, and category. Product pages present details alongside routines and bundles.
+Visitors can browse products by concern, skin type, ingredient, size, price, and category. Product details, curated routines, and bundles help connect browsing to individual needs.
 
 ### Shopping Interactions
 
@@ -26,11 +28,11 @@ The storefront includes product comparisons, wishlists, and shopping bag interac
 
 ### Ingredient Checker and Journal
 
-An ingredient checker, skincare journal, and FAQ help visitors explore skincare topics and product information.
+An ingredient checker, skincare journal, and FAQ offer ways to explore skincare topics and product information.
 
 ### Animation and Responsive Design
 
-Animated foreground sections, transitions, and pointer- and touch-responsive background effects add motion across layouts for desktop and mobile.
+Animated foreground sections, transitions, and pointer- and touch-responsive background effects add motion throughout layouts for desktop and mobile.
 
 ## Design System
 
@@ -72,11 +74,35 @@ aegis-skincare-website/
 ├── vercel.json
 ├── vite-env.d.ts
 └── vite.config.ts
+```
+
+## Run Locally
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+To enable AI features, add `GEMINI_API_KEY` to a local `.env` file. See `.env.example`.
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Build and start the production version:
+
+```bash
+npm run build
+npm start
+```
 
 ## Project Goals
 
 - Make skincare product discovery easier to understand and navigate
-- Connect people’s skincare needs with relevant products and routine ideas
-- Explore how AI chat and guided skin analysis can support a more personal website experience
+- Connect people’s skincare needs with relevant product and routine information
+- Explore how AI chat and guided, photo-assisted skin analysis can support a more personal website experience
 - Bring responsive layouts and purposeful motion together in a cohesive storefront
-- Use vibe coding to explore what can be built with 100% AI assistance at zero cost
+- Explore what can be created through vibe coding with AI assistance at zero cost
