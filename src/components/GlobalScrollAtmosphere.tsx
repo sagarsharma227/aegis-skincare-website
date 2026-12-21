@@ -485,7 +485,7 @@ export const GlobalScrollAtmosphere: React.FC = () => {
       {/* ZONE 5 (Right Lane, clear of Zone 3 Leaf & Zone 4 Jar): Mineral Aqua-Teal Hyaluronic Droplet */}
       <motion.div
         style={{ x: z5X, y: z5Y }}
-        className="fixed top-[40%] sm:top-[18%] lg:top-[16%] right-[0.5%] sm:right-[4%] lg:right-[3.5%] xl:right-[5%] w-[140px] h-[170px] sm:w-[118px] sm:h-[144px] md:w-[150px] md:h-[184px] lg:w-[250px] lg:h-[305px] will-change-transform"
+        className="fixed top-[40%] sm:top-[18%] lg:top-[16%] right-[0.5%] sm:right-[4%] lg:right-[4%] xl:right-[6.5%] w-[140px] h-[170px] sm:w-[118px] sm:h-[144px] md:w-[150px] md:h-[184px] lg:w-[250px] lg:h-[305px] will-change-transform"
       >
         <motion.div style={{ y: parallaxUpSlow }} className="w-full h-full will-change-transform">
           <div

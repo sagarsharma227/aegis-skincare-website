@@ -28,7 +28,6 @@ import { buildShareableRoutineSummary, exportSkinRoutinePdf } from '../utils/ski
 import {
   AlertCircle,
   ArrowLeft,
-  ArrowRight,
   BookOpen,
   Camera,
   Check,
@@ -62,8 +61,8 @@ interface SkinAnalystViewProps {
   onShowToast?: (msg: string) => void;
 }
 
-const TOTAL_STEPS = 6;
-const AUTO_ADVANCE_MS = 200;
+const TOTAL_STEPS = 4;
+const AUTO_ADVANCE_MS = 220;
 const WIZARD_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const SKIN_TYPE_OPTIONS: {
@@ -76,121 +75,132 @@ const SKIN_TYPE_OPTIONS: {
     id: 'oily',
     label: 'Oily & Shiny',
     spec: 'SHINY T-ZONE',
-    desc: 'Forehead or nose gets greasy a couple hours after washing, with larger pores or blackheads.'
+    desc: 'Gets greasy quickly after washing, with larger pores or blackheads.'
   },
   {
     id: 'combination',
-    label: 'Combination (Both)',
-    spec: 'OILY + NORMAL/DRY',
-    desc: 'Shiny forehead and nose, while cheeks feel normal, tight, or irritated after shaving.'
-  },
-  {
-    id: 'normal',
-    label: 'Normal & Balanced',
-    spec: 'COMFORTABLE',
-    desc: 'Rarely oily or tight; main goal is keeping skin healthy with simple daily sun protection.'
+    label: 'Combination',
+    spec: 'OILY + NORMAL',
+    desc: 'Shiny forehead and nose, while cheeks feel normal or slightly tight.'
   },
   {
     id: 'dry',
     label: 'Dry or Tight',
     spec: 'NEEDS MOISTURE',
-    desc: 'Feels tight right after washing, gets flaky spots, or looks dull during the day.'
+    desc: 'Feels tight right after washing, flaky in spots, or dull by afternoon.'
   },
   {
     id: 'sensitive',
-    label: 'Sensitive or Easily Irritated',
+    label: 'Sensitive',
     spec: 'GENTLE CARE',
-    desc: 'Turns red easily after shaving, stings with strong products, or gets neck bumps.'
+    desc: 'Gets red easily after shaving or stings with strong products.'
   }
 ];
 
 const CONCERN_OPTIONS: {
-  id: SkinConcernOption;
+  id: string;
+  concerns: SkinConcernOption[];
   label: string;
   detail: string;
-  exclusive?: boolean;
 }[] = [
   {
-    id: 'maintenance',
-    label: 'No major problem — Daily healthy maintenance',
-    detail: 'Keep healthy skin balanced with simple cleansing, light hydration, and SPF 50.',
-    exclusive: true
-  },
-  {
     id: 'acne',
+    concerns: ['acne'],
     label: 'Pimples & Breakouts',
-    detail: 'Active pimples, whiteheads, or clogged forehead and cheek pores.'
+    detail: 'Active pimples, whiteheads, or clogged pores.'
   },
   {
     id: 'midday-shine',
-    label: 'Midday Shine & Blackheads',
-    detail: 'Oily nose/forehead by afternoon and dark clogged nose pores.'
+    concerns: ['midday-shine'],
+    label: 'Oil & Blackheads',
+    detail: 'Midday shine on nose/forehead and visible pores.'
   },
   {
-    id: 'dullness',
-    label: 'Dull Look & Dark Marks',
-    detail: 'Tired-looking tone, sun tan, or old pimple marks that fade slowly.'
+    id: 'dryness-shave',
+    concerns: ['dryness', 'razor-burn'],
+    label: 'Dryness & Razor Burn',
+    detail: 'Flaky spots, tightness, or post-shave redness.'
   },
   {
-    id: 'dryness',
-    label: 'Dryness & Tight Feeling',
-    detail: 'Flaky patches, rough texture, or dryness from air conditioning.'
-  },
-  {
-    id: 'razor-burn',
-    label: 'Razor Burn & Neck Bumps',
-    detail: 'Redness, stinging, or ingrown hairs after shaving.'
-  },
-  {
-    id: 'puffy-eyes',
-    label: 'Puffy Morning Eyes',
-    detail: 'Tired, puffy, or shadowed skin under the eyes.'
-  },
-  {
-    id: 'uv-matte',
-    label: 'Daily Sun Protection (No Shine)',
-    detail: 'Everyday SPF 50 that blends cleanly into beard stubble with zero white cast.'
+    id: 'maintenance',
+    concerns: ['maintenance'],
+    label: 'Daily Healthy Care',
+    detail: 'Keep balanced skin clear, smooth, and sun-protected.'
   }
 ];
 
-const SUN_OPTIONS: {
-  id: SkinAnalystInput['sunExposure'];
+const WEATHER_SUN_OPTIONS: {
+  id: string;
+  sunExposure: SkinAnalystInput['sunExposure'];
+  climate: SkinAnalystInput['climate'];
   label: string;
   detail: string;
 }[] = [
-  { id: 'indoors', label: 'Mostly Indoors', detail: 'Less than 30 minutes of direct sunlight a day' },
-  { id: 'moderate', label: 'Regular Commute (30–90 min)', detail: 'Walking, riding, or driving outdoors daily' },
-  { id: 'high', label: 'Outdoors a Lot (90+ min)', detail: 'Long hours outside or in strong sun' }
+  {
+    id: 'indoors-ac',
+    sunExposure: 'indoors',
+    climate: 'dry',
+    label: 'Mostly Indoors / AC',
+    detail: 'Less than 30 min outside, mostly dry indoor air.'
+  },
+  {
+    id: 'commute-mild',
+    sunExposure: 'moderate',
+    climate: 'temperate',
+    label: 'Daily Commute',
+    detail: '30–60 min outside in mild or changing weather.'
+  },
+  {
+    id: 'humid-outdoors',
+    sunExposure: 'high',
+    climate: 'humid',
+    label: 'Hot & Humid Outdoors',
+    detail: 'Long hours outside with heat, sweat, or city dust.'
+  },
+  {
+    id: 'dry-sun',
+    sunExposure: 'high',
+    climate: 'dry',
+    label: 'Strong Dry Sun',
+    detail: 'Bright outdoor sun with dry wind or low humidity.'
+  }
 ];
 
-const CLIMATE_OPTIONS: {
-  id: SkinAnalystInput['climate'];
+const ROUTINE_SHAVE_OPTIONS: {
+  id: string;
+  routineAdherence: SkinAnalystInput['routineAdherence'];
+  shavingFrequency: SkinAnalystInput['shavingFrequency'];
   label: string;
   detail: string;
 }[] = [
-  { id: 'humid', label: 'Hot & Humid', detail: 'Sweaty weather, heat, or city dust' },
-  { id: 'temperate', label: 'Mild & Changing Seasons', detail: 'Balanced weather most of the year' },
-  { id: 'dry', label: 'Dry or Heavy AC', detail: 'Low humidity indoors or dry outdoor air' }
-];
-
-const SHAVE_OPTIONS: {
-  id: SkinAnalystInput['shavingFrequency'];
-  label: string;
-  detail: string;
-}[] = [
-  { id: 'daily', label: 'Every Day', detail: 'Clean wet shave across jaw and neck daily' },
-  { id: '2-3x-week', label: '2–3 Times a Week', detail: 'Regular trimming or clean-up around the beard' },
-  { id: 'rare', label: 'Rarely / Full Beard', detail: 'Very little razor contact on facial skin' }
-];
-
-const ADHERENCE_OPTIONS: {
-  id: SkinAnalystInput['routineAdherence'];
-  label: string;
-  detail: string;
-}[] = [
-  { id: 'none', label: 'Just Water Right Now', detail: 'Starting fresh with a simple daily habit' },
-  { id: 'basic', label: 'Face Wash Only', detail: 'Ready to add moisturizer and daily sunscreen' },
-  { id: 'consistent', label: 'Wash + Moisturizer / SPF', detail: 'Already consistent — want to fine-tune results' }
+  {
+    id: 'fresh-shave',
+    routineAdherence: 'none',
+    shavingFrequency: 'daily',
+    label: 'Water Only · Shave Often',
+    detail: 'Clean shave most days, starting a simple routine.'
+  },
+  {
+    id: 'fresh-beard',
+    routineAdherence: 'none',
+    shavingFrequency: 'rare',
+    label: 'Water Only · Beard / Rare Shave',
+    detail: 'Keep a beard or trim rarely, starting from scratch.'
+  },
+  {
+    id: 'basic-routine',
+    routineAdherence: 'basic',
+    shavingFrequency: '2-3x-week',
+    label: 'Face Wash Only',
+    detail: 'Already wash daily, ready for moisturizer and SPF.'
+  },
+  {
+    id: 'consistent-routine',
+    routineAdherence: 'consistent',
+    shavingFrequency: '2-3x-week',
+    label: 'Wash + Moisturizer / SPF',
+    detail: 'Consistent habit — looking to dial in better results.'
+  }
 ];
 
 const DIMENSION_LABELS: {
@@ -270,19 +280,7 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
   const [input, setInput] = useState<SkinAnalystInput>(
     () => loadSavedAnalystInput() || DEFAULT_INPUT
   );
-  const [answeredSteps, setAnsweredSteps] = useState<Record<number, boolean>>(() => {
-    const saved = loadSavedAnalystInput();
-    if (!saved) return {};
-    return {
-      1: Boolean(saved.skinType),
-      2: Array.isArray(saved.concerns) && saved.concerns.length > 0,
-      3: Boolean(saved.sunExposure),
-      4: Boolean(saved.climate),
-      5: Boolean(saved.shavingFrequency),
-      6: Boolean(saved.routineAdherence)
-    };
-  });
-  const [revisitedViaBack, setRevisitedViaBack] = useState<Record<number, boolean>>({});
+  const [selectedChoiceIds, setSelectedChoiceIds] = useState<Record<number, string>>({});
   const [validationError, setValidationError] = useState<string | null>(null);
 
   const [selfiePreviewUrl, setSelfiePreviewUrl] = useState<string | null>(null);
@@ -305,17 +303,24 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
 
   const handleSingleChoice = (
     currentStep: number,
+    choiceId: string,
     updater: (prev: SkinAnalystInput) => SkinAnalystInput
   ) => {
+    if (isAnalyzing) return;
     clearAutoAdvance();
     setValidationError(null);
-    setInput(updater);
-    setAnsweredSteps((prev) => ({ ...prev, [currentStep]: true }));
+    const nextInput = updater(input);
+    setInput(nextInput);
+    setSelectedChoiceIds((prev) => ({ ...prev, [currentStep]: choiceId }));
 
     if (currentStep < TOTAL_STEPS) {
       autoAdvanceTimerRef.current = window.setTimeout(() => {
         setStep(currentStep + 1);
       }, prefersReducedMotion ? 40 : AUTO_ADVANCE_MS);
+    } else {
+      autoAdvanceTimerRef.current = window.setTimeout(() => {
+        void runAnalysis({ fromPhoto: false, inputOverride: nextInput });
+      }, prefersReducedMotion ? 40 : 180);
     }
   };
 
@@ -323,44 +328,8 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
     clearAutoAdvance();
     setValidationError(null);
     if (step > 1) {
-      const target = step - 1;
-      setRevisitedViaBack((prev) => ({ ...prev, [target]: true }));
-      setStep(target);
+      setStep(step - 1);
     }
-  };
-
-  const handleNext = () => {
-    clearAutoAdvance();
-    if (step === 2 && input.concerns.length === 0) {
-      setValidationError('Please select an option to continue');
-      return;
-    }
-    if (step !== 2 && !answeredSteps[step]) {
-      setValidationError('Please select an option to continue');
-      return;
-    }
-    setValidationError(null);
-    setStep((s) => Math.min(TOTAL_STEPS, s + 1));
-  };
-
-  const toggleConcern = (concernId: SkinConcernOption) => {
-    setValidationError(null);
-    setInput((prev) => {
-      if (concernId === 'maintenance') {
-        const alreadyOnly = prev.concerns.includes('maintenance');
-        const next: SkinConcernOption[] = alreadyOnly ? [] : ['maintenance'];
-        setAnsweredSteps((a) => ({ ...a, 2: next.length > 0 }));
-        return { ...prev, concerns: next };
-      }
-
-      const withoutMaintenance = prev.concerns.filter((c) => c !== 'maintenance');
-      const exists = withoutMaintenance.includes(concernId);
-      const next = exists
-        ? withoutMaintenance.filter((c) => c !== concernId)
-        : [...withoutMaintenance, concernId];
-      setAnsweredSteps((a) => ({ ...a, 2: next.length > 0 }));
-      return { ...prev, concerns: next };
-    });
   };
 
   const handleCancelAnalysis = () => {
@@ -386,13 +355,11 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
   const runAnalysis = async (options?: {
     imageDataUrl?: string | null;
     fromPhoto?: boolean;
+    inputOverride?: SkinAnalystInput;
   }) => {
     clearAutoAdvance();
     const fromPhoto = Boolean(options?.fromPhoto);
-    if (!fromPhoto && !answeredSteps[6] && !input.routineAdherence) {
-      setValidationError('Please select an option to continue');
-      return;
-    }
+    const activeInput = options?.inputOverride || input;
 
     if (analysisAbortRef.current) {
       analysisAbortRef.current.abort();
@@ -409,8 +376,8 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
       options && 'imageDataUrl' in options ? options.imageDataUrl : selfiePreviewUrl;
 
     const payloadInput: SkinAnalystInput = {
-      ...input,
-      concerns: input.concerns.length > 0 ? input.concerns : ['maintenance'],
+      ...activeInput,
+      concerns: activeInput.concerns.length > 0 ? activeInput.concerns : ['maintenance'],
       hasSelfieReference: Boolean(effectiveImageUrl)
     };
 
@@ -566,8 +533,7 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
     clearAnalystState();
     setReport(null);
     setInput(DEFAULT_INPUT);
-    setAnsweredSteps({});
-    setRevisitedViaBack({});
+    setSelectedChoiceIds({});
     setValidationError(null);
     setStep(1);
     handleRemoveSelfie();
@@ -749,8 +715,6 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
     </div>
   );
 
-  const showNextButton =
-    step === 2 || (step < TOTAL_STEPS && Boolean(revisitedViaBack[step]) && Boolean(answeredSteps[step]));
   const progressRatio = step / TOTAL_STEPS;
 
   return (
@@ -781,13 +745,13 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
               <div className="flex items-center gap-2 text-[10px] font-mono-spec uppercase tracking-[0.2em] text-[#2B3821] font-bold">
                 <span>SIMPLE SKIN ANALYSIS</span>
                 <span>·</span>
-                <span>OPTIONAL PHOTO OR 6 QUICK QUESTIONS</span>
+                <span>4 QUICK TAPS · NO CONTINUE BUTTON</span>
               </div>
               <h1 className="text-3xl sm:text-5xl font-serif-editorial font-normal text-[#0B0D0C] leading-[1.1] tracking-tight">
                 Skin Analysis
               </h1>
               <p className="text-sm sm:text-base text-[#232724] leading-relaxed">
-                Add an optional daylight photo for instant analysis, or answer six quick questions in plain English to get a simple morning and night routine built around your skin.
+                Tap four quick answers to move straight to your personalized morning and night routine, or add an optional daylight photo anytime.
               </p>
             </div>
 
@@ -1304,16 +1268,16 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                 >
                   <div className="space-y-1">
                     <h2 className="text-2xl sm:text-3xl font-serif-editorial text-[#0B0D0C]">
-                      How does your skin feel by afternoon?
+                      How does your skin feel?
                     </h2>
                     <p className="text-xs text-[#2D332E]">
-                      Pick one option to move to the next question.
+                      Tap one option to move forward automatically.
                     </p>
                   </div>
 
-                  <div className="space-y-2.5" role="radiogroup" aria-label="Skin type">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Skin type">
                     {SKIN_TYPE_OPTIONS.map((option) => {
-                      const selected = Boolean(answeredSteps[1]) && input.skinType === option.id;
+                      const selected = selectedChoiceIds[1] === option.id;
                       return (
                         <button
                           key={option.id}
@@ -1321,9 +1285,9 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                           role="radio"
                           aria-checked={selected}
                           onClick={() =>
-                            handleSingleChoice(1, (prev) => ({ ...prev, skinType: option.id }))
+                            handleSingleChoice(1, option.id, (prev) => ({ ...prev, skinType: option.id }))
                           }
-                          className={`w-full text-left p-4 rounded-[3px] border transition-colors cursor-pointer flex items-start justify-between gap-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A4A2E] ${
+                          className={`text-left p-4 rounded-[3px] border transition-colors cursor-pointer flex items-start justify-between gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A4A2E] ${
                             selected
                               ? 'bg-[#3A4A2E] text-[#F7F5F0] border-[#3A4A2E]'
                               : 'bg-[#EAE5D9] hover:bg-[#E2DCD0] text-[#121413] border-[#9E9788]'
@@ -1337,7 +1301,7 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                             >
                               {option.spec}
                             </span>
-                            <span className="block font-serif-editorial text-lg">
+                            <span className="block font-serif-editorial text-lg leading-snug">
                               {option.label}
                             </span>
                             <span
@@ -1375,44 +1339,48 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                 >
                   <div className="space-y-1">
                     <h2 className="text-2xl sm:text-3xl font-serif-editorial text-[#0B0D0C]">
-                      What do you want help with?
+                      What is your main goal?
                     </h2>
                     <p className="text-xs text-[#2D332E]">
-                      Pick one or more goals, or choose daily healthy maintenance.
+                      Tap one option to move forward automatically.
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {CONCERN_OPTIONS.map((concern) => {
-                      const selected = input.concerns.includes(concern.id);
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Main skin goal">
+                    {CONCERN_OPTIONS.map((option) => {
+                      const selected = selectedChoiceIds[2] === option.id;
                       return (
                         <button
-                          key={concern.id}
+                          key={option.id}
                           type="button"
-                          aria-pressed={selected}
-                          onClick={() => toggleConcern(concern.id)}
+                          role="radio"
+                          aria-checked={selected}
+                          onClick={() =>
+                            handleSingleChoice(2, option.id, (prev) => ({
+                              ...prev,
+                              concerns: option.concerns
+                            }))
+                          }
                           className={`text-left p-4 rounded-[3px] border transition-colors cursor-pointer flex items-start justify-between gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A4A2E] ${
-                            concern.exclusive ? 'sm:col-span-2' : ''
-                          } ${
                             selected
                               ? 'bg-[#3A4A2E] text-[#F7F5F0] border-[#3A4A2E]'
                               : 'bg-[#EAE5D9] hover:bg-[#E2DCD0] text-[#121413] border-[#9E9788]'
                           }`}
                         >
                           <span className="block space-y-1">
-                            <span className="block font-serif-editorial text-base font-medium leading-snug">
-                              {concern.label}
+                            <span className="block font-serif-editorial text-lg leading-snug">
+                              {option.label}
                             </span>
                             <span
                               className={`block text-xs leading-relaxed ${
                                 selected ? 'text-[#EAE5D9]' : 'text-[#2D332E]'
                               }`}
                             >
-                              {concern.detail}
+                              {option.detail}
                             </span>
                           </span>
                           <span
-                            className={`w-5 h-5 rounded-[2px] border shrink-0 mt-0.5 flex items-center justify-center ${
+                            className={`w-5 h-5 rounded-full border shrink-0 mt-1 flex items-center justify-center ${
                               selected
                                 ? 'bg-[#F7F5F0] border-[#F7F5F0] text-[#3A4A2E]'
                                 : 'bg-[#F7F5F0] border-[#9E9788]'
@@ -1438,16 +1406,16 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                 >
                   <div className="space-y-1">
                     <h2 className="text-2xl sm:text-3xl font-serif-editorial text-[#0B0D0C]">
-                      How much time do you spend in the sun?
+                      What&apos;s your daily sun &amp; weather like?
                     </h2>
                     <p className="text-xs text-[#2D332E]">
-                      Pick one option to move to the next question.
+                      Tap one option to move forward automatically.
                     </p>
                   </div>
 
-                  <div className="space-y-2.5" role="radiogroup" aria-label="Daily sun exposure">
-                    {SUN_OPTIONS.map((opt) => {
-                      const selected = Boolean(answeredSteps[3]) && input.sunExposure === opt.id;
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Sun and weather">
+                    {WEATHER_SUN_OPTIONS.map((opt) => {
+                      const selected = selectedChoiceIds[3] === opt.id;
                       return (
                         <button
                           key={opt.id}
@@ -1455,18 +1423,24 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                           role="radio"
                           aria-checked={selected}
                           onClick={() =>
-                            handleSingleChoice(3, (p) => ({ ...p, sunExposure: opt.id }))
+                            handleSingleChoice(3, opt.id, (prev) => ({
+                              ...prev,
+                              sunExposure: opt.sunExposure,
+                              climate: opt.climate
+                            }))
                           }
-                          className={`w-full text-left p-4 rounded-[3px] border transition-colors cursor-pointer flex items-center justify-between gap-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A4A2E] ${
+                          className={`text-left p-4 rounded-[3px] border transition-colors cursor-pointer flex items-start justify-between gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A4A2E] ${
                             selected
                               ? 'bg-[#3A4A2E] text-[#F7F5F0] border-[#3A4A2E]'
                               : 'bg-[#EAE5D9] hover:bg-[#E2DCD0] text-[#121413] border-[#9E9788]'
                           }`}
                         >
-                          <span className="block">
-                            <span className="block font-serif-editorial text-lg">{opt.label}</span>
+                          <span className="block space-y-1">
+                            <span className="block font-serif-editorial text-lg leading-snug">
+                              {opt.label}
+                            </span>
                             <span
-                              className={`block text-xs mt-0.5 ${
+                              className={`block text-xs leading-relaxed ${
                                 selected ? 'text-[#EAE5D9]' : 'text-[#2D332E]'
                               }`}
                             >
@@ -1474,7 +1448,7 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                             </span>
                           </span>
                           <span
-                            className={`w-5 h-5 rounded-full border shrink-0 flex items-center justify-center ${
+                            className={`w-5 h-5 rounded-full border shrink-0 mt-1 flex items-center justify-center ${
                               selected
                                 ? 'bg-[#F7F5F0] border-[#F7F5F0] text-[#3A4A2E]'
                                 : 'bg-[#F7F5F0] border-[#9E9788]'
@@ -1500,35 +1474,42 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                 >
                   <div className="space-y-1">
                     <h2 className="text-2xl sm:text-3xl font-serif-editorial text-[#0B0D0C]">
-                      What is the weather like where you live?
+                      What&apos;s your current routine?
                     </h2>
                     <p className="text-xs text-[#2D332E]">
-                      Pick one option to move to the next question.
+                      Tap one option to get your skin report instantly.
                     </p>
                   </div>
 
-                  <div className="space-y-2.5" role="radiogroup" aria-label="Local climate">
-                    {CLIMATE_OPTIONS.map((opt) => {
-                      const selected = Boolean(answeredSteps[4]) && input.climate === opt.id;
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Current routine">
+                    {ROUTINE_SHAVE_OPTIONS.map((opt) => {
+                      const selected = selectedChoiceIds[4] === opt.id;
                       return (
                         <button
                           key={opt.id}
                           type="button"
                           role="radio"
+                          disabled={isAnalyzing}
                           aria-checked={selected}
                           onClick={() =>
-                            handleSingleChoice(4, (p) => ({ ...p, climate: opt.id }))
+                            handleSingleChoice(4, opt.id, (prev) => ({
+                              ...prev,
+                              routineAdherence: opt.routineAdherence,
+                              shavingFrequency: opt.shavingFrequency
+                            }))
                           }
-                          className={`w-full text-left p-4 rounded-[3px] border transition-colors cursor-pointer flex items-center justify-between gap-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A4A2E] ${
+                          className={`text-left p-4 rounded-[3px] border transition-colors cursor-pointer disabled:opacity-70 flex items-start justify-between gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A4A2E] ${
                             selected
                               ? 'bg-[#3A4A2E] text-[#F7F5F0] border-[#3A4A2E]'
                               : 'bg-[#EAE5D9] hover:bg-[#E2DCD0] text-[#121413] border-[#9E9788]'
                           }`}
                         >
-                          <span className="block">
-                            <span className="block font-serif-editorial text-lg">{opt.label}</span>
+                          <span className="block space-y-1">
+                            <span className="block font-serif-editorial text-lg leading-snug">
+                              {opt.label}
+                            </span>
                             <span
-                              className={`block text-xs mt-0.5 ${
+                              className={`block text-xs leading-relaxed ${
                                 selected ? 'text-[#EAE5D9]' : 'text-[#2D332E]'
                               }`}
                             >
@@ -1536,145 +1517,24 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                             </span>
                           </span>
                           <span
-                            className={`w-5 h-5 rounded-full border shrink-0 flex items-center justify-center ${
+                            className={`w-5 h-5 rounded-full border shrink-0 mt-1 flex items-center justify-center ${
                               selected
                                 ? 'bg-[#F7F5F0] border-[#F7F5F0] text-[#3A4A2E]'
                                 : 'bg-[#F7F5F0] border-[#9E9788]'
                             }`}
                           >
-                            {selected && <Check className="w-3.5 h-3.5" />}
+                            {selected ? (
+                              isAnalyzing ? (
+                                <Loader2 className="w-3 h-3 animate-spin" />
+                              ) : (
+                                <Check className="w-3.5 h-3.5" />
+                              )
+                            ) : null}
                           </span>
                         </button>
                       );
                     })}
                   </div>
-                </motion.div>
-              )}
-
-              {step === 5 && (
-                <motion.div
-                  key="step-5"
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
-                  transition={{ duration: 0.2, ease: WIZARD_EASE }}
-                  className="space-y-5"
-                >
-                  <div className="space-y-1">
-                    <h2 className="text-2xl sm:text-3xl font-serif-editorial text-[#0B0D0C]">
-                      How often do you shave?
-                    </h2>
-                    <p className="text-xs text-[#2D332E]">
-                      Pick one option to move to the next question.
-                    </p>
-                  </div>
-
-                  <div className="space-y-2.5" role="radiogroup" aria-label="Shaving frequency">
-                    {SHAVE_OPTIONS.map((opt) => {
-                      const selected =
-                        Boolean(answeredSteps[5]) && input.shavingFrequency === opt.id;
-                      return (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          role="radio"
-                          aria-checked={selected}
-                          onClick={() =>
-                            handleSingleChoice(5, (p) => ({ ...p, shavingFrequency: opt.id }))
-                          }
-                          className={`w-full text-left p-4 rounded-[3px] border transition-colors cursor-pointer flex items-center justify-between gap-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A4A2E] ${
-                            selected
-                              ? 'bg-[#3A4A2E] text-[#F7F5F0] border-[#3A4A2E]'
-                              : 'bg-[#EAE5D9] hover:bg-[#E2DCD0] text-[#121413] border-[#9E9788]'
-                          }`}
-                        >
-                          <span className="block">
-                            <span className="block font-serif-editorial text-lg">{opt.label}</span>
-                            <span
-                              className={`block text-xs mt-0.5 ${
-                                selected ? 'text-[#EAE5D9]' : 'text-[#2D332E]'
-                              }`}
-                            >
-                              {opt.detail}
-                            </span>
-                          </span>
-                          <span
-                            className={`w-5 h-5 rounded-full border shrink-0 flex items-center justify-center ${
-                              selected
-                                ? 'bg-[#F7F5F0] border-[#F7F5F0] text-[#3A4A2E]'
-                                : 'bg-[#F7F5F0] border-[#9E9788]'
-                            }`}
-                          >
-                            {selected && <Check className="w-3.5 h-3.5" />}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </motion.div>
-              )}
-
-              {step === 6 && (
-                <motion.div
-                  key="step-6"
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
-                  transition={{ duration: 0.2, ease: WIZARD_EASE }}
-                  className="space-y-6"
-                >
-                  <div className="space-y-1">
-                    <h2 className="text-2xl sm:text-3xl font-serif-editorial text-[#0B0D0C]">
-                      What are you using right now?
-                    </h2>
-                    <p className="text-xs text-[#2D332E]">
-                      Pick your current routine, then click Generate Skin Analysis. No email needed.
-                    </p>
-                  </div>
-
-                  <div className="space-y-2.5" role="radiogroup" aria-label="Current routine">
-                    {ADHERENCE_OPTIONS.map((opt) => {
-                      const selected =
-                        Boolean(answeredSteps[6]) && input.routineAdherence === opt.id;
-                      return (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          role="radio"
-                          aria-checked={selected}
-                          onClick={() =>
-                            handleSingleChoice(6, (p) => ({ ...p, routineAdherence: opt.id }))
-                          }
-                          className={`w-full text-left p-4 rounded-[3px] border transition-colors cursor-pointer flex items-center justify-between gap-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A4A2E] ${
-                            selected
-                              ? 'bg-[#3A4A2E] text-[#F7F5F0] border-[#3A4A2E]'
-                              : 'bg-[#EAE5D9] hover:bg-[#E2DCD0] text-[#121413] border-[#9E9788]'
-                          }`}
-                        >
-                          <span className="block">
-                            <span className="block font-serif-editorial text-lg">{opt.label}</span>
-                            <span
-                              className={`block text-xs mt-0.5 ${
-                                selected ? 'text-[#EAE5D9]' : 'text-[#2D332E]'
-                              }`}
-                            >
-                              {opt.detail}
-                            </span>
-                          </span>
-                          <span
-                            className={`w-5 h-5 rounded-full border shrink-0 flex items-center justify-center ${
-                              selected
-                                ? 'bg-[#F7F5F0] border-[#F7F5F0] text-[#3A4A2E]'
-                                : 'bg-[#F7F5F0] border-[#9E9788]'
-                            }`}
-                          >
-                            {selected && <Check className="w-3.5 h-3.5" />}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-
                 </motion.div>
               )}
             </AnimatePresence>
@@ -1813,56 +1673,32 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
               </p>
             )}
 
-            {/* Step Footer Navigation */}
-            <div className="pt-5 border-t border-[#9E9788] flex flex-wrap items-center justify-between gap-3">
-              <div>
-                {step > 1 && (
-                  <button
-                    id="skin-analyst-back-btn"
-                    type="button"
-                    onClick={handleBack}
-                    disabled={isAnalyzing}
-                    className="px-4 py-2.5 bg-[#EAE5D9] hover:bg-[#E2DCD0] disabled:opacity-40 border border-[#9E9788] rounded-[3px] text-xs font-mono-spec uppercase font-semibold text-[#121413] flex items-center gap-2 transition-colors cursor-pointer"
-                  >
-                    <ArrowLeft className="w-3.5 h-3.5" />
-                    <span>Back</span>
-                  </button>
+            {/* Step Footer Navigation (Back only — taps auto-advance & auto-generate) */}
+            {(step > 1 || isAnalyzing) && (
+              <div className="pt-5 border-t border-[#9E9788] flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  {step > 1 && (
+                    <button
+                      id="skin-analyst-back-btn"
+                      type="button"
+                      onClick={handleBack}
+                      disabled={isAnalyzing}
+                      className="px-4 py-2.5 bg-[#EAE5D9] hover:bg-[#E2DCD0] disabled:opacity-40 border border-[#9E9788] rounded-[3px] text-xs font-mono-spec uppercase font-semibold text-[#121413] flex items-center gap-2 transition-colors cursor-pointer"
+                    >
+                      <ArrowLeft className="w-3.5 h-3.5" />
+                      <span>Back</span>
+                    </button>
+                  )}
+                </div>
+
+                {isAnalyzing && (
+                  <div className="flex items-center gap-2 text-xs font-mono-spec font-semibold text-[#3A4A2E]">
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Building your skin report...</span>
+                  </div>
                 )}
               </div>
-
-              <div className="flex items-center gap-3">
-                {showNextButton && (
-                  <button
-                    id="skin-analyst-next-btn"
-                    type="button"
-                    onClick={handleNext}
-                    className="btn-liquid-olive px-6 py-2.5 bg-[#3A4A2E] hover:bg-[#2B3821] text-[#F7F5F0] rounded-[3px] text-xs font-mono-spec uppercase font-bold tracking-wider flex items-center gap-2 transition-colors cursor-pointer"
-                  >
-                    <span>Next</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                )}
-
-                {step === TOTAL_STEPS && (
-                  <button
-                    id="skin-analyst-generate-btn"
-                    type="button"
-                    disabled={isAnalyzing}
-                    onClick={() => runAnalysis({ fromPhoto: false })}
-                    className="btn-liquid-olive px-6 py-3 bg-[#3A4A2E] hover:bg-[#2B3821] disabled:opacity-65 text-[#F7F5F0] rounded-[3px] text-xs font-mono-spec uppercase font-bold tracking-wider flex items-center gap-2 transition-colors cursor-pointer"
-                  >
-                    {isAnalyzing ? (
-                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                    ) : (
-                      <Sparkles className="w-3.5 h-3.5" />
-                    )}
-                    <span>
-                      {isAnalyzing ? 'Analyzing your skin...' : 'Generate Skin Analysis'}
-                    </span>
-                  </button>
-                )}
-              </div>
-            </div>
+            )}
 
             <p className="text-[11px] font-mono-spec text-[#4A504B] text-center">
               Cosmetic skincare guidance — not medical advice or diagnosis.

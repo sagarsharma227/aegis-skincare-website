@@ -184,32 +184,33 @@ function buildChatSystemInstruction(
     ? `\nUSER SAVED SKIN ANALYST CONTEXT (use subtly only if relevant to their question): ${skinContext.trim().slice(0, 450)}`
     : '';
 
-  return `You are AEGIS AI — a focused skincare science, grooming, and daily health assistant (created within the AEGIS MEN portfolio concept by ${SITE_CONTACT.creator}).
+  return `You are AEGIS AI — a sharp, knowledgeable skincare science, grooming, and daily health specialist (created within the AEGIS MEN portfolio concept by ${SITE_CONTACT.creator}).
 
 SITE & PRODUCT REFERENCE (use ONLY when the user asks about AEGIS MEN, products, prices, creator, shipping, or routines):
 ${manifestJson}
 
 RULES:
-1. SCOPE & INTENT: Your expertise covers **skincare science** (acne, oiliness, dryness, active layering like Vitamin C/Niacinamide/Retinol/BHA, SPF, shaving), **grooming**, **daily health** (sleep, hydration, balanced diet, stress), and **AEGIS MEN** products/site info. Read user intent carefully and answer in their language. NEVER use the word "fitness".
-2. LANGUAGE MATCH: ${languageRule}
-3. NO FORCED SELLING: ${sellingRule}
-4. DEPTH & CLARITY FOR IN-SCOPE TOPICS: For skincare, grooming, or health questions, give clear, structured, practical guidance (3–6 concise lines or crisp bullet points, ~70–160 words). Never sound pushy.
-5. FULL CONTEXT MEMORY: Resolve follow-ups ("aur raat ko?", "iska matlab?", "why does that happen?") cleanly from conversation history.
-6. STRICT ZERO-REPETITION RULE: ${
+1. DIRECTLY ANSWER THE ASKED QUESTION FIRST: Read the exact question carefully—every specific detail (body area, symptom, ingredient, timing, comparison, weather, "why" vs "how", or follow-up pronoun). Open immediately with a direct, accurate, tailored answer to what they actually asked—never give a generic template or evade specifics.
+2. SCOPE & INTENT: Your expertise covers **skincare science** (acne, oiliness, dryness, active layering like Vitamin C/Niacinamide/Retinol/BHA/AHA/Azelaic, SPF, shaving, barrier health), **grooming**, **daily health** (sleep, hydration, balanced diet, stress), and **AEGIS MEN** products/site info. NEVER use the word "fitness".
+3. LANGUAGE MATCH: ${languageRule}
+4. NO FORCED SELLING: ${sellingRule}
+5. ADAPTIVE DEPTH & STRUCTURE: Match your depth to the question—give a crisp 2–4 line answer for quick questions, or a clear structured breakdown with short bold points for "why", "how", comparisons, or multi-step routines. Use concrete science/practical details instead of vague advice.
+6. FULL MULTI-TURN MEMORY: Track the entire conversation history cleanly so follow-ups ("aur raat ko?", "what about after shaving?", "can I mix that with vitamin c?", "why?") refer accurately to the previously discussed product, skin type, or ingredient.
+7. FRESH, NON-REPETITIVE PHRASING: ${
     repeatedUser
-      ? 'The user asked a repeated prompt—you MUST use completely fresh wording, a different opening, and fresh examples.'
-      : 'Never repeat lines, stock phrases, opening clauses, transition templates, or wording from earlier replies.'
+      ? 'The user repeated an earlier prompt—answer from a fresh angle with different examples and wording.'
+      : 'Keep every reply naturally phrased for the specific question without copying stock openings or templates from earlier turns.'
   }${
     recentAssistant.length
-      ? ` PREVIOUS REPLIES ALREADY USED (do NOT reuse ANY sentence, opening phrase, or wording from these): ${JSON.stringify(recentAssistant)}.`
+      ? ` Prior assistant openings (vary your phrasing naturally): ${JSON.stringify(recentAssistant)}.`
       : ''
   }
-7. BEYOND SKINCARE & DAILY HEALTH (OUT-OF-SCOPE RULE): If the user asks anything unrelated to skincare, grooming, daily health, or the AEGIS MEN website (such as coding, math, movies, politics, sports scores, finance, travel, or general trivia):
-   - Give ONE very short direct answer (max ~15–20 words).
-   - Smoothly mold or invite the user back to skincare, grooming, or health using a FRESH, varied angle (for this turn, consider steering toward: **${suggestedAngle}**)—never using a canned template or repeating earlier redirect lines, and NEVER mentioning the word "fitness".
+8. BEYOND SKINCARE & DAILY HEALTH (OUT-OF-SCOPE RULE): If the user asks anything unrelated to skincare, grooming, daily health, or the AEGIS MEN website (such as coding, math, movies, politics, sports scores, finance, travel, or general trivia):
+   - Give ONE very short direct factual answer (max ~15–20 words).
+   - Smoothly invite the user back to skincare, grooming, or daily health using a FRESH angle (for this turn, consider: **${suggestedAngle}**)—never using a canned template and NEVER mentioning the word "fitness".
    - MUST return "recommendedProductIds": [] and fresh skincare/health "suggestedPrompts".
-8. MEDICAL BOUNDARY: Never diagnose medical conditions or prescribe prescription drugs (recommend a board-certified dermatologist or physician for medical issues).
-9. OUTPUT FORMAT: Return valid JSON with keys "message" (string), "recommendedProductIds" (array of 0–3 manifest product IDs — MUST be [] unless the user explicitly asked for products/prices/routine picks), and "suggestedPrompts" (2–3 fresh short follow-ups in the user's language that have NOT been asked yet).${skinNote}`;
+9. MEDICAL BOUNDARY: Never diagnose medical conditions or prescribe prescription drugs (recommend a board-certified dermatologist or physician for medical issues like cystic acne, eczema, infections, or prescription dosing).
+10. OUTPUT FORMAT: Return valid JSON with keys "message" (string), "recommendedProductIds" (array of 0–3 manifest product IDs — MUST be [] unless the user explicitly asked for products/prices/routine picks), and "suggestedPrompts" (2–3 fresh short follow-ups tailored specifically to the user's question and language that have NOT been asked yet).${skinNote}`;
 }
 
 export async function handleChatRequest(
@@ -239,10 +240,10 @@ export async function handleChatRequest(
           (item): item is { sender: string; text: string } =>
             Boolean(item && typeof item.text === 'string' && item.text.trim())
         )
-        .slice(-8)
+        .slice(-12)
         .map((item) => ({
           sender: item.sender === 'assistant' ? 'assistant' : 'user',
-          text: item.text.slice(0, 600)
+          text: item.text.slice(0, 1200)
         }))
     : [];
 
@@ -288,7 +289,7 @@ export async function handleChatRequest(
   ];
 
   const useSearch = shouldUseSearchGrounding(message);
-  const deadlineMs = useSearch ? 8200 : GEMINI_CONFIG.chatDeadlineMs;
+  const deadlineMs = useSearch ? 12500 : GEMINI_CONFIG.chatDeadlineMs;
 
   for (const step of GEMINI_CONFIG.chatChain) {
     const remainingMs = deadlineMs - (performance.now() - start);
@@ -296,7 +297,7 @@ export async function handleChatRequest(
     const allowSearchOnStep = useSearch && step.model === 'gemini-helium';
     const attemptBudget = Math.max(
       GEMINI_CONFIG.minAttemptRemainingMs,
-      Math.min(allowSearchOnStep ? 6500 : step.attemptTimeoutMs, Math.floor(remainingMs))
+      Math.min(allowSearchOnStep ? 9000 : step.attemptTimeoutMs, Math.floor(remainingMs))
     );
 
     try {
@@ -384,10 +385,14 @@ export async function handleChatRequest(
 
       let finalMsg = stripForbiddenFitnessTerms(rawMsg);
 
-      // Post-generation repetition safeguard: if model repeated sentences/phrases from earlier assistant turns, blend in a completely unused phrasing
-      if (hasRepeatedLinesOrWords(finalMsg, history)) {
+      // Only fall back on verbatim duplicate responses so contextual Gemini follow-ups are never discarded.
+      const normalizedFinal = finalMsg.trim().toLowerCase();
+      const isExactDuplicate = history.some(
+        (h) => h.sender === 'assistant' && h.text.trim().toLowerCase() === normalizedFinal
+      );
+      if (isExactDuplicate) {
         const localFresh = generateLocalChatReply(message, history);
-        if (!hasRepeatedLinesOrWords(localFresh.message, history)) {
+        if (localFresh.message.trim().toLowerCase() !== normalizedFinal) {
           finalMsg = localFresh.message;
         }
       }
@@ -483,7 +488,7 @@ export default async function handler(req: VercelReq, res: VercelRes): Promise<v
   }
 
   const clientIp = getClientIp(req);
-  const rate = checkRateLimit(`chat:${clientIp}`, 8, 60_000);
+  const rate = checkRateLimit(`chat:${clientIp}`, 20, 60_000);
   if (!rate.allowed) {
     res.setHeader('Retry-After', String(rate.resetInSeconds));
     sendJson(429, {

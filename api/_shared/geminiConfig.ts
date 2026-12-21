@@ -7,7 +7,7 @@ export type GeminiModelId =
 
 export type ModelSource = GeminiModelId | 'local-fallback';
 
-export type ThinkingLevelSetting = 'minimal' | 'low';
+export type ThinkingLevelSetting = 'minimal' | 'low' | 'medium';
 
 export interface ModelChainEntry {
   model: GeminiModelId;
@@ -30,7 +30,7 @@ export interface GroundingSource {
 
 export const GEMINI_CONFIG = {
   totalDeadlineMs: 9000,
-  chatDeadlineMs: 9000,
+  chatDeadlineMs: 14500,
   analystDeadlineMs: 13200,
   primaryTimeoutMs: 5200,
   minAttemptRemainingMs: 650,
@@ -40,9 +40,9 @@ export const GEMINI_CONFIG = {
     fallback2: 'gemini-3.5-flash-lite' as GeminiModelId
   },
   chatChain: [
-    { model: 'gemini-helium', thinkingLevel: 'minimal', attemptTimeoutMs: 5200 },
-    { model: 'gemini-4-hydrogen', thinkingLevel: 'low', attemptTimeoutMs: 4200 },
-    { model: 'gemini-3.5-flash-lite', thinkingLevel: 'minimal', attemptTimeoutMs: 4800 }
+    { model: 'gemini-helium', thinkingLevel: 'low', attemptTimeoutMs: 8500 },
+    { model: 'gemini-4-hydrogen', thinkingLevel: 'low', attemptTimeoutMs: 6500 },
+    { model: 'gemini-3.5-flash-lite', thinkingLevel: 'minimal', attemptTimeoutMs: 5500 }
   ] as readonly ModelChainEntry[],
   analystChain: [
     { model: 'gemini-helium', thinkingLevel: 'low', attemptTimeoutMs: 8500 },

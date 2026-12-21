@@ -36,7 +36,7 @@ export interface ChatResponse {
   fallback: boolean;
 }
 
-const REQUEST_DEADLINE_MS = 10500;
+const REQUEST_DEADLINE_MS = 16000;
 
 const DEFAULT_PROMPTS = [
   'How do I test my skin type?',
@@ -62,7 +62,7 @@ class ChatService {
     const skinContext = getSkinProfileContextSummary();
     const compactHistory = history
       .filter((m) => !m.error && typeof m.text === 'string' && m.text.trim().length > 0)
-      .slice(-10)
+      .slice(-12)
       .map((m) => ({ sender: m.sender, text: m.text }));
 
     const controller = new AbortController();

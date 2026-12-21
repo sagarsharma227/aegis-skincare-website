@@ -37,7 +37,7 @@ app.get("/api/health", (_req, res) => {
 // AI Skincare Chatbot API endpoint (shared with Vercel serverless /api/chat)
 app.post("/api/chat", async (req, res) => {
   const ip = getClientIp(req);
-  const rate = checkRateLimit(`chat:${ip}`, 8, 60_000);
+  const rate = checkRateLimit(`chat:${ip}`, 20, 60_000);
   if (!rate.allowed) {
     res.setHeader("Retry-After", String(rate.resetInSeconds));
     res.status(429).json({
@@ -178,13 +178,13 @@ const SERVER_SEO_ROUTES: Record<
   "/skin-analysis": {
     title: "Skin Analysis & Ingredient Checker | AEGIS MEN",
     description:
-      "Answer 6 quick questions on your device or check your bathroom shelf ingredients to build a simple, irritation-free routine.",
+      "Answer 4 quick questions on your device or check your bathroom shelf ingredients to build a simple, irritation-free routine.",
     canonical: "https://aegismen.vercel.app/skin-analysis",
     mainHtml: `
           <section class="space-y-4">
             <p class="text-xs uppercase tracking-widest text-[#3A4A2E]">SIMPLE SKIN ANALYSIS · PRIVATE ON YOUR DEVICE</p>
             <h1 class="font-serif text-4xl sm:text-5xl text-[#0B0D0C]">Skin Analysis</h1>
-            <p class="text-base text-[#2D332E] max-w-2xl">Get a simple morning and night routine with 6 quick questions, or check your current products with our Ingredient Checker.</p>
+            <p class="text-base text-[#2D332E] max-w-2xl">Get a simple morning and night routine with 4 quick questions, or check your current products with our Ingredient Checker.</p>
           </section>`
   },
   "/journal": {
