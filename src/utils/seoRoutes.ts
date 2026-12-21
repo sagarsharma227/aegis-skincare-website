@@ -18,7 +18,7 @@ export const ROUTE_SEO_CONFIG: Record<string, RouteSeoMetadata> = {
     path: '/',
     title: 'AEGIS MEN — Science × Simplicity Skincare for Men',
     description:
-      'Science-led skincare essentials engineered for male dermal physiology. Formulated at pH 5.0–5.5 with 100% disclosed actives and zero synthetic fragrance.',
+      'Simple, science-backed skincare made for men’s skin. Balanced at pH 5.0–5.5 with clear ingredient percentages and zero added fragrance.',
     ogType: 'website'
   },
   shop: {
@@ -26,7 +26,7 @@ export const ROUTE_SEO_CONFIG: Record<string, RouteSeoMetadata> = {
     path: '/shop',
     title: 'Shop Formulations & Bundles | AEGIS MEN',
     description:
-      'Browse AEGIS MEN pH-balanced cleansers, 2% Salicylic Acid serums, 3:1:1 Ceramide barrier repair, invisible SPF 50 matte sunscreen, and 3-step kits.',
+      'Browse AEGIS MEN pH-balanced face washes, 2% Salicylic Acid serums, 3:1:1 Ceramide moisturizers, invisible SPF 50 matte sunscreen, and 3-step kits.',
     ogType: 'website'
   },
   'skin-analysis': {
@@ -34,7 +34,7 @@ export const ROUTE_SEO_CONFIG: Record<string, RouteSeoMetadata> = {
     path: '/skin-analysis',
     title: 'Skin Analysis & Ingredient Checker | AEGIS MEN',
     description:
-      'Complete our 4-step on-device skin diagnostic or scan your at-home INCI ingredient list for barrier compatibility and active conflicts.',
+      'Answer 6 quick questions on your device or check your bathroom shelf ingredients to build a simple, irritation-free routine.',
     ogType: 'website'
   },
   journal: {
@@ -50,7 +50,7 @@ export const ROUTE_SEO_CONFIG: Record<string, RouteSeoMetadata> = {
     path: '/about',
     title: 'About AEGIS MEN & Formulation Standards | AEGIS MEN',
     description:
-      'Discover how Founder & Chief Formulation Scientist Sagar in New Delhi engineered AEGIS MEN around 100% disclosed actives, pH 5.5 buffering, and 0% perfume.',
+      'Discover how Founder & Chief Formulation Scientist Sagar in New Delhi built AEGIS MEN around clear active percentages, gentle pH 5.5, and 0% perfume.',
     ogType: 'website'
   },
   ingredients: {
@@ -58,7 +58,14 @@ export const ROUTE_SEO_CONFIG: Record<string, RouteSeoMetadata> = {
     path: '/ingredients',
     title: 'Active Ingredients & Formulation Index | AEGIS MEN',
     description:
-      'Explore the exact percentages and physiological mechanisms behind Salicylic Acid, Niacinamide, Apple Amino Acids, 3:1:1 Ceramides, Ectoin, and Zinc PCA.',
+      'See exactly what ingredients like Salicylic Acid, Niacinamide, Apple Amino Acids, 3:1:1 Ceramides, Ectoin, and Zinc PCA do for your skin.',
+    ogType: 'website'
+  },
+  'not-found': {
+    view: 'not-found',
+    path: '/404',
+    title: 'Page Not Found | AEGIS MEN',
+    description: 'The requested page could not be found on AEGIS MEN.',
     ogType: 'website'
   }
 };
@@ -66,14 +73,13 @@ export const ROUTE_SEO_CONFIG: Record<string, RouteSeoMetadata> = {
 export function findProductByIdentifier(slugOrId: string | undefined | null): Product | undefined {
   if (!slugOrId) return undefined;
   const clean = decodeURIComponent(slugOrId).trim().toLowerCase();
-  const normalized = clean === 'aegis-shield' ? 'aegis-shield-matte' : clean;
   return PRODUCTS.find(
-    (p) => p.slug.toLowerCase() === normalized || p.id.toLowerCase() === normalized
+    (p) => p.slug.toLowerCase() === clean || p.id.toLowerCase() === clean
   );
 }
 
 export function getProductPath(product: Pick<Product, 'slug'>): string {
-  return `/product/${product.slug}`;
+  return `/products/${product.slug}`;
 }
 
 export function getViewPath(view: NavView, product?: Product | null): string {
@@ -115,9 +121,9 @@ export function resolveLocationToView(pathname: string, hash: string): {
       };
     }
     return {
-      view: 'shop',
-      normalizedPath: '/shop',
-      shouldReplaceHistory: true
+      view: 'not-found',
+      normalizedPath: cleanPath,
+      shouldReplaceHistory: false
     };
   }
 
@@ -167,6 +173,14 @@ export function resolveLocationToView(pathname: string, hash: string): {
       break;
   }
 
+  if (lowerPath === '/' || lowerPath === '/index.html' || lowerPath === '/home') {
+    return {
+      view: 'home',
+      normalizedPath: '/',
+      shouldReplaceHistory: lowerPath !== '/'
+    };
+  }
+
   // Fallback compatibility for legacy hash links (#shop, #routines, #skin-analyst, #quiz, #tracker, #sagar, etc.)
   if (cleanHash && cleanHash !== 'main-content' && cleanHash !== 'aegis-home-faq') {
     if (cleanHash.startsWith('product/')) {
@@ -182,24 +196,6 @@ export function resolveLocationToView(pathname: string, hash: string): {
     }
     if (cleanHash === 'sagar') {
       return { view: 'about', normalizedPath: '/about', shouldReplaceHistory: true };
-    }
-    if (cleanHash === 'ingredient-checker') {
-      return {
-        view: 'skin-analysis',
-        normalizedPath: '/skin-analysis#ingredient-checker',
-        shouldReplaceHistory: true
-      };
-    }
-    if (
-      cleanHash === 'routines' ||
-      cleanHash === 'routine-builder' ||
-      cleanHash === 'quiz' ||
-      cleanHash === 'skin-analyst' ||
-      cleanHash === 'skin-analysis' ||
-      cleanHash === 'tracker' ||
-      cleanHash === 'diagnostic'
-    ) {
-      return { view: 'skin-analysis', normalizedPath: '/skin-analysis', shouldReplaceHistory: true };
     }
     if (cleanHash === 'home') {
       return { view: 'home', normalizedPath: '/', shouldReplaceHistory: true };
@@ -218,7 +214,7 @@ export function resolveLocationToView(pathname: string, hash: string): {
     }
   }
 
-  return { view: 'home', normalizedPath: '/', shouldReplaceHistory: false };
+  return { view: 'not-found', normalizedPath: cleanPath, shouldReplaceHistory: false };
 }
 
 function setMetaTag(selector: string, attributeName: 'name' | 'property', key: string, content: string) {
@@ -270,6 +266,7 @@ export function applyDocumentSeo(view: NavView, product?: Product | null): void 
   const canonicalUrl = `${SITE_ORIGIN}${meta.path}`;
 
   document.title = meta.title;
+  setMetaTag('meta[name="robots"]', 'name', 'robots', view === 'not-found' ? 'noindex, nofollow' : 'index, follow');
   setMetaTag('meta[name="description"]', 'name', 'description', meta.description);
   setMetaTag('meta[property="og:title"]', 'property', 'og:title', meta.title);
   setMetaTag('meta[property="og:description"]', 'property', 'og:description', meta.description);

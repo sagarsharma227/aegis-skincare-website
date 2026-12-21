@@ -22,12 +22,12 @@ interface HeroProps {
 
 const CINEMATIC_ORBIT_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const CINEMATIC_ORBIT_TRANSITION = {
-  duration: 0.38,
+  duration: 0.28,
   ease: CINEMATIC_ORBIT_EASE
 };
 const HERO_SHUFFLE_INTERVAL_MS = 2000;
-const HERO_ENTRANCE_DURATION = 0.36;
-const HERO_ENTRANCE_STAGGER = 0.065;
+const HERO_ENTRANCE_DURATION = 0.24;
+const HERO_ENTRANCE_STAGGER = 0.035;
 
 interface TriadBottleSlot {
   id: 'aegis-purify' | 'aegis-clear' | 'aegis-shield-matte';
@@ -123,9 +123,9 @@ const HeroPedestalCard: React.FC<HeroPedestalCardProps> = ({
     ? {
         x: station === 0 ? '0%' : station === 1 ? horizontalSpread : `-${horizontalSpread}`,
         y: station === 0 ? 0 : 16,
-        scale: station === 0 ? 1 : 0.86,
+        scale: station === 0 ? 1 : 0.87,
         rotateY: 0,
-        opacity: station === 0 ? 1 : 0.78,
+        opacity: station === 0 ? 1 : 0.91,
         zIndex: station === 0 ? 30 : 15
       }
     : station === 0
@@ -141,17 +141,17 @@ const HeroPedestalCard: React.FC<HeroPedestalCardProps> = ({
         ? {
             x: horizontalSpread,
             y: isDesktop ? 22 : 16,
-            scale: 0.86,
-            rotateY: isDesktop ? -12 : -5,
-            opacity: 0.78,
+            scale: 0.87,
+            rotateY: isDesktop ? -11 : -5,
+            opacity: 0.91,
             zIndex: 18
           }
         : {
             x: `-${horizontalSpread}`,
             y: isDesktop ? 22 : 16,
-            scale: 0.86,
-            rotateY: isDesktop ? 12 : 5,
-            opacity: 0.78,
+            scale: 0.87,
+            rotateY: isDesktop ? 11 : 5,
+            opacity: 0.91,
             zIndex: 12
           };
 
@@ -179,8 +179,8 @@ const HeroPedestalCard: React.FC<HeroPedestalCardProps> = ({
         }
         transition={
           isSpotlight && !prefersReducedMotion
-            ? { duration: 2.6, repeat: Infinity, ease: 'easeInOut' }
-            : { duration: 0.2 }
+            ? { duration: 3.4, repeat: Infinity, ease: CINEMATIC_ORBIT_EASE }
+            : { duration: 0.24, ease: CINEMATIC_ORBIT_EASE }
         }
         style={
           enableCardTilt
@@ -189,90 +189,90 @@ const HeroPedestalCard: React.FC<HeroPedestalCardProps> = ({
         }
         className="w-full will-change-transform"
       >
-        <button
-          type="button"
-          onPointerDown={(e) => {
-            onHoverChange(true);
-            pointerStartRef.current = { x: e.clientX, y: e.clientY };
-          }}
-          onClick={(e) => {
-            const start = pointerStartRef.current;
-            pointerStartRef.current = null;
-            if (start) {
-              const dist = Math.hypot(e.clientX - start.x, e.clientY - start.y);
-              if (dist > 12) return;
-            }
-            if (!isSpotlight) {
-              onFocusBottle(index);
-              return;
-            }
-            onSelectProduct?.(product.id);
-          }}
-          aria-label={
-            isSpotlight
-              ? `Inspect ${product.name} (${slot.step})`
-              : `Bring ${product.name} into center focus`
-          }
-          className={`group relative w-full [isolation:isolate] overflow-hidden rounded-t-[5px] rounded-b-[2px] border bg-[#141615] transition-[border-color,box-shadow,filter] duration-300 ease-out cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A4A2E] ${
-            isSpotlight
-              ? 'aspect-[4/4.65] border-[#A7B69F] brightness-100 shadow-[0_32px_68px_-16px_rgba(8,10,9,0.85)]'
-              : 'aspect-[4/4.5] border-[#3E453D] brightness-[0.88] hover:brightness-100 hover:border-[#8C9B86] shadow-[0_20px_44px_-20px_rgba(8,10,9,0.55)]'
-          }`}
-        >
-          <AegisImage
-            src={image}
-            alt={product.name}
-            priority={true}
-            containerClassName="w-full h-full pointer-events-none"
-            className="w-full h-full object-cover transition-transform duration-350 ease-out group-hover:scale-[1.03]"
-            fallbackSrc={`/${product.id}.jpg`}
-          />
-
-          {/* Crisp Hover-Only Inspect Cue */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute top-3 right-3 z-20 px-2.5 py-1 rounded-[2px] bg-[#0B0D0C]/80 border border-[#8C9B86]/60 text-[10px] font-mono-spec uppercase tracking-[0.14em] text-[#F7F5F0] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200"
+        <div className="relative w-full">
+          <button
+            type="button"
+            onPointerDown={(e) => {
+              onHoverChange(true);
+              pointerStartRef.current = { x: e.clientX, y: e.clientY };
+            }}
+            onClick={(e) => {
+              const start = pointerStartRef.current;
+              pointerStartRef.current = null;
+              if (start) {
+                const dist = Math.hypot(e.clientX - start.x, e.clientY - start.y);
+                if (dist > 12) return;
+              }
+              if (onSelectProduct) {
+                onSelectProduct(product.id);
+              } else if (!isSpotlight) {
+                onFocusBottle(index);
+              }
+            }}
+            aria-label={`View details for ${product.name} (${slot.step})`}
+            className={`group relative w-full [isolation:isolate] overflow-hidden rounded-t-[5px] rounded-b-[2px] border bg-[#141615] transition-[border-color,box-shadow,filter] duration-300 ease-out cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A4A2E] ${
+              isSpotlight
+                ? 'aspect-[4/4.65] border-[#A7B69F] brightness-100 shadow-[0_32px_68px_-16px_rgba(8,10,9,0.85)]'
+                : 'aspect-[4/4.5] border-[#525B50] brightness-[0.96] hover:brightness-100 hover:border-[#8C9B86] shadow-[0_20px_44px_-20px_rgba(8,10,9,0.55)]'
+            }`}
           >
-            {isSpotlight ? 'Inspect →' : 'Focus →'}
-          </span>
-
-          {/* Single Brisk Diagonal Specular Sheen on Active Card Focus/Hover */}
-          {!prefersReducedMotion && isSpotlight && (
-            <span
-              key={`sheen-${activeSpotlightIndex}-${hoverSheenKey}-${slot.id}`}
-              aria-hidden="true"
-              className="aegis-glass-sheen-sweep pointer-events-none block absolute inset-y-0 -left-1/2 w-2/3 bg-gradient-to-r from-transparent via-white/45 to-transparent"
+            <AegisImage
+              src={image}
+              alt={product.name}
+              priority={true}
+              containerClassName="w-full h-full pointer-events-none"
+              className="w-full h-full object-cover transition-transform duration-350 ease-out group-hover:scale-[1.03]"
+              fallbackSrc={`/images/products/${product.id}.jpg`}
             />
-          )}
 
-          {/* Darker Contrast Gradient Scrim Behind Label Strip Over Bottle Photography */}
-          <span className="pointer-events-none absolute inset-x-0 bottom-0 pt-12 sm:pt-14 p-3 sm:p-4 bg-gradient-to-t from-[#0B0D0C]/96 via-[#0B0D0C]/80 to-transparent flex items-baseline justify-between gap-2 text-left">
-            <motion.span
-              initial={prefersReducedMotion ? false : { opacity: 0.82, y: 5 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.32,
-                delay: prefersReducedMotion ? 0 : 0.08 + index * 0.045,
-                ease: CINEMATIC_ORBIT_EASE
-              }}
-              className="font-serif-editorial text-xs sm:text-base text-[#F7F5F0] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] leading-tight truncate"
-            >
-              {product.name}
-            </motion.span>
-            <motion.span
-              initial={prefersReducedMotion ? false : { opacity: 0.82, y: 5 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.32,
-                delay: prefersReducedMotion ? 0 : 0.14 + index * 0.045,
-                ease: CINEMATIC_ORBIT_EASE
-              }}
-              className="text-[10.5px] sm:text-xs font-mono-spec text-[#F7F5F0] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] font-semibold tabular-nums shrink-0"
-            >
-              ₹{product.price.toLocaleString('en-IN')}
-            </motion.span>
-          </span>
-        </button>
+            {/* Single Brisk Diagonal Specular Sheen on Active Card Focus/Hover */}
+            {!prefersReducedMotion && isSpotlight && (
+              <span
+                key={`sheen-${activeSpotlightIndex}-${hoverSheenKey}-${slot.id}`}
+                aria-hidden="true"
+                className="aegis-glass-sheen-sweep pointer-events-none block absolute inset-y-0 -left-1/2 w-2/3 bg-gradient-to-r from-transparent via-white/45 to-transparent"
+              />
+            )}
+
+            {/* Darker Contrast Gradient Scrim Behind Label Strip — Full Un-truncated Name + Price */}
+            <span className="pointer-events-none absolute inset-x-0 bottom-0 pt-14 sm:pt-16 px-3 pb-3 sm:px-4 sm:pb-3.5 bg-gradient-to-t from-[#0B0D0C]/98 via-[#0B0D0C]/86 to-transparent flex flex-col sm:flex-row sm:items-end justify-between gap-1 sm:gap-2 text-left">
+              <motion.span
+                initial={prefersReducedMotion ? false : { opacity: 0.9, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.22,
+                  delay: prefersReducedMotion ? 0 : index * 0.025,
+                  ease: CINEMATIC_ORBIT_EASE
+                }}
+                className="font-serif-editorial text-[11px] sm:text-[12.5px] md:text-[13.5px] lg:text-[14.5px] text-[#F7F5F0] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] leading-[1.18] min-w-0 flex-1 whitespace-normal break-words"
+              >
+                {product.name}
+              </motion.span>
+              <motion.span
+                initial={prefersReducedMotion ? false : { opacity: 0.9, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.22,
+                  delay: prefersReducedMotion ? 0 : 0.04 + index * 0.025,
+                  ease: CINEMATIC_ORBIT_EASE
+                }}
+                className="text-[10.5px] sm:text-xs font-mono-spec text-[#F7F5F0] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] font-semibold tabular-nums shrink-0 leading-none sm:pb-0.5"
+              >
+                ₹{product.price.toLocaleString('en-IN')}
+              </motion.span>
+            </span>
+          </button>
+
+          {/* Architectural Precision Corner Registration Brackets on Active Spotlight Bottle */}
+          {isSpotlight && (
+            <div aria-hidden="true" className="pointer-events-none">
+              <span className="absolute -top-1.5 -left-1.5 w-3.5 h-3.5 border-t-2 border-l-2 border-[#9CAF88]/85 transition-opacity duration-300" />
+              <span className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 border-t-2 border-r-2 border-[#9CAF88]/85 transition-opacity duration-300" />
+              <span className="absolute -bottom-1.5 -left-1.5 w-3.5 h-3.5 border-b-2 border-l-2 border-[#9CAF88]/85 transition-opacity duration-300" />
+              <span className="absolute -bottom-1.5 -right-1.5 w-3.5 h-3.5 border-b-2 border-r-2 border-[#9CAF88]/85 transition-opacity duration-300" />
+            </div>
+          )}
+        </div>
 
         {/* Architectural Floating Glass-Slab Plinth */}
         <div
@@ -423,7 +423,7 @@ export const Hero: React.FC<HeroProps> = ({
       ref={heroRef}
       id="aegis-hero"
       aria-label="AEGIS CLEAR ROUTINE Flagship Hero Showcase"
-      className="relative bg-transparent text-[#0B0D0C] border-b border-[#9E9788] pt-14 sm:pt-16 lg:pt-20 pb-16 sm:pb-22 lg:pb-24 overflow-hidden select-none"
+      className="relative bg-transparent text-[#070908] border-b border-[#7C7567] pt-12 sm:pt-14 lg:pt-18 pb-16 sm:pb-20 lg:pb-22 overflow-hidden select-none"
     >
       {/* Subtle Radial Olive Depth Aura Behind Hero Copy */}
       <motion.div
@@ -443,28 +443,37 @@ export const Hero: React.FC<HeroProps> = ({
       {/* FOREGROUND HERO COPY (Fast Snappy Mount + Zero Blank Flash) + 3-PRODUCT PEDESTAL STAGE */}
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 lg:space-y-14">
         <div className="max-w-3xl mx-auto text-center space-y-4 sm:space-y-5 opacity-100">
+          <motion.p
+            initial={prefersReducedMotion ? false : { opacity: 0.9, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.2, ease: CINEMATIC_ORBIT_EASE }}
+            className="text-[10.5px] sm:text-[11px] font-mono-spec uppercase tracking-[0.22em] text-[#36462A] font-bold"
+          >
+            THE HERO KIT · 3-STEP CLARIFYING PROTOCOL · SAVE ₹78
+          </motion.p>
+
           <motion.h1
             data-hero-immediate="true"
-            initial={prefersReducedMotion ? false : { opacity: 0.78, y: 12 }}
+            initial={prefersReducedMotion ? false : { opacity: 0.9, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
               duration: prefersReducedMotion ? 0 : HERO_ENTRANCE_DURATION,
               ease: CINEMATIC_ORBIT_EASE
             }}
-            className="font-serif-editorial text-4xl sm:text-5xl lg:text-[4rem] text-[#0B0D0C] font-normal leading-[1.05] tracking-tight text-balance opacity-100 will-change-transform"
+            className="font-serif-editorial text-4xl sm:text-5xl lg:text-[4rem] text-[#070908] font-normal leading-[1.05] tracking-tight text-balance opacity-100 will-change-transform"
           >
             AEGIS CLEAR ROUTINE
           </motion.h1>
 
           <motion.p
-            initial={prefersReducedMotion ? false : { opacity: 0.78, y: 12 }}
+            initial={prefersReducedMotion ? false : { opacity: 0.9, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
               duration: prefersReducedMotion ? 0 : HERO_ENTRANCE_DURATION,
               delay: prefersReducedMotion ? 0 : HERO_ENTRANCE_STAGGER,
               ease: CINEMATIC_ORBIT_EASE
             }}
-            className="text-sm sm:text-base text-[#232724] max-w-xl mx-auto leading-relaxed font-medium opacity-100 will-change-transform"
+            className="text-sm sm:text-base text-[#191E1A] max-w-xl mx-auto leading-relaxed font-medium opacity-100 will-change-transform"
           >
             Purify pores, balance oil, and lock down matte SPF 50 all day.
           </motion.p>
@@ -596,11 +605,17 @@ export const Hero: React.FC<HeroProps> = ({
           />
 
           {/* Clean Compact Stage Top Label */}
-          <div className="relative z-20 flex items-center justify-between pb-4 border-b border-[#3E453D] text-[10px] font-mono-spec uppercase tracking-[0.2em]">
-            <span className="text-[#9CAF88] font-semibold">DAILY SYSTEM</span>
+          <div className="relative z-20 flex items-center justify-between gap-3 pb-4 border-b border-[#3E453D] text-[10px] font-mono-spec uppercase tracking-[0.2em]">
+            <span className="text-[#9CAF88] font-semibold">THE HERO KIT · CLEAR ROUTINE</span>
           </div>
 
-          {/* Scroll-Linked Concentric Architectural Drafting Rings Behind Floating Pedestals */}
+          {/* Precision Corner Stage Brackets */}
+          <span aria-hidden="true" className="pointer-events-none absolute top-2.5 left-2.5 w-3 h-3 border-t border-l border-[#9CAF88]/55 z-20" />
+          <span aria-hidden="true" className="pointer-events-none absolute top-2.5 right-2.5 w-3 h-3 border-t border-r border-[#9CAF88]/55 z-20" />
+          <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 left-2.5 w-3 h-3 border-b border-l border-[#9CAF88]/55 z-20" />
+          <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 right-2.5 w-3 h-3 border-b border-r border-[#9CAF88]/55 z-20" />
+
+          {/* Scroll-Linked + Ambient Concentric Architectural Drafting Rings Behind Floating Pedestals */}
           <motion.div
             aria-hidden="true"
             style={
@@ -611,15 +626,54 @@ export const Hero: React.FC<HeroProps> = ({
             className="pointer-events-none absolute left-1/2 top-[52%] -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] sm:w-[520px] sm:h-[520px] lg:w-[660px] lg:h-[660px] flex items-center justify-center z-0 will-change-transform"
           >
             <div className="w-full h-full rounded-full border border-[#8C9B86]/32" />
-            <div className="absolute w-[74%] h-[74%] rounded-full border border-dashed border-[#8C9B86]/40" />
-            <div className="absolute w-[48%] h-[48%] rounded-full border border-[#F7F5F0]/22 bg-[#3A4A2E]/22" />
+            <motion.div
+              animate={prefersReducedMotion ? undefined : { rotate: [0, 360] }}
+              transition={{ duration: 48, repeat: Infinity, ease: 'linear' }}
+              className="absolute w-[74%] h-[74%] rounded-full border border-dashed border-[#8C9B86]/42 will-change-transform"
+            />
+            <motion.div
+              animate={prefersReducedMotion ? undefined : { scale: [1, 1.045, 1], opacity: [0.55, 0.85, 0.55] }}
+              transition={{ duration: 6.5, repeat: Infinity, ease: CINEMATIC_ORBIT_EASE }}
+              className="absolute w-[48%] h-[48%] rounded-full border border-[#F7F5F0]/22 bg-[#3A4A2E]/24 will-change-transform"
+            />
           </motion.div>
+
+          {/* Subtle High-Tech Ambient Optical Scan Sweep Across Hero Stage */}
+          {!prefersReducedMotion && (
+            <>
+              <motion.div
+                aria-hidden="true"
+                initial={{ y: '-20%', opacity: 0 }}
+                animate={{ y: ['0%', '100%'], opacity: [0, 0.35, 0] }}
+                transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
+                className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-transparent via-[#9CAF88]/10 to-transparent z-0 will-change-transform"
+              />
+              <div
+                aria-hidden="true"
+                className="aegis-optical-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[#9CAF88]/12 to-transparent z-0"
+              />
+            </>
+          )}
 
           {/* Horizontal Glass Shelf Horizon Line Behind Bottles */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-8 bottom-[132px] sm:bottom-[140px] h-px bg-gradient-to-r from-transparent via-[#8C9B86]/45 to-transparent z-0"
-          />
+            className="pointer-events-none absolute inset-x-8 bottom-[132px] sm:bottom-[140px] h-px bg-gradient-to-r from-transparent via-[#9CAF88]/45 to-transparent z-0 overflow-hidden"
+          >
+            {!prefersReducedMotion && (
+              <motion.span
+                aria-hidden="true"
+                initial={{ x: '-100%', opacity: 0.25 }}
+                animate={{ x: '200%', opacity: [0.15, 0.85, 0.15] }}
+                transition={{
+                  duration: 6.5,
+                  repeat: Infinity,
+                  ease: CINEMATIC_ORBIT_EASE
+                }}
+                className="block h-full w-1/3 bg-gradient-to-r from-transparent via-[#F7F5F0]/80 to-transparent will-change-transform"
+              />
+            )}
+          </div>
 
           {/* Interactive 3-Product Floating Pedestal Stage */}
           <div className="relative z-10 max-w-5xl mx-auto h-[290px] sm:h-[345px] md:h-[375px] lg:h-[415px] [perspective:1400px]">

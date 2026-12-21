@@ -10,12 +10,27 @@ export default defineConfig(() => {
       alias: {
         '@': path.resolve(__dirname, '.'),
       },
+      dedupe: ['react', 'react-dom', 'motion', 'motion/react'],
+    },
+    optimizeDeps: {
+      include: [
+        'react',
+        'react-dom',
+        'react/jsx-runtime',
+        'react/jsx-dev-runtime',
+        'react-dom/client',
+        'motion/react',
+        'lucide-react',
+        '@vercel/analytics/react',
+        'jspdf',
+      ],
     },
     build: {
+      chunkSizeWarningLimit: 850,
       rollupOptions: {
         output: {
           manualChunks: {
-            'vendor-react': ['react', 'react-dom'],
+            'vendor-react': ['react', 'react-dom', 'react-dom/client'],
             'vendor-motion': ['motion'],
             'vendor-icons': ['lucide-react']
           }

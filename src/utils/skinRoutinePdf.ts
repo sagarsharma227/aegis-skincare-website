@@ -14,7 +14,6 @@ export function buildShareableRoutineSummary(
   report: SkinAnalystReport,
   input: SkinAnalystInput
 ): string {
-  const composite = calculateCompositeScore(report.scores).toFixed(1);
 
   const formatSteps = (label: string, steps: RoutineStepPrescription[]) => {
     const lines = steps.map((step, i) => {
@@ -30,16 +29,19 @@ export function buildShareableRoutineSummary(
       ? `${window.location.origin}/skin-analysis`
       : 'https://aegismen.vercel.app/skin-analysis';
 
+  const snapshotScore =
+    typeof report.snapshotScore === 'number'
+      ? Math.round(report.snapshotScore)
+      : Math.round((calculateCompositeScore(report.scores) / 10) * 100);
+
   return [
     `AEGIS MEN — Personalized Skin Routine`,
     `Profile: ${SKIN_TYPE_LABELS[input.skinType]} | Climate: ${input.climate} | Shave: ${input.shavingFrequency}`,
-    `Baseline Index: ${composite}/10 — ${report.headline}`,
+    `Skin Health Snapshot: ${snapshotScore} / 100 — ${report.headline}`,
     '',
     formatSteps('MORNING PROTOCOL (AM)', report.amProtocol),
     '',
     formatSteps('EVENING PROTOCOL (PM)', report.pmProtocol),
-    '',
-    formatSteps('POST-GYM RESET', report.postGymProtocol),
     '',
     `Generate or review your routine: ${originUrl}`
   ].join('\n');
@@ -108,11 +110,14 @@ export async function exportSkinRoutinePdf(
   doc.setDrawColor(158, 151, 136);
   doc.rect(marginX, y, contentWidth, summaryBoxHeight, 'FD');
 
-  const compositeScore = calculateCompositeScore(report.scores).toFixed(1);
+  const snapshotScore =
+    typeof report.snapshotScore === 'number'
+      ? Math.round(report.snapshotScore)
+      : Math.round((calculateCompositeScore(report.scores) / 10) * 100);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(8);
   doc.setTextColor(58, 74, 46);
-  doc.text(`COMPOSITE BASELINE INDEX: ${compositeScore} / 10`, marginX + 5, y + 6.5);
+  doc.text(`SKIN HEALTH SNAPSHOT: ${snapshotScore} / 100`, marginX + 5, y + 6.5);
 
   doc.setFont('times', 'bold');
   doc.setFontSize(13.5);
@@ -127,11 +132,11 @@ export async function exportSkinRoutinePdf(
   y += summaryBoxHeight + 6;
 
   // Dimension Scorecard Row
-  ensureSpace(26);
+  ensureSpace(28);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(8.5);
   doc.setTextColor(58, 74, 46);
-  doc.text('BASELINE DIMENSION SCORES', marginX, y);
+  doc.text('AREA BREAKDOWN (FROM YOUR ANSWERS — NOT A MEDICAL SCORE)', marginX, y);
   y += 3.5;
 
   const dimensions: { label: string; score: number }[] = [
@@ -162,7 +167,7 @@ export async function exportSkinRoutinePdf(
 
   y += 22;
 
-  // Helper to render AM / PM / Post-Gym sections
+  // Helper to render AM / PM sections
   const renderSection = (sectionTitle: string, subtitle: string, steps: RoutineStepPrescription[]) => {
     ensureSpace(18);
     doc.setFillColor(58, 74, 46);
@@ -224,15 +229,63 @@ export async function exportSkinRoutinePdf(
 
   renderSection('MORNING PROTOCOL (AM)', 'Cleanse · Target · Matte UV Shield', report.amProtocol);
   renderSection('EVENING PROTOCOL (PM)', 'Reset Wash · Overnight Barrier Repair', report.pmProtocol);
-  renderSection('POST-GYM RESET', 'Sweat Salt Clearance · Under 2 Minutes', report.postGymProtocol);
 
-  // pH Buffering & Shave Spacing Rules
+  // Ingredient Safety Checks
+  if (report.ingredientSafetyChecks && report.ingredientSafetyChecks.length > 0) {
+    ensureSpace(24);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.5);
+    doc.setTextColor(58, 74, 46);
+    doc.text('KEY INGREDIENTS & SAFETY CHECKS', marginX, y);
+    y += 4;
+
+    report.ingredientSafetyChecks.slice(0, 4).forEach((check) => {
+      const checkLines = doc.splitTextToSize(`• ${check}`, contentWidth - 6);
+      ensureSpace(checkLines.length * 4.2 + 2);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.5);
+      doc.setTextColor(18, 20, 19);
+      doc.text(checkLines, marginX + 2, y);
+      y += checkLines.length * 4.2 + 1.5;
+    });
+    y += 2;
+  }
+
+  // What to Expect Timeline
+  if (report.twoWeekExpectation || report.longTermExpectation) {
+    ensureSpace(24);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.5);
+    doc.setTextColor(58, 74, 46);
+    doc.text('WHAT TO EXPECT', marginX, y);
+    y += 4;
+    if (report.twoWeekExpectation) {
+      const lines = doc.splitTextToSize(`Weeks 1–2: ${report.twoWeekExpectation}`, contentWidth - 4);
+      ensureSpace(lines.length * 4.2 + 2);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.5);
+      doc.setTextColor(18, 20, 19);
+      doc.text(lines, marginX + 2, y);
+      y += lines.length * 4.2 + 1.5;
+    }
+    if (report.longTermExpectation) {
+      const lines = doc.splitTextToSize(`Weeks 4–8: ${report.longTermExpectation}`, contentWidth - 4);
+      ensureSpace(lines.length * 4.2 + 2);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.5);
+      doc.setTextColor(18, 20, 19);
+      doc.text(lines, marginX + 2, y);
+      y += lines.length * 4.2 + 2;
+    }
+  }
+
+  // Everyday Application Tips
   if (report.timingTips.length > 0) {
     ensureSpace(26);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(8.5);
     doc.setTextColor(58, 74, 46);
-    doc.text('pH BUFFERING & SHAVE SPACING RULES', marginX, y);
+    doc.text('SIMPLE DAILY TIPS', marginX, y);
     y += 4;
 
     report.timingTips.slice(0, 4).forEach((tip) => {
@@ -256,7 +309,7 @@ export async function exportSkinRoutinePdf(
   doc.setFontSize(7.5);
   doc.setTextColor(45, 51, 46);
   const disclaimer = doc.splitTextToSize(
-    'Educational Cosmetic Guidance: Built around pH 5.0-5.5 cosmetic barrier maintenance and disclosed active percentages. Does not replace medical dermatology advice. https://aegismen.vercel.app/skin-analysis',
+    'Cosmetic skincare guidance — not medical advice or diagnosis. https://aegismen.vercel.app/skin-analysis',
     contentWidth
   );
   doc.text(disclaimer, marginX, y);

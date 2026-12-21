@@ -13,8 +13,8 @@ export const MOISTURIZERS: Product[] = [
     concerns: ['oil', 'dehydration', 'acne'],
     skinTypes: ['Oily', 'Combination', 'Hot/Humid Climates'],
     subcategory: 'Oil-Free Water Gel',
-    price: 699,
-    originalPrice: 799,
+    price: 599,
+    originalPrice: 699,
     rating: 4.8,
     reviewCount: 220,
     volume: '50 ml / 1.7 fl. oz.',
@@ -120,15 +120,15 @@ export const MOISTURIZERS: Product[] = [
     concerns: ['aging', 'dehydration', 'barrier'],
     skinTypes: ['Normal', 'Dry', 'Fatigued', 'Mature'],
     subcategory: 'Night Recovery Treatment',
-    price: 849,
-    originalPrice: 999,
+    price: 749,
+    originalPrice: 899,
     rating: 4.9,
     reviewCount: 162,
     volume: '50 ml / 1.7 fl. oz.',
     phLevel: 'pH 5.5',
     badges: ['NIGHT RENEWAL', 'PEPTIDE POWER'],
     shortDescription: 'Intensive nocturnal repair cream that accelerates cellular recovery while you sleep so you wake up rested.',
-    whyItExists: 'During deep sleep, epidermal blood flow increases and cellular regeneration peaks. AEGIS RECOVER feeds this recovery window with collagen-signaling peptides, biomimetic ceramides, and botanical adaptogens to reverse daily environmental wear.',
+    whyItExists: 'During deep sleep, your skin repairs itself fastest. AEGIS RECOVER supports that overnight window with firming peptides, skin-matching ceramides, and soothing botanicals to bounce back from daily stress.',
     whatItDoes: 'Deeply restores barrier lipids, improves skin elasticity, and softens signs of fatigue and stress lines.',
     benefits: [
       'Peptide matrix supports natural overnight collagen synthesis',
@@ -146,7 +146,7 @@ export const MOISTURIZERS: Product[] = [
         name: '3:1:1 Biomimetic Ceramides',
         concentration: '2.0%',
         role: 'Overnight Barrier Shield',
-        mechanism: 'Prevents nocturnal transepidermal water loss during sleep.'
+        mechanism: 'Locks in moisture overnight so you do not wake up dry.'
       },
       {
         name: 'Ashwagandha Extract',
@@ -227,8 +227,8 @@ export const MOISTURIZERS: Product[] = [
     concerns: ['oil', 'acne', 'dehydration'],
     skinTypes: ['Oily', 'Very Oily', 'Combination', 'Hot/Humid Climates'],
     subcategory: 'Shine-Free Balancing Emulsion',
-    price: 699,
-    originalPrice: 849,
+    price: 599,
+    originalPrice: 749,
     rating: 4.9,
     reviewCount: 198,
     volume: '50 ml / 1.7 fl. oz.',
@@ -253,7 +253,7 @@ export const MOISTURIZERS: Product[] = [
         name: 'Niacinamide (Vitamin B3)',
         concentration: '4.0%',
         role: 'Sebaceous Flow Regulator',
-        mechanism: 'Regulates follicular sebum excretion rate and tightens pore elasticity.'
+        mechanism: 'Helps keep excess oil in check and makes pores look tighter.'
       },
       {
         name: 'Zinc PCA + Green Tea',

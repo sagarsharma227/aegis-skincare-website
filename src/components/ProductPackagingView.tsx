@@ -19,18 +19,22 @@ export const ProductPackagingView: React.FC<ProductPackagingViewProps> = ({
     .replace(/^AEGIS /i, "")
     .trim();
   const resolved = resolveProductImage(product.id, product.image);
+  const [retryStage, setRetryStage] = useState<0 | 1 | 2>(0);
   const [imgSrc, setImgSrc] = useState(resolved);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     setImgSrc(resolved);
+    setRetryStage(0);
     setFailed(false);
   }, [resolved]);
 
   const handleImgError = () => {
-    if (imgSrc !== product.image && product.image && !product.image.includes("unsplash.com")) {
+    if (retryStage === 0 && product.image && product.image !== resolved && !product.image.includes("unsplash.com")) {
+      setRetryStage(1);
       setImgSrc(product.image);
-    } else if (imgSrc !== `/${product.id}.jpg`) {
+    } else if (retryStage < 2 && imgSrc !== `/${product.id}.jpg`) {
+      setRetryStage(2);
       setImgSrc(`/${product.id}.jpg`);
     } else {
       setFailed(true);
@@ -45,7 +49,7 @@ export const ProductPackagingView: React.FC<ProductPackagingViewProps> = ({
       >
         {failed ? (
           <div className="w-full h-full flex flex-col items-center justify-center p-2 text-center bg-[#181A19] text-[#F7F5F0]">
-            <AegisMonogram size={14} showWordmark={false} color="#8C9B86" />
+            <AegisMonogram size={14} showWordmark={false} decorative={true} color="#8C9B86" />
           </div>
         ) : (
           <img
@@ -79,7 +83,7 @@ export const ProductPackagingView: React.FC<ProductPackagingViewProps> = ({
     >
       {failed ? (
         <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-[#181A19] text-[#F7F5F0]">
-          <AegisMonogram size={28} showWordmark={false} color="#8C9B86" />
+          <AegisMonogram size={28} showWordmark={false} decorative={true} color="#8C9B86" />
           <span className="mt-2 font-serif-editorial text-sm">{product.name}</span>
         </div>
       ) : (

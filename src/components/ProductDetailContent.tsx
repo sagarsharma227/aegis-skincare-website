@@ -56,8 +56,11 @@ const PairedProductCard: React.FC<{ pair: Product; onSelect: (id: string) => voi
           className="w-full h-full object-cover block"
           onError={(e) => {
             const target = e.currentTarget;
-            if (target.src !== `/${pair.id}.jpg`) {
+            if (!target.dataset.fallbackTried) {
+              target.dataset.fallbackTried = "1";
               target.src = `/${pair.id}.jpg`;
+            } else {
+              target.onerror = null;
             }
           }}
         />
@@ -126,16 +129,34 @@ export const ProductDetailContent: React.FC<ProductDetailContentProps> = ({
     .filter(Boolean) as Product[];
 
   const routineTotalPrice = completeRoutineProducts.reduce((sum, p) => sum + p.price, 0);
-  const routineDiscount =
-    product.completeRoutineDiscount || (routineTotalPrice > 1500 ? 348 : 0);
+  const routineIdSet = new Set(completeRoutineProducts.map((p) => p.id));
+  const matchingBundle =
+    completeRoutineProducts.length > 1
+      ? PRODUCTS.find(
+          (p) =>
+            p.isBundle &&
+            Array.isArray(p.bundleItemIds) &&
+            p.bundleItemIds.length === routineIdSet.size &&
+            p.bundleItemIds.every((id) => routineIdSet.has(id))
+        )
+      : undefined;
+  const routineDiscount = matchingBundle
+    ? Math.max(0, routineTotalPrice - matchingBundle.price)
+    : 0;
   const routineFinalPrice = routineTotalPrice - routineDiscount;
 
   const handleAddFullRoutine = () => {
-    if (onAddMultipleToCart && completeRoutineProducts.length > 0) {
-      onAddMultipleToCart(completeRoutineProducts);
+    if (matchingBundle) {
+      onAddToCart(matchingBundle);
       onShowToast(
-        "Full 3-step routine added to bag with ₹" + routineDiscount + " savings."
+        routineDiscount > 0
+          ? `${matchingBundle.name} added to bag (Save ₹${routineDiscount}).`
+          : `${matchingBundle.name} added to bag.`
       );
+      onAfterAddToCart?.();
+    } else if (onAddMultipleToCart && completeRoutineProducts.length > 0) {
+      onAddMultipleToCart(completeRoutineProducts);
+      onShowToast("Full 3-step routine added to bag.");
       onAfterAddToCart?.();
     } else {
       onAddToCart(product);
@@ -175,8 +196,11 @@ export const ProductDetailContent: React.FC<ProductDetailContentProps> = ({
             className="w-full h-full object-cover block"
             onError={(e) => {
               const target = e.currentTarget;
-              if (target.src !== `/${product.id}.jpg`) {
+              if (!target.dataset.fallbackTried) {
+                target.dataset.fallbackTried = "1";
                 target.src = `/${product.id}.jpg`;
+              } else {
+                target.onerror = null;
               }
             }}
           />
@@ -242,14 +266,18 @@ export const ProductDetailContent: React.FC<ProductDetailContentProps> = ({
                 </button>
 
                 <div
-                  onClick={() => setPurchaseType("subscription")}
-                  className={`w-full p-3 rounded-[4px] border text-left transition-all cursor-pointer space-y-2.5 ${
+                  className={`w-full p-3 rounded-[4px] border text-left transition-all space-y-2.5 ${
                     purchaseType === "subscription"
                       ? "bg-[#0B0D0C] text-[#F7F5F0] border-[#3A4A2E] shadow-xs"
                       : "bg-[#F7F5F0]/80 border-[#9E9788] hover:border-[#3A4A2E] text-[#0B0D0C]"
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setPurchaseType("subscription")}
+                    aria-pressed={purchaseType === "subscription"}
+                    className="w-full text-left flex items-center justify-between gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9CAF88] rounded-[2px]"
+                  >
                     <div className="flex items-center gap-2.5">
                       <span
                         className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 ${
@@ -289,13 +317,10 @@ export const ProductDetailContent: React.FC<ProductDetailContentProps> = ({
                         ₹{product.price.toLocaleString("en-IN")}
                       </span>
                     </div>
-                  </div>
+                  </button>
 
                   {purchaseType === "subscription" && (
-                    <div
-                      onClick={(e) => e.stopPropagation()}
-                      className="pt-2 border-t border-[#525F76]/50 space-y-1.5"
-                    >
+                    <div className="pt-2 border-t border-[#525F76]/50 space-y-1.5">
                       <span className="text-[9.5px] font-mono-spec uppercase tracking-wider text-[#EAE5D9] block">
                         Delivery Frequency
                       </span>
@@ -511,9 +536,11 @@ export const ProductDetailContent: React.FC<ProductDetailContentProps> = ({
                   </h4>
                 </div>
                 <div className="text-right font-mono-spec tabular-nums">
-                  <span className="text-xs text-[#9CAF88] line-through block">
-                    ₹{routineTotalPrice.toLocaleString("en-IN")}
-                  </span>
+                  {routineDiscount > 0 && (
+                    <span className="text-xs text-[#9CAF88] line-through block">
+                      ₹{routineTotalPrice.toLocaleString("en-IN")}
+                    </span>
+                  )}
                   <span className="text-base font-bold text-[#F7F5F0]">
                     ₹{routineFinalPrice.toLocaleString("en-IN")}
                   </span>
@@ -544,7 +571,11 @@ export const ProductDetailContent: React.FC<ProductDetailContentProps> = ({
                 className="btn-liquid-olive w-full py-2.5 bg-[#3A4A2E] hover:bg-[#2B3821] text-[#F7F5F0] rounded-[3px] text-xs font-mono-spec uppercase tracking-wider font-semibold flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Sparkles className="w-3.5 h-3.5 text-[#9CAF88]" />
-                <span>Add Full 3-Step System (Save ₹{routineDiscount})</span>
+                <span>
+                  {routineDiscount > 0
+                    ? `Add Full 3-Step System (Save ₹${routineDiscount})`
+                    : "Add Full 3-Step System"}
+                </span>
               </button>
             </div>
           )}

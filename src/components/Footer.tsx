@@ -19,7 +19,7 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, onOpenTrustPolic
     setCurrentView(view);
     if (hash) {
       window.setTimeout(() => {
-        if (window.location.hash !== `#${hash}`) {
+        if (window.location.pathname === '/skin-analysis' && window.location.hash !== `#${hash}`) {
           window.history.replaceState(null, '', `/skin-analysis#${hash}`);
           window.dispatchEvent(new HashChangeEvent('hashchange'));
         }
@@ -34,27 +34,40 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, onOpenTrustPolic
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         <div className="grid grid-cols-1 md:grid-cols-5 gap-12 mb-16">
           <div className="md:col-span-2 space-y-4">
-            <a
-              id="footer-brand-logo"
-              href="/"
-              onClick={(e) => handleLinkClick(e, 'home')}
-              aria-label="AEGIS MEN"
-              className="cursor-pointer inline-flex items-center select-none whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9CAF88] rounded-[3px] transition-opacity duration-200 hover:opacity-85"
-            >
-              <BrandLogo
-                variant="light"
-                size={34}
-                strokeWidth={1.9}
-                showWordmark={true}
-              />
-            </a>
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5">
+              <a
+                id="footer-brand-logo"
+                href="/"
+                onClick={(e) => handleLinkClick(e, 'home')}
+                aria-label="AEGIS MEN — Home"
+                className="cursor-pointer inline-flex items-center select-none whitespace-nowrap shrink-0 self-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9CAF88] rounded-[3px] transition-opacity duration-200 hover:opacity-85"
+              >
+                <BrandLogo
+                  variant="light"
+                  size={34}
+                  strokeWidth={1.9}
+                  showWordmark={true}
+                />
+              </a>
+              <span
+                className="inline-flex items-center gap-2 sm:gap-3 shrink-0 whitespace-nowrap text-[15px]"
+                aria-label="Science × Simplicity"
+              >
+                <span aria-hidden="true" className="h-4.5 w-px bg-[#697890]/80" />
+                <span className="inline-flex items-center gap-1 text-[13px] font-serif-editorial italic font-normal text-[#CFC9BC] tracking-[0.04em] leading-[14px]">
+                  <span>Science</span>
+                  <span aria-hidden="true" className="not-italic font-mono-spec text-[#9CAF88] font-semibold">×</span>
+                  <span>Simplicity</span>
+                </span>
+              </span>
+            </div>
             <p className="text-xs font-sans text-[#EAE5D9] max-w-sm leading-relaxed font-normal">
-              Physiological precision dermatology engineered specifically for male dermal architecture. Formulated at epidermal pH 5.0–5.5 with zero synthetic fragrance.
+              Simple, science-backed skincare made for men&apos;s daily skin needs. Balanced at skin-friendly pH 5.0–5.5 with every ingredient listed and zero added fragrance.
             </p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] font-mono-spec text-[#9CAF88] font-semibold pt-1">
               <span className="inline-flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#9CAF88]" />
-                <span>100% INCI Disclosure</span>
+                <span>100% Ingredient Transparency</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Droplets className="w-3.5 h-3.5 text-[#9CAF88]" />
@@ -198,11 +211,9 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, onOpenTrustPolic
           </nav>
         </div>
 
-        <div className="pt-8 border-t border-[#525F76]/50 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-mono-spec text-[#EAE5D9] uppercase tracking-widest">
-          <p>
-            &copy; 2026 AEGIS MEN. ALL RIGHTS RESERVED.
-          </p>
-          <div className="flex gap-6">
+        <div className="pt-8 border-t border-[#525F76]/50 flex flex-col sm:flex-row justify-between items-center gap-4 text-[10px] font-mono-spec text-[#EAE5D9] uppercase tracking-widest">
+          <p>&copy; 2026 AEGIS MEN · SCIENCE × SIMPLICITY. ALL RIGHTS RESERVED.</p>
+          <div className="flex gap-6 shrink-0">
             <button
               type="button"
               onClick={() => (onOpenTrustPolicy ? onOpenTrustPolicy('privacy') : undefined)}

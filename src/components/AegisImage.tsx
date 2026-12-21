@@ -90,7 +90,7 @@ export const AegisImage: React.FC<AegisImageProps> = ({
     >
       {hasFatalError || !activeSrc ? (
         <span className="w-full h-full min-h-[140px] bg-[#181A19] text-[#F7F5F0] flex flex-col items-center justify-center p-4 text-center border border-[#3E453D]">
-          <AegisMonogram size={28} showWordmark={false} color="#A7B69F" accentColor="#D6D1C6" />
+          <AegisMonogram size={28} showWordmark={false} color="#A7B69F" accentColor="#D6D1C6" decorative={true} />
           <span className="mt-3 font-serif-editorial text-sm tracking-wide text-[#F7F5F0] leading-snug">
             {alt}
           </span>

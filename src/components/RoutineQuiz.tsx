@@ -105,7 +105,7 @@ export const RoutineQuiz: React.FC<RoutineQuizProps> = ({
           className="text-center space-y-3"
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#F7F5F0] border border-[#9E9788] rounded-[3px] text-[#3A4A2E] text-[10px] font-mono-spec tracking-[0.2em] uppercase font-semibold">
-            <AegisMonogram size={14} showWordmark={false} color="#3A4A2E" />
+            <AegisMonogram size={14} showWordmark={false} decorative={true} color="#3A4A2E" />
             <span>AEGIS DIAGNOSTIC MATRIX</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-serif-editorial font-normal text-[#121413]">
@@ -154,7 +154,7 @@ export const RoutineQuiz: React.FC<RoutineQuizProps> = ({
                   </div>
                   <div className="p-2.5 bg-[#EAE5D9] rounded-[3px] border border-[#9E9788] text-center font-mono-spec">
                     <span className="text-lg font-bold text-[#121413] block tabular-nums">{diagnosis.oilScore || 65}/100</span>
-                    <span className="text-[9px] text-[#2D332E] uppercase block">Sebum Load</span>
+                    <span className="text-[9px] text-[#2D332E] uppercase block">Oil Level</span>
                   </div>
                   <div className="p-2.5 bg-[#EAE5D9] rounded-[3px] border border-[#9E9788] text-center font-mono-spec">
                     <span className="text-lg font-bold text-[#121413] block tabular-nums">{diagnosis.sensitivityScore || 50}/100</span>
@@ -255,9 +255,10 @@ export const RoutineQuiz: React.FC<RoutineQuizProps> = ({
                     key={prod.id}
                     className="kinetic-card-trace p-4 bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] space-y-3 flex flex-col justify-between hover:border-[#3A4A2E] transition-colors"
                   >
-                    <div
+                    <button
+                      type="button"
                       onClick={() => onSelectProduct(prod.id)}
-                      className="cursor-pointer space-y-2"
+                      className="w-full text-left cursor-pointer space-y-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A4A2E] rounded-[3px]"
                     >
                       <div className="aspect-square bg-[#181A19] rounded-[3px] overflow-hidden flex items-center justify-center border border-[#9E9788]">
                         <ProductPackagingView product={prod} size="sm" className="h-full border-none shadow-none" />
@@ -270,7 +271,7 @@ export const RoutineQuiz: React.FC<RoutineQuizProps> = ({
                         {prod.whyItExists ? prod.whyItExists.slice(0, 95) + '...' : prod.shortDescription}
                       </p>
                       <span className="font-mono-spec font-semibold text-xs text-[#121413] block tabular-nums">₹{prod.price.toLocaleString('en-IN')}</span>
-                    </div>
+                    </button>
 
                     <button
                       type="button"

@@ -13,15 +13,15 @@ export const SERUMS: Product[] = [
     concerns: ['redness', 'barrier', 'dehydration'],
     skinTypes: ['Sensitive', 'Compromised', 'Razor-Damaged', 'Dry'],
     subcategory: 'Intensive Barrier Serum',
-    price: 849,
-    originalPrice: 999,
+    price: 749,
+    originalPrice: 899,
     rating: 5.0,
     reviewCount: 168,
     volume: '30 ml / 1.0 fl. oz.',
     phLevel: 'pH 5.4',
     badges: ['CRITICAL REPAIR', 'DERMA TESTED'],
     shortDescription: 'Emergency barrier reconstitution serum for stinging, over-exfoliated, or razor-ravaged skin.',
-    whyItExists: 'When the stratum corneum is damaged by harsh soaps, aggressive razor blades, or pollution, skin becomes red, sensitive, and stings upon touch. AEGIS REPAIR delivers physiological lipids and concentrated madecassoside to rapidly heal the barrier.',
+    whyItExists: 'When your outer skin barrier is worn down by harsh soaps, razor friction, or pollution, skin turns red, sensitive, and stings to the touch. AEGIS REPAIR delivers skin-matching moisture fats and concentrated madecassoside to quickly calm and rebuild it.',
     whatItDoes: 'Stops stinging sensations, accelerates tissue recovery, and rebuilds the lipid protective layer.',
     benefits: [
       'Rapidly stops post-shave burning and sensitivity',
@@ -33,7 +33,7 @@ export const SERUMS: Product[] = [
         name: 'Physiological Lipid Matrix (Ceramides/Cholesterol/Fatty Acids)',
         concentration: '3.0%',
         role: 'Barrier Membrane Reconstitution',
-        mechanism: 'Interlocks directly into broken lipid bilayers of the stratum corneum.'
+        mechanism: 'Fits straight into gaps in a dry, irritated outer skin barrier.'
       },
       {
         name: 'Madecassoside (Purified Centella)',
@@ -120,8 +120,8 @@ export const SERUMS: Product[] = [
     concerns: ['acne', 'oil', 'redness'],
     skinTypes: ['Oily', 'Combination', 'Acne-Prone'],
     subcategory: 'Clarifying Treatment Serum',
-    price: 749,
-    originalPrice: 899,
+    price: 649,
+    originalPrice: 799,
     rating: 4.9,
     reviewCount: 342,
     volume: '30 ml / 1.0 fl. oz.',
@@ -131,7 +131,7 @@ export const SERUMS: Product[] = [
     whyItExists: 'Men need effective blemish control without abrasive scrubbing. Salicylic acid clears sebum inside pore linings, while 10% niacinamide and zinc PCA balance shine and strengthen the pore structure.',
     whatItDoes: 'Penetrates deeply to clear blackheads, regulate excess oil production, and visibly minimize enlarged pores.',
     benefits: [
-      'Dissolves trapped follicular sebum to prevent active breakouts',
+      'Clears trapped oil inside pores to help prevent active breakouts',
       'High-dose 10% niacinamide visibly reduces T-zone shine',
       'Calms shaving-induced razor bumps and redness'
     ],
@@ -140,7 +140,7 @@ export const SERUMS: Product[] = [
         name: 'Niacinamide (Vitamin B3)',
         concentration: '10.0%',
         role: 'Pore & Sebum Modulator',
-        mechanism: 'Reduces sebocyte lipid synthesis and reinforces epidermal barrier proteins.'
+        mechanism: 'Helps balance oil production and strengthens your outer skin barrier.'
       },
       {
         name: 'Salicylic Acid (BHA)',
@@ -227,8 +227,8 @@ export const SERUMS: Product[] = [
     concerns: ['dark-spots', 'redness', 'texture', 'acne'],
     skinTypes: ['All Skin Types', 'Uneven Texture', 'Redness-Prone', 'Sensitive'],
     subcategory: 'Tone & Texture Clarifying Fluid',
-    price: 799,
-    originalPrice: 949,
+    price: 699,
+    originalPrice: 849,
     rating: 4.9,
     reviewCount: 168,
     volume: '30 ml / 1.0 fl. oz.',
@@ -247,7 +247,7 @@ export const SERUMS: Product[] = [
         name: 'Potassium Azeloyl Diglycinate (PAD)',
         concentration: '10.0%',
         role: 'Bio-Available Azelaic Active',
-        mechanism: 'Inhibits follicular bacterial proliferation, reduces localized redness, and normalizes keratinocyte turnover.'
+        mechanism: 'Helps curb acne bacteria, calms redness, and keeps surface skin renewal even.'
       },
       {
         name: 'Niacinamide (Vitamin B3)',

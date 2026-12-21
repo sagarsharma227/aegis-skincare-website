@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { NavView } from '../types';
-import { ArrowRight, Check, Copy, Mail } from 'lucide-react';
+import { ArrowRight, Check, Copy, ExternalLink, Mail } from 'lucide-react';
 import { AegisMonogram } from './AegisMonogram';
 import { motion, useReducedMotion } from 'motion/react';
 
@@ -29,7 +29,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ setCurrentView }) => {
   };
 
   return (
-    <div className="relative z-10 bg-transparent text-[#121413] min-h-screen py-12 lg:py-20 text-left">
+    <div className="relative z-10 bg-transparent text-[#121413] min-h-screen pt-12 lg:pt-20 pb-28 text-left">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Top Manifesto */}
         <motion.div
@@ -39,7 +39,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ setCurrentView }) => {
           className="space-y-6 max-w-3xl"
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#F7F5F0] border border-[#9E9788] rounded-[3px] text-[#3A4A2E] text-[10px] font-mono-spec tracking-[0.2em] uppercase font-semibold">
-            <AegisMonogram size={14} showWordmark={false} color="#3A4A2E" />
+            <AegisMonogram size={14} showWordmark={false} decorative={true} color="#3A4A2E" />
             <span>EST. 2024 · DELHI, INDIA</span>
           </div>
 
@@ -63,7 +63,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ setCurrentView }) => {
               For years, men were offered two extremes: harsh 3-in-1 body washes loaded with heavy fragrance and drying sulfates, or overwhelming 10-step routines that nobody has time to maintain.
             </p>
             <p>
-              We formulated AEGIS around the everyday realities of men's skin—higher oil output, regular shaving friction, and daily sun exposure—using well-researched actives balanced to skin-friendly pH 5.5.
+              We made AEGIS for the everyday realities of men's skin—extra oil, regular shaving, and daily sun exposure—using proven ingredients balanced to a gentle, skin-friendly pH 5.5.
             </p>
           </div>
         </motion.div>
@@ -133,42 +133,11 @@ export const AboutView: React.FC<AboutViewProps> = ({ setCurrentView }) => {
             </div>
             <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
               <h2 className="text-2xl sm:text-4xl font-serif-editorial text-[#121413]">
-                Sagar
+                Sagar Sharma
               </h2>
               <span className="text-xs sm:text-sm font-mono-spec text-[#2D332E]">
                 Origin: Delhi, India · Formulation Lab Lead
               </span>
-            </div>
-            <div className="pt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
-              <span className="text-[10px] font-mono-spec uppercase tracking-[0.18em] text-[#3A4A2E] font-bold inline-flex items-center gap-1.5">
-                <Mail className="w-3.5 h-3.5" />
-                <span>DIRECT CONTACT</span>
-              </span>
-              <a
-                href="mailto:sagarsharma227.india@gmail.com"
-                className="font-mono-spec text-xs text-[#0B0D0C] hover:text-[#3A4A2E] hover:underline underline-offset-4 decoration-[#3A4A2E] transition-colors"
-              >
-                sagarsharma227.india@gmail.com
-              </a>
-              <button
-                id="about-copy-email-btn"
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex items-center gap-1 px-2 py-1 rounded-[2px] border border-[#9E9788] bg-[#EAE5D9] hover:bg-[#E2DCD0] hover:border-[#3A4A2E] text-[10px] font-mono-spec uppercase font-semibold text-[#121413] transition-colors cursor-pointer"
-                aria-label="Copy Sagar email address"
-              >
-                {copiedEmail ? (
-                  <>
-                    <Check className="w-3 h-3 text-[#3A4A2E]" />
-                    <span className="text-[#3A4A2E]">Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3 h-3 text-[#2D332E]" />
-                    <span>Copy</span>
-                  </>
-                )}
-              </button>
             </div>
           </div>
 
@@ -184,7 +153,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ setCurrentView }) => {
                 Working from our Delhi studio, Sagar oversees every prototype batch, testing active stability, invisible matte sunscreen wear in high-heat weather, and tolerance on shave-sensitive skin.
               </p>
               <blockquote className="p-5 bg-[#EAE5D9] border border-[#9E9788] rounded-[4px] italic font-serif-editorial text-[#121413] text-base sm:text-lg my-4">
-                "Good formulation is an architecture of subtraction. Every active ingredient should have a clear job, buffered to skin-friendly pH 5.5."
+                "Good skincare is about keeping only what works. Every ingredient should have a clear job, balanced gently near your skin's natural pH 5.5."
               </blockquote>
             </div>
 
@@ -239,6 +208,69 @@ export const AboutView: React.FC<AboutViewProps> = ({ setCurrentView }) => {
           </div>
         </section>
 
+        {/* Minimalist Project Note & Feedback Block (No PDF Resume) */}
+        <section
+          id="project-note-feedback"
+          aria-label="Project Note and Feedback"
+          className="p-6 sm:p-8 bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] space-y-5 shadow-xs"
+        >
+          <div className="space-y-1.5 border-b border-[#9E9788] pb-4">
+            <span className="text-[10px] font-mono-spec text-[#3A4A2E] font-bold uppercase tracking-[0.2em] block">
+              PROJECT NOTE &amp; FEEDBACK
+            </span>
+            <h2 className="font-serif-editorial text-xl sm:text-2xl text-[#121413]">
+              Interactive Concept &amp; Portfolio Project
+            </h2>
+          </div>
+
+          <p className="text-sm text-[#2D332E] leading-relaxed max-w-3xl">
+            AEGIS MEN is an interactive concept and portfolio website designed and built by{' '}
+            <strong className="text-[#121413] font-semibold">Sagar Sharma</strong>. Explore the source code on GitHub or share product, design, or engineering feedback directly by email.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              id="about-github-link"
+              href="https://github.com/sagarsharma227/aegis-skincare-website"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-liquid-olive inline-flex items-center gap-2 px-4 py-2.5 bg-[#3A4A2E] hover:bg-[#2B3821] text-[#F7F5F0] rounded-[3px] text-xs font-mono-spec uppercase tracking-wider font-semibold transition-colors"
+            >
+              <span>View on GitHub</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+
+            <a
+              id="about-feedback-email-btn"
+              href="mailto:sagarsharma227.india@gmail.com?subject=AEGIS%20MEN%20Feedback"
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#EAE5D9] hover:bg-[#E2DCD0] border border-[#9E9788] hover:border-[#3A4A2E] text-[#121413] rounded-[3px] text-xs font-mono-spec font-semibold transition-colors"
+            >
+              <Mail className="w-3.5 h-3.5 text-[#3A4A2E]" />
+              <span>sagarsharma227.india@gmail.com</span>
+            </a>
+
+            <button
+              id="about-project-copy-email-btn"
+              type="button"
+              onClick={handleCopyEmail}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-[#F7F5F0] hover:bg-[#EAE5D9] border border-[#9E9788] hover:border-[#3A4A2E] text-[#121413] rounded-[3px] text-[11px] font-mono-spec uppercase font-semibold transition-colors cursor-pointer"
+              aria-label="Copy feedback email address"
+            >
+              {copiedEmail ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-[#3A4A2E]" />
+                  <span className="text-[#3A4A2E]">Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-3.5 h-3.5 text-[#2D332E]" />
+                  <span>Copy Email</span>
+                </>
+              )}
+            </button>
+          </div>
+        </section>
+
         {/* Bottom CTA */}
         <div className="p-8 sm:p-10 bg-[#181A19] text-[#F7F5F0] border border-[#3E453D] rounded-[4px] flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xs">
           <div className="space-y-1.5 text-left">
@@ -249,7 +281,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ setCurrentView }) => {
               Engineered for Men's Skin
             </h2>
             <p className="text-xs text-[#D6D1C6]">
-              100% transparent ingredient percentages, skin-friendly pH 5.5, and zero synthetic fragrance.
+              Clear ingredient percentages, skin-friendly pH 5.5, and zero added fragrance.
             </p>
           </div>
           <button

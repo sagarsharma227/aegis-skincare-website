@@ -24,15 +24,15 @@ export const ClinicalComparison: React.FC = () => {
       >
         <div className="max-w-3xl mx-auto text-center space-y-4">
           <div className="inline-flex items-center gap-2 text-[#3A4A2E] text-[10.5px] font-mono-spec tracking-[0.25em] uppercase font-semibold">
-            <AegisMonogram size={14} showWordmark={false} color="#3A4A2E" />
-            <span>FORMULATION CONTRAST</span>
+            <AegisMonogram size={14} showWordmark={false} decorative={true} color="#3A4A2E" />
+            <span>WHY IT MATTERS</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-serif-editorial font-normal leading-tight text-[#121413]">
-            Why Conventional Grooming <br />
-            <span className="italic text-[#3A4A2E]">Strips The Barrier.</span>
+            Why Ordinary Face Washes <br />
+            <span className="italic text-[#3A4A2E]">Dry Out Your Skin.</span>
           </h2>
           <p className="text-xs sm:text-sm text-[#2D332E] max-w-xl mx-auto leading-relaxed">
-            Comparing typical high-alkaline body/face washes with our buffered, lipid-respecting formulations.
+            How typical harsh washes compare with our gentle, skin-balanced formulas.
           </p>
         </div>
 
@@ -59,24 +59,24 @@ export const ClinicalComparison: React.FC = () => {
               <div className="flex items-start gap-3">
                 <X className="w-4 h-4 text-[#9E382B] shrink-0 mt-0.5" />
                 <div>
-                  <strong className="text-[#121413] block">Alkaline Soap Bases (pH 8.0 - 10.0)</strong>
-                  <p className="text-[11px] text-[#2D332E]">Disrupts the acid mantle, triggering rebound sebum production.</p>
+                  <strong className="text-[#121413] block">Harsh Soap Bases (pH 8.0 – 10.0)</strong>
+                  <p className="text-[11px] text-[#2D332E]">Strips your natural protective layer, making skin produce even more oil later.</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
                 <X className="w-4 h-4 text-[#9E382B] shrink-0 mt-0.5" />
                 <div>
-                  <strong className="text-[#121413] block">Heavy Synthetic Perfumes &amp; Menthol</strong>
-                  <p className="text-[11px] text-[#2D332E]">Creates a temporary cooling sensation that leads to micro-irritation and redness.</p>
+                  <strong className="text-[#121413] block">Heavy Artificial Perfumes &amp; Menthol</strong>
+                  <p className="text-[11px] text-[#2D332E]">Gives a brief cooling tingle that can cause stinging and redness.</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
                 <X className="w-4 h-4 text-[#9E382B] shrink-0 mt-0.5" />
                 <div>
-                  <strong className="text-[#121413] block">Denatured Alcohol Astringents</strong>
-                  <p className="text-[11px] text-[#2D332E]">Extracts crucial intercellular lipids, leaving freshly-shaved skin raw and tight.</p>
+                  <strong className="text-[#121413] block">Drying Alcohol Toners &amp; Aftershaves</strong>
+                  <p className="text-[11px] text-[#2D332E]">Strips out natural moisture, leaving freshly shaved skin raw and tight.</p>
                 </div>
               </div>
 
@@ -84,7 +84,7 @@ export const ClinicalComparison: React.FC = () => {
                 <X className="w-4 h-4 text-[#9E382B] shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-[#121413] block">Heavy Chalky Sunscreens</strong>
-                  <p className="text-[11px] text-[#2D332E]">Leaves a greasy residue that clings visibly to facial stubble and beards.</p>
+                  <p className="text-[11px] text-[#2D332E]">Leaves a greasy white film that catches visibly in stubble and beards.</p>
                 </div>
               </div>
             </div>
@@ -100,10 +100,10 @@ export const ClinicalComparison: React.FC = () => {
           >
             <div className="space-y-1 pb-4 border-b border-[#3E453D]">
               <span className="text-[10px] font-mono-spec text-[#9CAF88] font-bold uppercase tracking-widest">
-                THE AEGIS ARCHITECTURE
+                THE AEGIS APPROACH
               </span>
               <h3 className="font-serif-editorial text-2xl text-[#F7F5F0]">
-                Biomimetic &amp; Gentle
+                Skin-Friendly &amp; Gentle
               </h3>
             </div>
 
@@ -111,8 +111,8 @@ export const ClinicalComparison: React.FC = () => {
               <div className="flex items-start gap-3">
                 <Check className="w-4 h-4 text-[#9CAF88] shrink-0 mt-0.5" />
                 <div>
-                  <strong className="text-[#F7F5F0] block">Physiological pH 5.5 Buffering</strong>
-                  <p className="text-[11px] text-[#EAE5D9]">Maintains natural microbiome defenses while lifting away daily grime.</p>
+                  <strong className="text-[#F7F5F0] block">Skin-Balanced pH 5.5</strong>
+                  <p className="text-[11px] text-[#EAE5D9]">Clears daily dirt and sweat while keeping your skin's natural balance intact.</p>
                 </div>
               </div>
 
@@ -120,23 +120,23 @@ export const ClinicalComparison: React.FC = () => {
                 <Check className="w-4 h-4 text-[#9CAF88] shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-[#F7F5F0] block">100% Fragrance-Free &amp; Calming</strong>
-                  <p className="text-[11px] text-[#EAE5D9]">Fortified with Centella Asiatica and Phytosphingosine to soothe razor burn.</p>
+                  <p className="text-[11px] text-[#EAE5D9]">Made with Centella Asiatica to soothe redness and calm razor burn.</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
                 <Check className="w-4 h-4 text-[#9CAF88] shrink-0 mt-0.5" />
                 <div>
-                  <strong className="text-[#F7F5F0] block">3:1:1 Essential Lipid Emulsion</strong>
-                  <p className="text-[11px] text-[#EAE5D9]">Replenishes natural ceramides, cholesterol, and fatty acids to seal moisture.</p>
+                  <strong className="text-[#F7F5F0] block">3:1:1 Ceramide Moisture Blend</strong>
+                  <p className="text-[11px] text-[#EAE5D9]">Restores ceramides, cholesterol, and fatty acids to lock in comfortable moisture.</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
                 <Check className="w-4 h-4 text-[#9CAF88] shrink-0 mt-0.5" />
                 <div>
-                  <strong className="text-[#F7F5F0] block">100% Clear Photoprotection</strong>
-                  <p className="text-[11px] text-[#EAE5D9]">Water-gel SPF 50 that melts invisibly into skin and facial hair within seconds.</p>
+                  <strong className="text-[#F7F5F0] block">Clear, No-Cast Sun Protection</strong>
+                  <p className="text-[11px] text-[#EAE5D9]">Lightweight gel SPF 50 that disappears into skin and facial hair in seconds.</p>
                 </div>
               </div>
             </div>

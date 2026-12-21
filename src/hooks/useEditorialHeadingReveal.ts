@@ -64,9 +64,7 @@ export function useEditorialHeadingReveal(routeKey: string) {
 
       if (inInitialViewport) {
         el.classList.add('aegis-heading-reveal-pending');
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => revealHeading(el));
-        });
+        requestAnimationFrame(() => revealHeading(el));
       } else {
         el.classList.add('aegis-heading-reveal-pending');
         observer.observe(el);
@@ -99,7 +97,7 @@ export function useEditorialHeadingReveal(routeKey: string) {
           observer.unobserve(el);
         }
       });
-    }, 950);
+    }, 500);
 
     return () => {
       window.clearTimeout(safetyTimer);

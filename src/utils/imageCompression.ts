@@ -5,8 +5,8 @@
 
 export async function compressImageFile(
   file: File,
-  maxDimension = 640,
-  quality = 0.78
+  maxDimension = 1024,
+  quality = 0.85
 ): Promise<string> {
   if (!file.type.startsWith('image/')) {
     throw new Error('Please choose a valid image file (JPG, PNG, or WebP).');

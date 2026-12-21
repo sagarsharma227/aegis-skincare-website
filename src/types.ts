@@ -8,7 +8,8 @@ export type NavView =
   | 'routines'
   | 'ingredients'
   | 'journal'
-  | 'about';
+  | 'about'
+  | 'not-found';
 
 export type ProductCategory =
   | 'all'
@@ -24,6 +25,7 @@ export type ProductCategory =
 
 export type SkinConcern =
   | 'all'
+  | 'maintenance'
   | 'acne'
   | 'oil'
   | 'redness'
@@ -225,7 +227,11 @@ export type SkinTypeOption =
   | 'sensitive';
 
 export type SkinConcernOption =
+  | 'maintenance'
+  | 'acne'
   | 'midday-shine'
+  | 'dullness'
+  | 'dryness'
   | 'post-gym-breakouts'
   | 'razor-burn'
   | 'puffy-eyes'
@@ -257,15 +263,27 @@ export interface RoutineStepPrescription {
   reason: string;
 }
 
+export interface SnapshotFactor {
+  label: string;
+  impact: 'positive' | 'watch';
+  note: string;
+}
+
 export interface SkinAnalystReport {
   headline: string;
   skinStateSummary: string;
   keyTriggers: string[];
   timelineExpectation: string;
+  snapshotScore?: number;
+  snapshotFactors?: SnapshotFactor[];
+  ingredientSafetyChecks?: string[];
+  twoWeekExpectation?: string;
+  longTermExpectation?: string;
+  photoObservation?: string;
   scores: SkinDimensionScores;
   amProtocol: RoutineStepPrescription[];
   pmProtocol: RoutineStepPrescription[];
-  postGymProtocol: RoutineStepPrescription[];
+  postGymProtocol?: RoutineStepPrescription[];
   timingTips: string[];
   matchedJournalIds: string[];
   generatedAt: string;

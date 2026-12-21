@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   X,
   ShieldCheck,
@@ -8,12 +8,10 @@ import {
   Mail,
   Send,
   CheckCircle2,
-  AlertCircle,
-  Lock,
-  Building2
+  Lock
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
 import { AegisMonogram } from './AegisMonogram';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 
 export type TrustPolicyTab = 'privacy' | 'terms' | 'shipping' | 'returns' | 'contact';
 
@@ -39,21 +37,15 @@ export const TrustPolicyModal: React.FC<TrustPolicyModalProps> = ({
   const [contactMessage, setContactMessage] = useState('');
   const [contactStatus, setContactStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     if (isOpen) {
       setActiveTab(initialTab);
     }
   }, [isOpen, initialTab]);
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isOpen) {
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  useDialogFocus(isOpen, dialogRef, onClose);
 
   if (!isOpen) return null;
 
@@ -84,14 +76,15 @@ export const TrustPolicyModal: React.FC<TrustPolicyModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-4xl max-h-[90vh] bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] shadow-2xl flex flex-col overflow-hidden text-left"
+        ref={dialogRef}
+        className="relative w-full max-w-4xl max-h-[90vh] bg-[#F7F5F0] border border-[#8F8879] rounded-[4px] shadow-2xl flex flex-col overflow-hidden text-left"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="p-4 sm:p-6 border-b border-[#9E9788] flex items-center justify-between bg-[#EAE5D9]">
+        <div className="p-4 sm:p-6 border-b border-[#8F8879] flex items-center justify-between bg-[#EAE5D9]">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-[3px] bg-[#3A4A2E] text-[#F7F5F0] flex items-center justify-center">
-              <AegisMonogram size={18} showWordmark={false} color="#F7F5F0" />
+            <div className="w-8 h-8 rounded-[3px] bg-[#314026] text-[#F7F5F0] flex items-center justify-center">
+              <AegisMonogram size={18} showWordmark={false} color="#F7F5F0" decorative={true} />
             </div>
             <div>
               <h2 id="trust-policy-title" className="font-serif-editorial text-lg sm:text-xl text-[#0B0D0C]">
@@ -137,6 +130,9 @@ export const TrustPolicyModal: React.FC<TrustPolicyModalProps> = ({
 
         {/* Content Body */}
         <div className="p-6 sm:p-8 overflow-y-auto space-y-6 text-[#121413] text-sm leading-relaxed">
+          <p className="text-[11px] font-mono-spec text-[#2D332E] bg-[#EAE5D9] border border-[#9E9788] rounded-[3px] px-3.5 py-2">
+            Note: Illustrative demonstration policy copy for this interactive concept showcase. No live commercial orders, legal claims, or support queues apply.
+          </p>
           {activeTab === 'privacy' && (
             <div className="space-y-5">
               <div className="space-y-2 border-b border-[#9E9788] pb-4">
@@ -221,8 +217,8 @@ export const TrustPolicyModal: React.FC<TrustPolicyModalProps> = ({
                   <h4 className="font-serif-editorial text-base text-[#0B0D0C] font-semibold">
                     1. Cosmetic Skincare Qualification (No Medical Diagnosis)
                   </h4>
-                  <p className="text-[#2D332E] pt-1">
-                    All AEGIS MEN products, routines, and educational diagnostic suggestions are formulated cosmetic topical skincare intended for routine hygiene, hydration, barrier comfort, and broad-spectrum photoprotection. They do not constitute medical advice or diagnose, treat, or cure any dermatological pathology. For clinical skin disorders, please consult a licensed medical dermatologist.
+                  <p className="text-[#222723] pt-1">
+                    All AEGIS MEN products, routines, and educational guide suggestions are cosmetic skincare designed for daily cleansing, hydration, skin barrier comfort, and broad-spectrum sun protection. They do not constitute medical advice or diagnose, treat, or cure any skin condition. For medical skin concerns, please consult a licensed dermatologist.
                   </p>
                 </div>
 
@@ -265,9 +261,8 @@ export const TrustPolicyModal: React.FC<TrustPolicyModalProps> = ({
                 <p className="font-bold text-[#3A4A2E]">
                   FULFILLMENT &amp; LOGISTICS HUB:
                 </p>
-                <p>• Primary Dispatch Hub: <span className="text-[#121413] font-semibold">Unit 18, Sector 18 Logistics Park, Gurugram, Haryana - 122015</span></p>
-                <p>• Courier Partners: <span className="text-[#121413] font-semibold">Blue Dart Express, Delhivery Air, and DTDC Priority</span></p>
-                <p>• Express Transit Window: <span className="text-[#121413] font-semibold">2–4 Business Days across metro &amp; Tier-1/2 PIN codes</span></p>
+                <p>• Primary Dispatch Hub: <span className="text-[#121413] font-semibold">[Illustrative Concept Hub — No Live Fulfillment]</span></p>
+                <p>• Express Transit Window: <span className="text-[#121413] font-semibold">2–4 Business Days (illustrative sample schedule)</span></p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -387,10 +382,14 @@ export const TrustPolicyModal: React.FC<TrustPolicyModalProps> = ({
                       </a>
                     </p>
                     <p className="text-[#2D332E]">
-                      <strong>Support Desk Hours:</strong> Mon–Sat, 9:30 AM – 6:30 PM IST (Response within 24 business hours)
+                      <strong>Placeholder Phone (Non-Routable):</strong>{' '}
+                      <span className="font-mono-spec text-[#121413]">+91 11 0000 0000</span>
                     </p>
                     <p className="text-[#2D332E]">
-                      <strong>Registered Corporate &amp; Logistics Address:</strong> [Pending Owner Verification — In Pilot Operation]
+                      <strong>Support Desk Hours:</strong> Mon–Sat, 9:30 AM – 6:30 PM IST (illustrative copy)
+                    </p>
+                    <p className="text-[#2D332E]">
+                      <strong>Registered Corporate &amp; Logistics Address:</strong> [Illustrative Placeholder — Concept Project]
                     </p>
                   </div>
 

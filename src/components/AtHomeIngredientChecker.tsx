@@ -41,7 +41,7 @@ export const COMMON_CABINET_INGREDIENTS: CabinetIngredient[] = [
     riskLevel: 'caution',
     conflictWith: ['bha', 'benzoyl_peroxide', 'glycolic_aha', 'alcohol_aftershave', 'physical_scrub'],
     synergyWith: ['ceramides', 'hyaluronic', 'niacinamide'],
-    verdict: 'Potent and effective, but increases transepidermal water loss and UV photosensitivity in early weeks.',
+    verdict: 'Effective for smoother texture, but can make skin dry and extra sensitive to sunlight in early weeks.',
     amPmTiming: 'PM',
     aegisPairingTip: 'Use strictly at night on dry skin. Buffer with 3:1:1 Ceramides (AEGIS REPAIR). Always pair with AEGIS SHIELD MATTE SPF 50 every morning.'
   },
@@ -61,7 +61,7 @@ export const COMMON_CABINET_INGREDIENTS: CabinetIngredient[] = [
     id: 'bha',
     name: 'Salicylic Acid (BHA 1%–2%)',
     category: 'actives',
-    role: 'Lipophilic pore exfoliation & sebum clearance',
+    role: 'Oil-soluble pore clearing & blackhead control',
     riskLevel: 'safe',
     conflictWith: ['benzoyl_peroxide', 'retinol', 'tretinoin', 'physical_scrub'],
     synergyWith: ['niacinamide', 'zinc_pca', 'ceramides', 'hyaluronic'],
@@ -89,7 +89,7 @@ export const COMMON_CABINET_INGREDIENTS: CabinetIngredient[] = [
     riskLevel: 'caution',
     conflictWith: ['retinol', 'tretinoin', 'bha', 'alcohol_aftershave', 'physical_scrub'],
     synergyWith: ['hyaluronic', 'ceramides'],
-    verdict: 'Water-soluble acid. Exfoliates surface skin but can trigger razor sting and TEWL spikes if used post-shave.',
+    verdict: 'Water-soluble acid. Smooths surface texture, but can sting and dry out freshly shaved skin.',
     amPmTiming: 'PM',
     aegisPairingTip: 'Limit to 1–2 evenings per week. Never apply on days you use a blade razor. Finish with AEGIS RECOVER balm.'
   },
@@ -133,7 +133,7 @@ export const COMMON_CABINET_INGREDIENTS: CabinetIngredient[] = [
     id: 'ceramides',
     name: 'Ceramides & Fatty Acids (3:1:1 Matrix)',
     category: 'hydrators',
-    role: 'Stratum corneum lipid bilayer restoration',
+    role: 'Skin barrier moisture lock & repair',
     riskLevel: 'safe',
     conflictWith: [],
     synergyWith: ['retinol', 'bha', 'hyaluronic', 'niacinamide'],
@@ -149,7 +149,7 @@ export const COMMON_CABINET_INGREDIENTS: CabinetIngredient[] = [
     riskLevel: 'danger',
     conflictWith: ['bha', 'retinol', 'tretinoin', 'benzoyl_peroxide', 'glycolic_aha'],
     synergyWith: [],
-    verdict: '⚠️ HARMFUL TO BARRIER: Denatured alcohol coagulates cellular proteins, evaporates moisture, and triggers neurogenic stinging.',
+    verdict: '⚠️ HARSH ON SKIN: Drying alcohol strips natural moisture and makes freshly shaved skin sting and turn red.',
     amPmTiming: 'AVOID',
     aegisPairingTip: 'Immediately swap out for an alcohol-free emulsion. Replace with AEGIS AFTER (1% Bisabolol + 3% Panthenol + Centella) to calm razor burn without stinging.'
   },
@@ -173,7 +173,7 @@ export const COMMON_CABINET_INGREDIENTS: CabinetIngredient[] = [
     riskLevel: 'danger',
     conflictWith: ['bha'],
     synergyWith: [],
-    verdict: '⚠️ HIGHLY COMEDOGENIC: Pore-clogging rating of 4/5. Traps sebum and oxidized lipids in male follicular openings.',
+    verdict: '⚠️ CLOGS PORES: Very heavy on facial skin (4/5 pore-clogging rating) and can trap oil inside pores.',
     amPmTiming: 'AVOID',
     aegisPairingTip: 'Avoid on facial skin prone to shine or blackheads. Replace with weightless squalane or oil-free AEGIS HYDRA gel.'
   }
@@ -235,7 +235,7 @@ export const AtHomeIngredientChecker: React.FC<AtHomeIngredientCheckerProps> = (
         synergyWith: ['ceramides', 'hyaluronic'],
         verdict: 'Custom home ingredient: test on inner forearm for 24 hours. Pair with gentle cleanser and daily SPF 50.',
         amPmTiming: 'EITHER',
-        aegisPairingTip: 'Ensure this formula is free of denatured alcohol and drying sulfates before layering with active serums.'
+        aegisPairingTip: 'Check that this product has no harsh drying alcohol before pairing it with active serums.'
       };
       setCustomIngredients((prev) => [...prev, newCustom]);
       setSelectedIds((prev) => [...prev, customId]);
@@ -264,7 +264,7 @@ export const AtHomeIngredientChecker: React.FC<AtHomeIngredientCheckerProps> = (
             conflicts.push({
               itemA: item.name,
               itemB: other.name,
-              reason: `Direct combination causes excessive barrier stripping, transepidermal water loss, or pH deactivation.`
+              reason: `Layering these together can strip moisture, cause redness, or make the ingredients less effective.`
             });
             score -= 15;
           }
@@ -308,7 +308,7 @@ export const AtHomeIngredientChecker: React.FC<AtHomeIngredientCheckerProps> = (
           At-Home Product &amp; Ingredient Compatibility Checker
         </h2>
         <p className="text-xs sm:text-sm text-[#2D332E] max-w-2xl leading-relaxed">
-          Select or enter the active serums, creams, and aftershaves currently in your bathroom cabinet. Our derma engine cross-references them against male barrier physiology to flag harmful clashes, confirm synergies, and calculate your optimal AM/PM routine schedule.
+          Pick or add the serums, creams, and aftershaves already on your shelf. We check them for harsh clashes, show what pairs safely, and tell you whether to use each one in the morning or at night.
         </p>
       </div>
 
@@ -407,10 +407,10 @@ export const AtHomeIngredientChecker: React.FC<AtHomeIngredientCheckerProps> = (
                 </h3>
                 <p className="text-xs text-[#2D332E]">
                   {analysis.score >= 80
-                    ? 'Your current products follow healthy physiological rules with minimal risk of micro-tears or pH clashes.'
+                    ? 'Your current shelf follows gentle, skin-friendly rules with low risk of stinging or clashes.'
                     : analysis.score >= 55
-                    ? 'Certain ingredients clash when layered in the same session. Adjust your AM/PM timing to prevent redness.'
-                    : 'Your routine contains abrasive products or conflicting active acids that compromise your lipid barrier and cause TEWL spikes.'}
+                    ? 'Some ingredients clash if used at the same time. Splitting them between morning and night helps prevent redness.'
+                    : 'Your routine mixes harsh products or strong acids that can dry out and irritate your skin.'}
                 </p>
               </div>
 
@@ -531,7 +531,7 @@ export const AtHomeIngredientChecker: React.FC<AtHomeIngredientCheckerProps> = (
                   Calibrate your entire AM &amp; PM routine around your skin type
                 </p>
                 <p className="text-xs text-[#E4EAE3]">
-                  Take the 4-step diagnostic to see how your selected at-home products fit into a streamlined 3-minute system.
+                  Take the 6-step Skin Analysis to see how your current products fit into a simple 3-minute routine.
                 </p>
               </div>
               {onGoToDiagnostic && (
@@ -540,7 +540,7 @@ export const AtHomeIngredientChecker: React.FC<AtHomeIngredientCheckerProps> = (
                   onClick={onGoToDiagnostic}
                   className="btn-liquid-olive px-4 py-2.5 bg-[#3A4A2E] hover:bg-[#526442] text-[#F7F5F0] rounded-[3px] text-xs font-mono-spec uppercase font-bold tracking-wider inline-flex items-center gap-2 shrink-0 cursor-pointer"
                 >
-                  <span>Start 4-Step Diagnostic</span>
+                  <span>Start 6-Step Skin Analysis</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               )}

@@ -36,14 +36,14 @@ const STAGE_CONFIGS: Record<'purify' | 'clear' | 'shield', StepStageConfig> = {
     productId: 'aegis-purify',
     stepIndex: 0,
     stepCode: 'STEP 01 · PURIFY',
-    headline: 'Dissolve Sebum Without Stripping The Acid Mantle.',
-    tagline: 'Salicylic + pH-Balanced Gel Architecture',
+    headline: 'Clear Excess Oil Without Drying Your Skin.',
+    tagline: 'Salicylic Acid + pH-Balanced Gel Wash',
     clinicalSummary:
-      'High-alkaline face washes spike barrier pH and trigger rebound oiliness. AEGIS PURIFY operates at pH 5.0 with 1.5% BHA and 1.0% Zinc PCA to decongest pores cleanly before active treatment.',
+      'Harsh washes leave skin feeling tight and can trigger even more oil later. AEGIS PURIFY sits at a skin-friendly pH 5.0 with 1.5% BHA and 1.0% Zinc PCA to clear out clogged pores before your serum.',
     callouts: [
-      { label: '1.5% SALICYLIC ACID', spec: 'Penetrates oil-filled pores' },
-      { label: '1.0% ZINC PCA', spec: 'Balances surface sebum flux' },
-      { label: 'pH 5.0 BUFFERED', spec: 'Preserves lipid barrier integrity' }
+      { label: '1.5% SALICYLIC ACID', spec: 'Unclogs oil-filled pores' },
+      { label: '1.0% ZINC PCA', spec: 'Helps keep excess oil in check' },
+      { label: 'pH 5.0 BALANCED', spec: 'Cleans without leaving skin tight' }
     ],
     align: 'left'
   },
@@ -52,13 +52,13 @@ const STAGE_CONFIGS: Record<'purify' | 'clear' | 'shield', StepStageConfig> = {
     productId: 'aegis-clear',
     stepIndex: 1,
     stepCode: 'STEP 02 · CLEAR',
-    headline: 'Target Congestion, Enlarged Pores & Midday Shine.',
-    tagline: '10% Niacinamide + 2% BHA + Zinc Co-Factor',
+    headline: 'Target Breakouts, Large Pores & Midday Shine.',
+    tagline: '10% Niacinamide + 2% BHA + Zinc PCA',
     clinicalSummary:
-      'Engineered as a weightless water-gel serum that dries completely matte in 20 seconds—regulating sebocyte output across the T-zone while calming razor bumps without dryness.',
+      'A lightweight water-gel serum that absorbs matte in 20 seconds—helping calm oily T-zones, reduce visible pores, and soothe post-shave bumps without dryness.',
     callouts: [
-      { label: '10.0% NIACINAMIDE', spec: 'Refines pore architecture' },
-      { label: '2.0% LIPOPHILIC BHA', spec: 'Clears blackheads & plugs' },
+      { label: '10.0% NIACINAMIDE', spec: 'Makes pores look smaller and calmer' },
+      { label: '2.0% SALICYLIC ACID (BHA)', spec: 'Clears blackheads and trapped oil' },
       { label: 'CENTELLA + HA', spec: 'Soothes post-shave redness' }
     ],
     align: 'right'
@@ -69,13 +69,13 @@ const STAGE_CONFIGS: Record<'purify' | 'clear' | 'shield', StepStageConfig> = {
     stepIndex: 2,
     stepCode: 'STEP 03 · SHIELD MATTE',
     headline: 'Lock In Results With Invisible Matte UV Defense.',
-    tagline: 'Broad-Spectrum SPF 50 PA++++ · Oil-Control Polymer Matrix · Zero White Cast',
+    tagline: 'Broad-Spectrum SPF 50 PA++++ · Oil-Control Finish · Zero White Cast',
     clinicalSummary:
-      'Every acne-clearing and pore-refining protocol relies on daily UV defense to prevent post-blemish dark marks. AEGIS SHIELD MATTE SPF 50 combines transparent broad-spectrum filters with an Oil-Control Polymer Matrix for an Invisible Matte Finish and Zero White Cast.',
+      'Daily sun protection is essential to stop old pimple marks from getting darker. AEGIS SHIELD MATTE SPF 50 blends completely clear with an Oil-Control Polymer Matrix for an invisible matte finish and zero white cast.',
     callouts: [
-      { label: 'BROAD-SPECTRUM SPF 50 PA++++', spec: 'Zero white cast across beards & stubble' },
-      { label: 'OIL-CONTROL POLYMER MATRIX', spec: 'Invisible Matte Finish for 8+ hours' },
-      { label: '1.0% ZINC PCA + ECTOIN', spec: 'Balances sebum & defends against heat shock' }
+      { label: 'BROAD-SPECTRUM SPF 50 PA++++', spec: 'Zero white cast in beards & stubble' },
+      { label: 'OIL-CONTROL POLYMER MATRIX', spec: 'Invisible matte finish for 8+ hours' },
+      { label: '1.0% ZINC PCA + ECTOIN', spec: 'Controls shine & protects from heat stress' }
     ],
     align: 'left'
   }

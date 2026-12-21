@@ -2,135 +2,27 @@ import { Product } from '../../types';
 
 export const BUNDLES: Product[] = [
   {
-    id: 'aegis-starter-bundle',
-    slug: 'starter-routine-system',
-    stepNumber: 'BUNDLE / 01',
-    stepCategory: 'ROUTINE',
-    name: 'THE STARTER SYSTEM',
-    subtitle: 'Essential 3-Step Daily Protocol',
-    formulaSpec: 'WASH (150ml) + HYDRA (50ml) + SHIELD MATTE SPF 50 (50ml)',
-    category: 'bundles',
-    concerns: ['oil', 'dehydration', 'aging', 'sun'],
-    skinTypes: ['All Skin Types', 'Normal', 'Combination'],
-    subcategory: 'Complete Routine Bundle',
-    price: 1699,
-    originalPrice: 1997,
-    rating: 5.0,
-    reviewCount: 528,
-    volume: 'Complete 3-Piece Kit (60-Day Supply)',
-    phLevel: 'Physiological pH Matched',
-    status: 'best-seller',
-    badges: ['SAVE ₹298', 'MOST POPULAR', 'STARTER CHOICE'],
-    shortDescription: 'The foundational everyday triad: Cleanse, Repair, and Defend in less than 2 minutes each morning and night.',
-    whyItExists: 'Healthy skin doesn’t require a shelf full of confusing products. This 3-step system delivers everything men need for clear, resilient, and protected skin.',
-    whatItDoes: 'Gently cleanses away daily grime, restores skin barrier lipids post-shave, and provides invisible matte broad-spectrum SPF 50 PA++++ defense.',
-    benefits: [
-      'Covers your complete morning (90 sec) and evening (60 sec) routine',
-      'Saves ₹298 compared to purchasing items individually',
-      'Includes full-size WASH (150ml), HYDRA (50ml), and SHIELD MATTE SPF 50 (50ml)'
-    ],
-    keyActives: [
-      {
-        name: 'Step 1: AEGIS WASH',
-        concentration: '150 ml',
-        role: 'Gentle Cleanse',
-        mechanism: 'Apple amino acids preserve barrier pH 5.5.'
-      },
-      {
-        name: 'Step 2: AEGIS HYDRA',
-        concentration: '50 ml',
-        role: 'Lipid & Hydration Repair',
-        mechanism: 'Hyaluronic acid and niacinamide soothe and moisturize.'
-      },
-      {
-        name: 'Step 3: AEGIS SHIELD MATTE SPF 50',
-        concentration: '50 ml',
-        role: 'Daily Defend',
-        mechanism: 'Broad-Spectrum SPF 50 PA++++ Invisible Matte Finish with Zero White Cast.'
-      }
-    ],
-    beforeYouBuy: {
-      finish: 'Comfortable Invisible Matte Finish',
-      fragrance: '100% Fragrance-free',
-      skinType: 'All skin types, beginners, everyday users',
-      routine: 'Full AM & PM Protocol',
-      size: '150ml + 50ml + 50ml',
-      expectedUse: 'Approximately 60–75 days'
-    },
-    howToUseTimeline: [
-      {
-        stepNumber: '01',
-        action: 'AM / PM CLEANSE',
-        amountOrTime: '30 sec',
-        instruction: 'Lather AEGIS WASH with water and cleanse thoroughly.'
-      },
-      {
-        stepNumber: '02',
-        action: 'REPAIR',
-        amountOrTime: '1 pump',
-        instruction: 'Apply AEGIS HYDRA to face and neck.'
-      },
-      {
-        stepNumber: '03',
-        action: 'AM DEFEND',
-        amountOrTime: '2 fingers',
-        instruction: 'Apply AEGIS SHIELD MATTE SPF 50 as the morning top layer.'
-      }
-    ],
-    compatibility: {
-      worksWellWith: ['Universal compatibility'],
-      useCarefullyWith: ['None'],
-      explanation: 'Scientifically designed as a unified, synergistic daily system.'
-    },
-    comparison: {
-      bestFor: 'Everyday skin health, post-shave comfort, and daily UV defense',
-      keyActive: 'Amino Acids + Hyaluronic + SPF 50 PA++++',
-      amUse: true,
-      pmUse: true,
-      targetSkin: 'All skin types'
-    },
-    protocolAM: 'WASH (30s) → HYDRA (1 pump) → SHIELD MATTE SPF 50 (2 fingers).',
-    protocolPM: 'WASH (30s) → HYDRA (2 pumps across face & neck).',
-    whoItsFor: 'Men who want an effortless, high-performance skincare routine with zero confusion.',
-    fullIngredients: 'Refer to individual product listings for complete INCI disclosures.',
-    faqList: [
-      {
-        question: 'How long does this kit last?',
-        answer: 'Approximately 60 to 75 days of twice-daily recommended usage.'
-      }
-    ],
-    image: '/aegis-starter-bundle.jpg',
-    galleryImages: [
-      '/aegis-starter-bundle.jpg',
-      '/aegis-wash.jpg',
-      '/aegis-hydra.jpg',
-      '/aegis-shield-matte.jpg'
-    ],
-    isBundle: true,
-    bundleItemIds: ['aegis-wash', 'aegis-hydra', 'aegis-shield-matte']
-  },
-  {
     id: 'aegis-clear-routine',
     slug: 'clear-routine-bundle',
-    stepNumber: 'BUNDLE / 02',
+    stepNumber: 'BUNDLE / 01',
     stepCategory: 'ROUTINE',
     name: 'AEGIS CLEAR ROUTINE',
-    subtitle: 'Purify · Clear · Shield Matte Trio',
+    subtitle: 'The Hero Kit · Purify · Clear · Shield Matte Trio',
     formulaSpec: 'PURIFY (150ml) + CLEAR SERUM (30ml) + SHIELD MATTE SPF 50 (50ml)',
     category: 'bundles',
     concerns: ['acne', 'oil', 'redness', 'sun'],
     skinTypes: ['Oily', 'Combination', 'Acne-Prone'],
-    subcategory: 'Anti-Acne Routine Bundle',
-    price: 1799,
-    originalPrice: 2077,
+    subcategory: 'Flagship Hero Routine Kit',
+    price: 1699,
+    originalPrice: 1777,
     rating: 4.9,
     reviewCount: 384,
-    volume: 'Complete 3-Piece Kit (60-Day Supply)',
+    volume: 'Complete 3-Piece Hero Kit (60-Day Supply)',
     phLevel: 'Physiological pH Matched',
     status: 'best-seller',
-    badges: ['SAVE ₹278', 'OIL CONTROL', 'CLINICAL BHA'],
-    shortDescription: 'Targeted daily clarifying triad combining Purify, Clear, and AEGIS Shield Matte SPF 50 to decongest pores, balance sebum, and eliminate midday shine.',
-    whyItExists: 'Acne and excessive shine require consistent follicular decongestion. This flagship triad pairs Salicylic Acid + Zinc PCA cleansing, 10% Niacinamide + 2% BHA treatment, and an Invisible Matte Finish SPF 50 PA++++ with Zero White Cast.',
+    badges: ['THE HERO KIT', 'SAVE ₹78', 'OIL CONTROL'],
+    shortDescription: 'Our flagship 3-step clarifying kit combining Purify, Clear, and AEGIS Shield Matte SPF 50 to decongest pores, balance sebum, and eliminate midday shine.',
+    whyItExists: 'Breakouts and heavy shine need steady pore-clearing care. This core 3-step set pairs Salicylic Acid + Zinc PCA cleansing, 10% Niacinamide + 2% BHA treatment, and an Invisible Matte Finish SPF 50 PA++++ with Zero White Cast.',
     whatItDoes: 'Clears clogged pores, regulates sebum production, and shields skin against UV-induced post-blemish dark marks via an Oil-Control Polymer Matrix.',
     benefits: [
       'Dissolves pore-clogging sebum and prevents blackheads',
@@ -218,6 +110,114 @@ export const BUNDLES: Product[] = [
     bundleItemIds: ['aegis-purify', 'aegis-clear', 'aegis-shield-matte']
   },
   {
+    id: 'aegis-starter-bundle',
+    slug: 'starter-routine-system',
+    stepNumber: 'BUNDLE / 02',
+    stepCategory: 'ROUTINE',
+    name: 'THE STARTER SYSTEM',
+    subtitle: 'Essential 3-Step Daily Protocol',
+    formulaSpec: 'WASH (150ml) + HYDRA (50ml) + SHIELD SPF 50 (50ml)',
+    category: 'bundles',
+    concerns: ['oil', 'dehydration', 'aging', 'sun'],
+    skinTypes: ['All Skin Types', 'Normal', 'Combination'],
+    subcategory: 'Complete Routine Bundle',
+    price: 1599,
+    originalPrice: 1697,
+    rating: 5.0,
+    reviewCount: 528,
+    volume: 'Complete 3-Piece Kit (60-Day Supply)',
+    phLevel: 'Physiological pH Matched',
+    status: 'best-seller',
+    badges: ['SAVE ₹98', 'ESSENTIAL KIT', 'DAILY BASICS'],
+    shortDescription: 'The foundational everyday triad: Cleanse, Repair, and Defend in less than 2 minutes each morning and night.',
+    whyItExists: 'Healthy skin doesn’t require a shelf full of confusing products. This 3-step system delivers everything men need for clear, resilient, and protected skin.',
+    whatItDoes: 'Gently cleanses away daily grime, restores skin barrier lipids post-shave, and provides invisible matte broad-spectrum SPF 50+ PA++++ defense.',
+    benefits: [
+      'Covers your complete morning (90 sec) and evening (60 sec) routine',
+      'Saves ₹98 compared to purchasing items individually',
+      'Includes full-size WASH (150ml), HYDRA (50ml), and SHIELD SPF 50 (50ml)'
+    ],
+    keyActives: [
+      {
+        name: 'Step 1: AEGIS WASH',
+        concentration: '150 ml',
+        role: 'Gentle Cleanse',
+        mechanism: 'Apple amino acids preserve barrier pH 5.5.'
+      },
+      {
+        name: 'Step 2: AEGIS HYDRA',
+        concentration: '50 ml',
+        role: 'Lipid & Hydration Repair',
+        mechanism: 'Hyaluronic acid and niacinamide soothe and moisturize.'
+      },
+      {
+        name: 'Step 3: AEGIS SHIELD SPF 50',
+        concentration: '50 ml',
+        role: 'Daily Defend',
+        mechanism: 'SPF 50+ PA++++ with 1.0% Ectoin, Green Tea & Matte Silica — Zero White Cast.'
+      }
+    ],
+    beforeYouBuy: {
+      finish: 'Comfortable Invisible Matte Finish',
+      fragrance: '100% Fragrance-free',
+      skinType: 'All skin types, beginners, everyday users',
+      routine: 'Full AM & PM Protocol',
+      size: '150ml + 50ml + 50ml',
+      expectedUse: 'Approximately 60–75 days'
+    },
+    howToUseTimeline: [
+      {
+        stepNumber: '01',
+        action: 'AM / PM CLEANSE',
+        amountOrTime: '30 sec',
+        instruction: 'Lather AEGIS WASH with water and cleanse thoroughly.'
+      },
+      {
+        stepNumber: '02',
+        action: 'REPAIR',
+        amountOrTime: '1 pump',
+        instruction: 'Apply AEGIS HYDRA to face and neck.'
+      },
+      {
+        stepNumber: '03',
+        action: 'AM DEFEND',
+        amountOrTime: '2 fingers',
+        instruction: 'Apply AEGIS SHIELD SPF 50 as the morning top layer.'
+      }
+    ],
+    compatibility: {
+      worksWellWith: ['Universal compatibility'],
+      useCarefullyWith: ['None'],
+      explanation: 'Scientifically designed as a unified, synergistic daily system.'
+    },
+    comparison: {
+      bestFor: 'Everyday skin health, post-shave comfort, and daily UV defense',
+      keyActive: 'Amino Acids + Hyaluronic + SPF 50+ Ectoin',
+      amUse: true,
+      pmUse: true,
+      targetSkin: 'All skin types'
+    },
+    protocolAM: 'WASH (30s) → HYDRA (1 pump) → SHIELD SPF 50 (2 fingers).',
+    protocolPM: 'WASH (30s) → HYDRA (2 pumps across face & neck).',
+    whoItsFor: 'Men who want an effortless, high-performance skincare routine with zero confusion.',
+    fullIngredients: 'Refer to individual product listings for complete INCI disclosures.',
+    faqList: [
+      {
+        question: 'How long does this kit last?',
+        answer: 'Approximately 60 to 75 days of twice-daily recommended usage.'
+      }
+    ],
+    image: '/aegis-starter-bundle.jpg',
+    galleryImages: [
+      '/aegis-starter-bundle.jpg',
+      '/aegis-wash.jpg',
+      '/aegis-hydra.jpg',
+      '/aegis-shield.jpg'
+    ],
+    isBundle: true,
+    bundleItemIds: ['aegis-wash', 'aegis-hydra', 'aegis-shield']
+  },
+  {
     id: 'aegis-even-routine',
     slug: 'even-routine-bundle',
     stepNumber: 'BUNDLE / 03',
@@ -229,17 +229,17 @@ export const BUNDLES: Product[] = [
     concerns: ['dark-spots', 'aging', 'sun', 'texture'],
     skinTypes: ['All Skin Types', 'Hyperpigmentation', 'Sun Damage'],
     subcategory: 'Tone Correcting Bundle',
-    price: 1799,
-    originalPrice: 2097,
+    price: 1699,
+    originalPrice: 1797,
     rating: 4.9,
     reviewCount: 226,
     volume: 'Complete 3-Piece Kit (60-Day Supply)',
     phLevel: 'Physiological pH Matched',
     status: 'best-seller',
-    badges: ['SAVE ₹298', 'RESURFACES TEXTURE'],
+    badges: ['SAVE ₹98', 'RESURFACES TEXTURE'],
     shortDescription: 'Clinical tone-correcting system designed to fade persistent marks and rough bumps while preventing new discoloration.',
     whyItExists: 'Post-blemish marks and uneven texture require active azelaic science combined with strict broad-spectrum UV protection.',
-    whatItDoes: 'Fades stubborn marks, evens out blotchy skin tone, and locks in Broad-Spectrum SPF 50 PA++++ photoprotection.',
+    whatItDoes: 'Fades stubborn marks, evens out blotchy skin tone, and locks in Broad-Spectrum SPF 50 PA++++ sun protection.',
     benefits: [
       'Potassium Azeloyl Diglycinate and Niacinamide fade marks and smooth bumps',
       'AEGIS SHIELD MATTE SPF 50 prevents UV rays from re-darkening existing spots',

@@ -14,23 +14,23 @@ export const BrandPhilosophy: React.FC = () => {
   const pillars = [
     {
       icon: ShieldCheck,
-      title: "Designed for men's skin",
-      copy: "Formulated specifically for thicker stratum corneum, higher sebum production, and daily shaving friction."
+      title: "Made for men's skin",
+      copy: "Built for naturally thicker skin, extra daytime oil, and regular shaving friction."
     },
     {
       icon: Beaker,
       title: 'Transparent active ingredients',
-      copy: 'Clear percentages of clinical actives like Niacinamide and Salicylic Acid, without proprietary blends.'
+      copy: 'Clear percentages of proven actives like Niacinamide and Salicylic Acid, with no hidden blends.'
     },
     {
       icon: Droplet,
-      title: 'pH-conscious formulations',
-      copy: "Strictly buffered formulations designed to respect and restore the skin's natural acidic mantle."
+      title: 'Skin-balanced pH',
+      copy: "Gentle formulas balanced near your skin's natural pH so it stays calm instead of tight or greasy."
     },
     {
       icon: Clock,
       title: 'Simple daily routines',
-      copy: 'Cleanse, correct, and protect in under 3 minutes per day. High adherence yields high results.'
+      copy: 'Cleanse, treat, and protect in under 3 minutes a day—easy enough to stick with.'
     }
   ];
 
@@ -49,7 +49,7 @@ export const BrandPhilosophy: React.FC = () => {
             Built Around The Essentials
           </h2>
           <p className="font-sans text-[#3A4A2E] text-sm sm:text-base font-medium">
-            Science-backed formulations focused purely on daily biological utility.
+            Science × Simplicity — proven ingredients made easy to understand and use every day.
           </p>
         </div>
 

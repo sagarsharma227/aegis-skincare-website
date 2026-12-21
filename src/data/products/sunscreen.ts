@@ -13,8 +13,8 @@ export const SUNSCREEN: Product[] = [
     concerns: ['oil', 'acne', 'sun', 'aging'],
     skinTypes: ['All Skin Types', 'Oily', 'Combination', 'Acne-Prone', 'Beard & Stubble Friendly'],
     subcategory: 'Invisible Matte UV Fluid',
-    price: 799,
-    originalPrice: 949,
+    price: 699,
+    originalPrice: 849,
     rating: 5.0,
     reviewCount: 421,
     volume: '50 ml / 1.7 fl. oz.',
@@ -22,10 +22,10 @@ export const SUNSCREEN: Product[] = [
     badges: ['BESTSELLER', 'INVISIBLE MATTE', 'ZERO WHITE CAST'],
     shortDescription: 'Invisible Matte Finish broad-spectrum SPF 50 PA++++ daily fluid engineered with an Oil-Control Polymer Matrix for zero white cast and all-day shine defense.',
     whyItExists: 'Conventional sunscreens melt in humid heat or leave chalky white streaks trapped in beard stubble. AEGIS SHIELD MATTE SPF 50 combines photostable Broad-Spectrum SPF 50 PA++++ UV filters with a breathable Oil-Control Polymer Matrix that absorbs completely transparent with an Invisible Matte Finish.',
-    whatItDoes: 'Delivers high-potency Broad-Spectrum SPF 50 PA++++ photoprotection, locks down midday T-zone shine via an Oil-Control Polymer Matrix, and dries with an Invisible Matte Finish and Zero White Cast.',
+    whatItDoes: 'Gives strong Broad-Spectrum SPF 50 PA++++ sun protection, keeps midday T-zone shine down with an Oil-Control Polymer Matrix, and dries with an Invisible Matte Finish and Zero White Cast.',
     benefits: [
       'Invisible Matte Finish with zero chalky residue across deep skin tones, beards, and stubble',
-      'Broad-Spectrum SPF 50 PA++++ photoprotection against UVA, UVB, and post-blemish dark marks',
+      'Broad-Spectrum SPF 50 PA++++ defense against UVA, UVB, and post-blemish dark marks',
       'Oil-Control Polymer Matrix absorbs excess sebum for up to 8 hours without clogging pores'
     ],
     keyActives: [
@@ -113,6 +113,114 @@ export const SUNSCREEN: Product[] = [
     pairsWith: ['aegis-purify', 'aegis-clear', 'aegis-hydra']
   },
   {
+    id: 'aegis-shield',
+    slug: 'shield-spf50-daily-sunscreen',
+    stepNumber: '04 / DEFEND',
+    stepCategory: 'DEFEND',
+    name: 'AEGIS SHIELD SPF 50',
+    subtitle: 'Daily Broad Spectrum Sunscreen',
+    formulaSpec: 'SPF 50+ PA++++ + 1.0% ECTOIN + GREEN TEA + MATTE SILICA',
+    category: 'spf',
+    concerns: ['sun', 'oil', 'aging', 'barrier'],
+    skinTypes: ['All Skin Types', 'Normal', 'Combination', 'Oily', 'Beard & Stubble Friendly'],
+    subcategory: 'Invisible Matte Daily Sunscreen',
+    price: 699,
+    originalPrice: 849,
+    rating: 5.0,
+    reviewCount: 468,
+    volume: '50 ml / 1.7 fl. oz.',
+    phLevel: 'pH 6.0',
+    status: 'best-seller',
+    badges: ['STARTER SYSTEM STEP 03', 'ZERO WHITE CAST', 'SPF 50+ PA++++'],
+    shortDescription: 'The Starter System’s signature broad-spectrum SPF 50+ PA++++ daily sunscreen with 1.0% Ectoin, Green Tea, and Matte Silica for zero white cast.',
+    whyItExists: 'Daily sunscreen only works if it disappears cleanly over bare skin and facial stubble. AEGIS SHIELD SPF 50 pairs photostable SPF 50+ PA++++ protection with 1.0% Ectoin, antioxidant Green Tea, and breathable Matte Silica so your morning defense feels completely weightless.',
+    whatItDoes: 'Blocks UVA/UVB photoaging and tanning without chalkiness in beard hair, soothes heat stress with 1.0% Ectoin, and leaves a balanced natural matte finish.',
+    benefits: [
+      'SPF 50+ PA++++ broad-spectrum defense with zero white cast across skin tones and stubble',
+      '1.0% Ectoin + Green Tea defend against urban UV heat stress and free radicals',
+      'Matte Silica keeps natural daytime shine balanced without drying cheeks'
+    ],
+    keyActives: [
+      {
+        name: 'Broad-Spectrum UV Filter Complex',
+        concentration: 'SPF 50+ PA++++',
+        role: 'Zero White Cast Defense',
+        mechanism: 'Photostable organic UV filters absorb seamlessly with zero chalky streaks in facial hair.'
+      },
+      {
+        name: 'Ectoin + Green Tea',
+        concentration: '1.0% + Botanical',
+        role: 'Cellular Heat & Oxidative Shield',
+        mechanism: 'Stabilizes skin cell membranes under intense midday sun and urban heat.'
+      },
+      {
+        name: 'Matte Silica',
+        concentration: 'Natural Mineral',
+        role: 'Balanced Satin-Matte Finish',
+        mechanism: 'Softly diffuses excess surface glare without stripping dry zones.'
+      }
+    ],
+    beforeYouBuy: {
+      finish: 'Natural breathable matte, zero white cast',
+      fragrance: '100% Fragrance-free',
+      skinType: 'All skin types, stubble & beard friendly',
+      routine: 'AM (Step 04 / Final Step)',
+      size: '50 ML',
+      expectedUse: 'Approximately 45–60 days'
+    },
+    howToUseTimeline: [
+      {
+        stepNumber: '01',
+        action: 'DISPENSE',
+        amountOrTime: '2 finger lengths',
+        instruction: 'Squeeze two full finger-lengths onto index and middle fingers.'
+      },
+      {
+        stepNumber: '02',
+        action: 'SPREAD',
+        amountOrTime: '15 min pre-sun',
+        instruction: 'Apply evenly across forehead, cheeks, nose, ears, and shaved neck.'
+      },
+      {
+        stepNumber: '03',
+        action: 'SET',
+        amountOrTime: '15 seconds',
+        instruction: 'Absorbs transparent into skin and stubble with a clean matte finish.'
+      }
+    ],
+    compatibility: {
+      worksWellWith: ['AEGIS WASH', 'AEGIS HYDRA', 'AEGIS REPAIR', 'AEGIS AFTER'],
+      useCarefullyWith: ['Apply cleanly over moisturizer as the final morning step'],
+      explanation: 'Calibrated to layer directly over AEGIS HYDRA inside THE STARTER SYSTEM with zero pilling.'
+    },
+    comparison: {
+      bestFor: 'Everyday zero-cast sun protection for all skin types',
+      keyActive: 'SPF 50+ PA++++ + 1.0% Ectoin + Green Tea + Matte Silica',
+      amUse: true,
+      pmUse: false,
+      targetSkin: 'All skin types'
+    },
+    completeRoutineItemIds: ['aegis-wash', 'aegis-hydra', 'aegis-shield'],
+    completeRoutineDiscount: 98,
+    protocolAM: 'Apply 2 finger lengths over AEGIS HYDRA every morning as Step 03 of THE STARTER SYSTEM.',
+    protocolPM: 'Wash clean before bed using AEGIS WASH.',
+    whoItsFor: 'Men looking for an invisible, zero-cast everyday sunscreen calibrated for THE STARTER SYSTEM.',
+    fullIngredients: 'Aqua, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Ethylhexyl Triazone, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Ectoin (1.0%), Camellia Sinensis (Green Tea) Leaf Extract, Silica, Glycerin, Niacinamide, Tocopherol, Propanediol, Phenoxyethanol, Ethylhexylglycerin.',
+    faqList: [
+      {
+        question: 'How does AEGIS SHIELD differ from SHIELD MATTE?',
+        answer: 'AEGIS SHIELD SPF 50 is the universal all-skin-type black-line sunscreen inside THE STARTER SYSTEM with 1.0% Ectoin, Green Tea, and balanced Matte Silica, whereas SHIELD MATTE targets heavy oily T-zones.'
+      }
+    ],
+    image: '/aegis-shield.jpg',
+    galleryImages: [
+      '/aegis-shield.jpg',
+      '/aegis-starter-bundle.jpg',
+      '/aegis-hydra.jpg'
+    ],
+    pairsWith: ['aegis-wash', 'aegis-hydra', 'aegis-repair']
+  },
+  {
     id: 'aegis-shield-hydrate',
     slug: 'shield-hydrate-spf50-nourishing-sunscreen',
     stepNumber: '04 / DEFEND',
@@ -124,15 +232,15 @@ export const SUNSCREEN: Product[] = [
     concerns: ['dehydration', 'sun', 'barrier', 'aging'],
     skinTypes: ['Dry', 'Normal', 'Dehydrated', 'Flaky Skin', 'Post-Shave'],
     subcategory: 'Moisture-Rich Daily Defense Cream-Fluid',
-    price: 799,
-    originalPrice: 949,
+    price: 699,
+    originalPrice: 849,
     rating: 4.9,
     reviewCount: 174,
     volume: '50 ml / 1.7 fl. oz.',
     phLevel: 'pH 6.2',
     badges: ['DEEP HYDRATION', 'NO WHITE CAST', 'DEWY SATIN'],
     shortDescription: 'Cushioning, barrier-reinforcing daily sunscreen that replenishes dry, flaky skin while providing maximum broad-spectrum UV protection.',
-    whyItExists: 'Many high-SPF sunscreens contain alcohol or chalky drying powders that emphasize facial dry patches and beard dandruff. AEGIS SHIELD HYDRATE combines photostable filters with biomimetic ceramides and multi-molecular hyaluronic acid to deeply moisturize dry skin all day long.',
+    whyItExists: 'Many high-SPF sunscreens use alcohol or chalky powders that highlight dry patches and beard flakes. AEGIS SHIELD HYDRATE pairs steady UV filters with skin-matching ceramides and multi-weight hyaluronic acid to keep dry skin comfortable all day.',
     whatItDoes: 'Protects against intense UVA/UVB photoaging, quenches dry tightness, reinforces compromised barriers, and leaves a comfortable natural satin finish.',
     benefits: [
       'Multi-weight Hyaluronic Acid and Ceramide NP cushion dry, tight skin with 12-hour hydration',
@@ -156,7 +264,7 @@ export const SUNSCREEN: Product[] = [
         name: 'Panthenol & Ceramide NP',
         concentration: '1.5%',
         role: 'Moisture Barrier Shield',
-        mechanism: 'Prevents transepidermal water loss and calms dry, sensitive cheek irritation.'
+        mechanism: 'Locks in hydration and calms dry, sensitive cheek irritation.'
       }
     ],
     beforeYouBuy: {

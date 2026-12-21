@@ -1,7 +1,8 @@
-import React, { useEffect } from 'react';
+import React, { useRef } from 'react';
 import { Product } from '../types';
 import { X, Check, Minus, ShoppingBag } from 'lucide-react';
 import { ProductPackagingView } from './ProductPackagingView';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 
 interface ProductComparisonModalProps {
   products: Product[];
@@ -18,24 +19,19 @@ export const ProductComparisonModal: React.FC<ProductComparisonModalProps> = ({
   onAddToCart,
   onSelectProduct
 }) => {
-  useEffect(() => {
-    if (products.length === 0) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [products.length, onClose]);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useDialogFocus(products.length > 0, dialogRef, onClose);
 
   if (products.length === 0) return null;
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-[#121413]/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6" onClick={onClose}>
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
-        aria-label="Compare formulations side by side"
-        className="bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] w-full max-w-5xl overflow-hidden shadow-2xl relative my-6"
+        aria-label="Compare products side by side"
+        className="bg-[#F7F5F0] border border-[#8F8879] rounded-[4px] w-full max-w-5xl overflow-hidden shadow-2xl relative my-6"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="px-6 py-4 bg-[#EAE5D9] border-b border-[#9E9788] flex items-center justify-between">
@@ -82,23 +78,28 @@ export const ProductComparisonModal: React.FC<ProductComparisonModalProps> = ({
                         </button>
                       </div>
 
-                      <div
+                      <button
+                        type="button"
                         onClick={() => onSelectProduct(p.id)}
-                        className="cursor-pointer aspect-square w-20 h-20 bg-[#181A19] rounded-[3px] overflow-hidden border border-[#9E9788]"
+                        aria-label={`View ${p.name}`}
+                        className="cursor-pointer block aspect-square w-20 h-20 bg-[#181A19] rounded-[3px] overflow-hidden border border-[#8F8879]"
                       >
                         <ProductPackagingView
                           product={p}
                           size="xs"
                           className="w-full h-full border-none shadow-none"
                         />
-                      </div>
+                      </button>
 
                       <div>
-                        <h4
-                          onClick={() => onSelectProduct(p.id)}
-                          className="cursor-pointer font-serif-editorial font-medium text-base text-[#121413] hover:text-[#3A4A2E]"
-                        >
-                          {p.name}
+                        <h4 className="font-serif-editorial font-medium text-base text-[#121413]">
+                          <button
+                            type="button"
+                            onClick={() => onSelectProduct(p.id)}
+                            className="cursor-pointer hover:text-[#314026] text-left"
+                          >
+                            {p.name}
+                          </button>
                         </h4>
                         <span className="text-sm font-mono-spec font-bold text-[#121413] tabular-nums">
                           ₹{p.price.toLocaleString('en-IN')}

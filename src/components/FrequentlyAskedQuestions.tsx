@@ -21,12 +21,12 @@ const FAQ_ITEMS: FAQItem[] = [
     id: 'faq-3-minute-routine',
     category: 'routines',
     categoryLabel: 'ROUTINES & PROTOCOLS',
-    question: 'How does a 3-minute morning routine actually protect against environmental damage?',
-    shortAnswer: 'By following a physiological sequence: non-stripping cleanse, weightless hydration, and broad-spectrum photoprotection.',
+    question: 'How does a 3-minute morning routine actually protect your skin?',
+    shortAnswer: 'It covers the three basics your skin needs every day: gentle cleansing, targeted care, and broad-spectrum sun protection.',
     detailedAnswer: [
-      'Male facial skin faces three primary daily stressors: excess sebum flux, urban particulate accumulation, and uninterrupted UVA radiation that penetrates both cloud cover and architectural glass.',
-      'Our 3-minute protocol focuses strictly on non-negotiable dermal physiology: Step 01 (PURIFY / WASH) clears overnight oxidized lipids without disrupting the acid mantle; Step 02 (CLEAR) delivers active niacinamide and BHA to regulate pores; Step 03 (AEGIS SHIELD MATTE SPF 50) forms a breathable Invisible Matte Finish barrier with Zero White Cast and an Oil-Control Polymer Matrix.',
-      'Clinical studies show that 100% daily compliance with a streamlined 3-step regimen achieves superior barrier recovery compared to elaborate 8-step routines.'
+      'Men’s skin deals with three everyday challenges: extra daytime oil, city dust and sweat, and daily UV rays that pass right through clouds and window glass.',
+      'Our 3-minute routine keeps it simple: Step 01 (PURIFY / WASH) clears overnight oil without leaving skin tight; Step 02 (CLEAR) uses Niacinamide and BHA to keep pores clear; Step 03 (AEGIS SHIELD MATTE SPF 50) gives breathable matte sun protection with zero white cast.',
+      'A short routine you actually follow every morning delivers better, steadier results than a complicated 8-step setup.'
     ],
     keyActives: ['1.5% Salicylic Acid', '10% Niacinamide', 'Zinc PCA', 'Oil-Control Polymer Matrix'],
     protocolTip: 'AM Sequence: 30s Purify → 20s Clear Serum → 30s Shield Matte SPF 50.'
@@ -35,99 +35,99 @@ const FAQ_ITEMS: FAQItem[] = [
     id: 'faq-layering-clear-repair',
     category: 'routines',
     categoryLabel: 'ROUTINES & PROTOCOLS',
-    question: 'When should I apply active serums like BHA (AEGIS CLEAR) or Ceramides (AEGIS REPAIR)?',
-    shortAnswer: 'Apply serums directly after cleansing onto clean skin, prior to heavier moisturizers or daytime sunscreen.',
+    question: 'When should I apply serums like BHA (AEGIS CLEAR) or Ceramides (AEGIS REPAIR)?',
+    shortAnswer: 'Apply serums right after washing your face, before heavier moisturizers or daytime sunscreen.',
     detailedAnswer: [
-      'Active serums possess smaller molecular profiles designed for rapid trans-epidermal penetration. If applied over a heavy moisturizer or sunscreen, their penetration coefficient drops by over 70%.',
-      'For AEGIS CLEAR (2% BHA + 10% Niacinamide): Dispense 2–3 drops onto clean, dry skin. Allow 20 seconds for the oil-soluble salicylic acid to enter the follicular infundibulum before locking in with AEGIS SHIELD MATTE SPF 50.',
-      'For AEGIS REPAIR (3:1:1 Ceramides + Madecassoside): Apply whenever skin feels tight, sensitized, or immediately following shaving.'
+      'Serums have a thin, watery texture so they sink in quickly. If you put them on top of a thick cream or sunscreen, far less of the ingredient reaches your skin.',
+      'For AEGIS CLEAR (2% BHA + 10% Niacinamide): Apply 2–3 drops onto clean, dry skin. Wait about 20 seconds so the oil-soluble Salicylic Acid can get into pores before locking in with AEGIS SHIELD MATTE SPF 50.',
+      'For AEGIS REPAIR (3:1:1 Ceramides + Madecassoside): Use whenever your skin feels dry, tight, or right after shaving.'
     ],
     keyActives: ['2.0% Salicylic Acid', '10.0% Niacinamide', '3:1:1 Ceramides', 'Madecassoside'],
-    protocolTip: 'Rule of thumb: Layer from thinnest liquid consistency to densest emulsion.'
+    protocolTip: 'Easy rule: Apply products from thinnest texture (watery serum) to thickest (cream or SPF).'
   },
   {
     id: 'faq-sunscreen-indoor-beards',
     category: 'routines',
     categoryLabel: 'ROUTINES & PROTOCOLS',
-    question: 'Why is daily broad-spectrum SPF 50 necessary even indoors or if I have a beard?',
-    shortAnswer: 'UVA photons penetrate architectural glass and clouds year-round, while facial stubble provides negligible UV defense (UPF 1.5–3).',
+    question: 'Why do I need SPF 50 even indoors or if I have a beard?',
+    shortAnswer: 'Daily UVA rays pass right through windows and clouds, and beard stubble barely blocks UV light (around UPF 1.5–3).',
     detailedAnswer: [
-      'While UVB rays (which cause painful sunburns) are blocked by standard window glass, UVA rays (320–400 nm) account for 95% of ultraviolet radiation and penetrate deep into the reticular dermis uninterrupted.',
-      'Spectrophotometric studies reveal that trimmed facial hair and 5 o\'clock shadows offer an average Ultraviolet Protection Factor of only UPF 1.5 to 3.0—far below the dermatological minimum of UPF 30–50.',
-      'AEGIS SHIELD MATTE SPF 50 delivers Broad-Spectrum SPF 50 PA++++ protection powered by an Oil-Control Polymer Matrix and transparent organic hybrid filters (Tinosorb S, Uvinul A Plus), drying down to an Invisible Matte Finish within 20 seconds with Zero White Cast in beard hair.'
+      'Standard window glass blocks burning UVB rays, but aging UVA rays make up about 95% of daylight UV and still reach your skin indoors near windows.',
+      'Trimmed beards and stubble only offer roughly UPF 1.5 to 3 protection—far below the SPF 30–50 recommended for daily sun defense.',
+      'AEGIS SHIELD MATTE SPF 50 gives Broad-Spectrum SPF 50 PA++++ protection with transparent filters (Tinosorb S, Uvinul A Plus) that dry to an invisible matte finish in 20 seconds with zero white cast in beard hair.'
     ],
     keyActives: ['Broad-Spectrum SPF 50 PA++++', 'Oil-Control Polymer Matrix', 'Zinc PCA', 'Ectoin 1.0%'],
-    protocolTip: 'Apply 2 finger-lengths evenly across face, ears, and exposed neck 15 minutes before stepping outdoors.'
+    protocolTip: 'Use 2 finger-lengths across your face, ears, and neck 15 minutes before heading outside.'
   },
   {
     id: 'faq-shaving-skincare-routine',
     category: 'shaving',
     categoryLabel: 'SHAVING & BARRIER CARE',
-    question: 'How should I adapt my skincare routine on days when I shave with a razor?',
-    shortAnswer: 'Avoid aggressive exfoliants immediately post-shave; prioritize physiological pH restoration and lipid replenishment.',
+    question: 'How should I adjust my routine on days when I shave?',
+    shortAnswer: 'Skip strong exfoliating acids right after shaving; focus on calming and replenishing moisture first.',
     detailedAnswer: [
-      'A multi-blade razor stroke removes up to 2–3 superficial layers of anucleated corneocytes alongside the facial hair, causing an immediate 35–50% spike in transepidermal water loss (TEWL) and microscopic surface fissures.',
-      'Never apply high-proof alcohol aftershaves, which coagulate native barrier proteins and spark neurogenic stinging.',
-      'On shave days: Cleanse gently with lukewarm water and AEGIS CALM or WASH. Pat dry gently—never rub—and calm with AEGIS AFTER or AEGIS REPAIR before finishing with daytime SPF.'
+      'Even a gentle shave lifts off the very top surface of skin along with the hair, causing temporary moisture loss and tiny sensitive spots.',
+      'Avoid strong alcohol aftershaves, which sting and dry out freshly shaved skin.',
+      'On shave days: Wash gently with lukewarm water and AEGIS CALM or WASH. Pat dry (do not rub), soothe with AEGIS AFTER or AEGIS REPAIR, and finish with daytime SPF.'
     ],
     keyActives: ['Panthenol (Pro-Vitamin B5)', 'Ectoin', 'Centella Asiatica', 'Phytosphingosine'],
-    protocolTip: 'Give freshly wet-shaved skin calming lipid hydration before strong clarifying exfoliants.'
+    protocolTip: 'Give freshly shaved skin calming hydration before using stronger oil-clearing acids.'
   },
   {
     id: 'faq-niacinamide-bha-combination',
     category: 'ingredients',
     categoryLabel: 'ACTIVE INGREDIENTS',
-    question: 'Can I use Niacinamide together with Salicylic Acid (BHA) without causing irritation?',
-    shortAnswer: 'Yes, they are highly synergistic when properly formulated at stabilized dermal pH ranges.',
+    question: 'Can I use Niacinamide together with Salicylic Acid (BHA)?',
+    shortAnswer: 'Yes—they work really well together when blended at a gentle, balanced pH.',
     detailedAnswer: [
-      'Niacinamide (Vitamin B3) and Salicylic Acid (BHA) target complementary biological pathways of follicular congestion: BHA is lipophilic, meaning it cuts through surface sebum to dissolve sticky dead cells inside the pore lining.',
-      'Niacinamide works at the sebocyte level to moderate baseline lipid synthesis, while concurrently stimulating natural ceramide production to soothe redness.',
-      'In AEGIS CLEAR, both actives are co-formulated at an optimal bio-compatible pH of 4.0–4.2 alongside 1.0% Zinc PCA and Centella Asiatica.'
+      'Niacinamide (Vitamin B3) and Salicylic Acid (BHA) tackle clogged pores from two helpful angles: BHA dissolves oil and trapped debris inside pores.',
+      'Niacinamide helps calm surface oil production while supporting your skin’s natural moisture barrier and reducing redness.',
+      'In AEGIS CLEAR, both are paired together at a skin-compatible pH of 4.0–4.2 with 1.0% Zinc PCA and soothing Centella Asiatica.'
     ],
     keyActives: ['Salicylic Acid (BHA)', 'Niacinamide (Vitamin B3)', 'Zinc PCA'],
-    protocolTip: 'Suitable for daily AM and PM use. Start 3 times per week if you have reactive or easily flushed skin.'
+    protocolTip: 'Gentle enough for daily use. If your skin gets red easily, start 3 nights a week.'
   },
   {
     id: 'faq-timeline-results',
     category: 'results',
-    categoryLabel: 'RESULTS & TIMELINES',
-    question: 'How quickly should I expect to see improvements in oil control, redness, and texture?',
-    shortAnswer: 'Surface comfort and shine reduction occur within 3–7 days; cellular barrier renewal and texture refinement manifest across 4–6 weeks.',
+    categoryLabel: 'RESULTS & TIMELINE',
+    question: 'How soon will I see changes in oiliness, redness, and skin texture?',
+    shortAnswer: 'Less tightness and shine show up in 3–7 days; clearer pores and smoother texture build over 4–6 weeks.',
     detailedAnswer: [
-      'Days 1–7 (Immediate Comfort): The elimination of harsh foaming sulfates and high-proof alcohol aftershaves immediately halts post-wash tightness. Sebum-absorbing silica and Zinc PCA balance midday forehead glare.',
-      'Weeks 2–4 (Follicular Clearance): Lipophilic salicylic acid and niacinamide clear persistent follicular micro-plugs, visibly diminishing blackheads.',
-      'Weeks 6–8 (Structural Renewal): At the 28–40 day full epidermal turnover cycle, baseline transepidermal water loss stabilizes and texture feels resilient and refined.'
+      'Days 1–7 (Immediate Comfort): Dropping harsh soaps and alcohol aftershaves stops post-wash tightness. Oil-absorbing silica and Zinc PCA help cut down midday forehead shine.',
+      'Weeks 2–4 (Clearer Pores): Oil-soluble Salicylic Acid and Niacinamide gradually clear out trapped oil and help blackheads look smaller.',
+      'Weeks 6–8 (Smoother Skin): Over a full 28–40 day skin renewal cycle, moisture stays balanced and overall texture feels calmer and smoother.'
     ],
     keyActives: ['Zinc PCA', '2% Salicylic Acid', '3:1:1 Ceramides', 'Tinosorb S'],
-    protocolTip: 'Consistency is the primary determinant of dermatological outcomes.'
+    protocolTip: 'Sticking with a simple routine daily beats switching products every week.'
   },
   {
     id: 'faq-shave-acid-timing',
     category: 'shaving',
     categoryLabel: 'SHAVING & BARRIER CARE',
-    question: 'Should I use BHA or clarifying serums right after wet shaving or trimming?',
-    shortAnswer: 'Skip acidic actives like Salicylic Acid immediately over freshly shaved skin; soothe the barrier first and use clarifying serums later in the evening.',
+    question: 'Should I use BHA or clearing serums right after wet shaving?',
+    shortAnswer: 'Skip acids like Salicylic Acid right after shaving; soothe first and save clearing serums for the evening.',
     detailedAnswer: [
-      'Even a clean, sharp razor creates microscopic breaks along the stratum corneum and hair follicles. Applying low-pH acids or concentrated niacinamide directly onto those micro-abrasions can trigger stinging and temporary flushing.',
-      'Immediately after rinsing with cool water, calm inflammation with AEGIS AFTER (1.0% Bisabolol + 3.0% Panthenol + Centella Asiatica) to accelerate recovery without greasy oils.',
-      'Reserve AEGIS CLEAR (2.0% BHA) for your evening wash-and-treat routine or on non-shave mornings so oil glands stay clear without stinging fresh razor passes.'
+      'Even a sharp razor leaves tiny sensitive spots along the skin’s surface. Putting strong acids or high-strength Niacinamide directly onto them can sting or cause temporary redness.',
+      'After rinsing with cool water, calm your skin with AEGIS AFTER (1.0% Bisabolol + 3.0% Panthenol + Centella Asiatica) to soothe without feeling greasy.',
+      'Save AEGIS CLEAR (2.0% BHA) for your evening routine or non-shave mornings so pores stay clear without stinging fresh shaves.'
     ],
     keyActives: ['1.0% Bisabolol', '3.0% Panthenol', 'Centella Asiatica', '2.0% Salicylic Acid'],
-    protocolTip: 'Morning shave = Soothing emulsion + SPF 50; Evening = Clarifying BHA serum.'
+    protocolTip: 'Morning shave = Soothing lotion + SPF 50; Evening = Clarifying BHA serum.'
   },
   {
     id: 'faq-ph-balanced-cleanser',
     category: 'ingredients',
     categoryLabel: 'ACTIVE INGREDIENTS',
-    question: 'Why does a cleanser’s pH (5.0–5.5) matter more than getting a squeaky-clean feel?',
-    shortAnswer: 'Alkaline bar soaps (pH 9–10) swell skin proteins and strip protective lipids, whereas physiological pH 5.0–5.5 washes clean dirt without causing tightness or rebound oil.',
+    question: 'Why does a cleanser’s pH (5.0–5.5) matter more than a squeaky-clean feel?',
+    shortAnswer: 'Harsh bar soaps (pH 9–10) strip away natural moisture, while balanced pH 5.0–5.5 cleans thoroughly without leaving skin tight or extra oily.',
     detailedAnswer: [
-      'Healthy male facial skin naturally sits at an acidic mantle pH between 4.8 and 5.5, which keeps antimicrobial peptides active and ceramide lipids neatly organized.',
-      'Traditional bar soaps and high-foam sulfate gels often push skin alkalinity above pH 9. That harsh wash strips away moisture and prompts oil glands to rebound with double the midday grease.',
-      'AEGIS WASH (pH 5.5 with 15% Apple Amino Acids) and AEGIS PURIFY (pH 5.0 with 1.5% BHA + 1.0% Zinc PCA) dissolve sweat, SPF, and excess sebum while preserving natural skin resilience.'
+      'Healthy skin naturally sits at a slightly acidic pH between 4.8 and 5.5, which helps keep moisture locked in and irritation down.',
+      'Traditional bar soaps and high-foam washes can push your skin above pH 9. That strips natural oils and makes your skin bounce back with even more shine midday.',
+      'AEGIS WASH (pH 5.5 with 15% Apple Amino Acids) and AEGIS PURIFY (pH 5.0 with 1.5% BHA + 1.0% Zinc PCA) rinse away sweat, SPF, and oil while keeping skin comfortable.'
     ],
     keyActives: ['15% Apple Amino Acids', '1.5% Salicylic Acid', '1.0% Zinc PCA'],
-    protocolTip: 'Skin should feel calm and flexible—never tight or squeaky—thirty seconds after rinsing.'
+    protocolTip: 'Skin should feel calm and soft—never tight or squeaky—thirty seconds after washing.'
   }
 ];
 

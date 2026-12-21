@@ -2,8 +2,8 @@ import React from 'react';
 import { GlobalScrollAtmosphere } from './GlobalScrollAtmosphere';
 
 /**
- * Shared full-viewport architectural grid + continuous top-to-bottom scroll atmosphere
- * rendered cleanly behind all routes on desktop, tablet, and mobile.
+ * Shared full-viewport architectural grid + continuous ambient & scroll-reactive
+ * clinical-luxury motion layer rendered cleanly behind all routes.
  */
 export const AmbientGridBackground: React.FC = () => {
   return (
@@ -21,7 +21,7 @@ export const AmbientGridBackground: React.FC = () => {
         }}
       />
 
-      {/* Continuous scroll-linked beams, topographic waves, medallions & spine rails */}
+      {/* Continuous scroll-linked & ambient optical beams, contours, and precision reticles */}
       <GlobalScrollAtmosphere />
     </div>
   );

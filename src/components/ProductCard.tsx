@@ -1,7 +1,7 @@
-import React, { useState, useRef } from "react";
+import React, { useState } from "react";
 import { Product, PurchaseType, DeliveryFrequency } from "../types";
 import { Heart, Star, Plus, Check, RefreshCw } from "lucide-react";
-import { resolveProductImage } from "../utils/productImages";
+import { preloadProductImage, resolveProductImage } from "../utils/productImages";
 import { AegisImage } from "./AegisImage";
 import { motion, useReducedMotion } from "motion/react";
 import {
@@ -23,12 +23,6 @@ interface ProductCardProps {
   isWishlisted: boolean;
 }
 
-const FAST_SPRING = {
-  type: "spring" as const,
-  stiffness: 260,
-  damping: 26,
-};
-
 export const ProductCard: React.FC<ProductCardProps> = ({
   product,
   onSelectProduct,
@@ -43,22 +37,18 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const [purchaseType, setPurchaseType] = useState<PurchaseType>("one-time");
   const [deliveryFrequency, setDeliveryFrequency] = useState<DeliveryFrequency>(30);
 
-  const isBundle3 =
-    product.id === "aegis-even-routine" || product.stepNumber?.includes("BUNDLE / 03");
-
+  const isHeroKit = product.id === "aegis-clear-routine";
   const computedStatus =
     product.status ||
     (product.id === "aegis-repair" || product.id === "aegis-shield-matte"
       ? "best-seller"
-      : product.id === "aegis-oil-control-set"
-      ? "low-stock"
       : undefined);
 
   const subscriptionPrice = getSubscriptionPrice(product.price);
   const activePrice =
     purchaseType === "subscription" ? subscriptionPrice : product.price;
 
-  const pointerStartRef = useRef<{ x: number; y: number } | null>(null);
+
 
   const handleQuickAdd = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -67,51 +57,49 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     setTimeout(() => setIsJustAdded(false), 1200);
   };
 
-  const handleCardKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (e.target !== e.currentTarget) return;
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      onSelectProduct?.(product.id);
-    }
+  const handlePointerMoveGlow = (e: React.PointerEvent<HTMLElement>) => {
+    if (prefersReducedMotion || e.pointerType === "touch") return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--glow-x", `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty("--glow-y", `${e.clientY - rect.top}px`);
   };
 
   return (
-    <motion.div
+    <motion.article
       id={`product-card-${product.id}`}
-      role="button"
-      tabIndex={0}
-      aria-label={`View ${product.name} details`}
-      onKeyDown={handleCardKeyDown}
-      onPointerDown={(e) => {
-        pointerStartRef.current = { x: e.clientX, y: e.clientY };
-      }}
-      onClick={(e) => {
-        const start = pointerStartRef.current;
-        pointerStartRef.current = null;
-        if (start) {
-          const dist = Math.hypot(e.clientX - start.x, e.clientY - start.y);
-          if (dist > 12) return;
-        }
-        onSelectProduct?.(product.id);
-      }}
+      onPointerMove={handlePointerMoveGlow}
+      onPointerEnter={() => preloadProductImage(product.id, product.image)}
+      onFocus={() => preloadProductImage(product.id, product.image)}
       initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.05 }}
-      transition={FAST_SPRING}
-      className="kinetic-card-trace group h-full flex-1 bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] p-4.5 sm:p-6 flex flex-col justify-between transition-colors duration-200 hover:border-[#3A4A2E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A4A2E] select-none cursor-pointer shadow-[0_12px_28px_-22px_rgba(18,20,19,0.2)]"
+      transition={prefersReducedMotion ? { duration: 0.1 } : { duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+      className="kinetic-card-trace group relative overflow-hidden h-full flex-1 bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] p-4.5 sm:p-6 flex flex-col justify-between transition-colors duration-200 hover:border-[#3A4A2E] select-none shadow-[0_12px_28px_-22px_rgba(18,20,19,0.2)]"
     >
+      {/* Mouse-Following Clinical Radial Spotlight */}
+      {!prefersReducedMotion && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-out"
+          style={{
+            background:
+              "radial-gradient(320px circle at var(--glow-x, 50%) var(--glow-y, 50%), rgba(156, 175, 136, 0.34), rgba(200, 138, 46, 0.13) 42%, transparent 74%)",
+          }}
+        />
+      )}
+
       {/* Top Meta & Wishlist */}
-      <div className="space-y-4">
+      <div className="relative z-10 space-y-4">
         <div className="flex items-center justify-between text-[10px] font-mono-spec gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <span className="text-[#3A4A2E] font-semibold tracking-widest uppercase truncate">
               {product.stepNumber}
             </span>
-            {!isBundle3 && computedStatus === "low-stock" ? (
-              <span className="text-[9px] font-mono-spec uppercase tracking-wider font-semibold text-[#9E382B] whitespace-nowrap">
-                · Low Stock
+            {isHeroKit ? (
+              <span className="text-[9px] font-mono-spec uppercase tracking-wider font-bold text-[#3A4A2E] whitespace-nowrap">
+                · The Hero Kit
               </span>
-            ) : !isBundle3 && computedStatus === "best-seller" ? (
+            ) : computedStatus === "best-seller" ? (
               <span className="text-[9px] font-mono-spec uppercase tracking-wider font-semibold text-[#3A4A2E] whitespace-nowrap">
                 · Best Seller
               </span>
@@ -139,9 +127,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         </div>
 
         {/* Product Imagery */}
-        <div
+        <button
           id={`product-card-img-${product.id}`}
-          className="relative aspect-square bg-[#EAE5D9] rounded-[3px] overflow-hidden flex items-center justify-center border border-[#9E9788] group-hover:border-[#3A4A2E] transition-colors duration-200"
+          type="button"
+          onClick={() => onSelectProduct?.(product.id)}
+          aria-label={`View ${product.name} details`}
+          className="relative w-full aspect-square bg-[#EAE5D9] rounded-[3px] overflow-hidden flex items-center justify-center border border-[#9E9788] group-hover:border-[#3A4A2E] transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A4A2E] block text-left"
         >
           <AegisImage
             src={image}
@@ -158,41 +149,49 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               </div>
             </div>
           </AegisImage>
-        </div>
+        </button>
 
-        {/* Product Details */}
+        {/* Product Details — Title, Actives & Concise Summary */}
         <div className="space-y-1.5 text-left">
-          <div className="flex flex-wrap items-center gap-1.5 pb-0.5">
-            <span className="text-[10px] font-mono-spec font-semibold tracking-wider uppercase text-[#3A4A2E]">
-              {product.concerns.slice(0, 2).join(" · ")}
-            </span>
-          </div>
-
           <h3
             id={`product-title-${product.id}`}
             className="font-serif-editorial text-lg font-normal text-[#121413] group-hover:text-[#3A4A2E] transition-colors leading-snug"
           >
-            {product.name}
+            <button
+              type="button"
+              onClick={() => onSelectProduct?.(product.id)}
+              className="text-left cursor-pointer hover:text-[#3A4A2E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3A4A2E] rounded-[2px]"
+            >
+              {product.name}
+            </button>
           </h3>
 
-          <p className="text-xs text-[#2D332E] font-medium">{product.subtitle}</p>
+          <p className="text-xs font-medium text-[#2D332E] leading-snug line-clamp-1">
+            {product.subtitle}
+          </p>
 
-          {(product.formulaSpec || product.volume || product.phLevel) && (
-            <p className="text-[10px] font-mono-spec text-[#3A4A2E] font-semibold tracking-wide leading-snug">
+          {product.formulaSpec && (
+            <p className="text-[10px] font-mono-spec text-[#3A4A2E] font-semibold tracking-wide line-clamp-1 pt-0.5">
               {product.formulaSpec}
-              {product.volume ? ` · ${product.volume}` : ""}
-              {product.phLevel ? ` · pH ${product.phLevel}` : ""}
             </p>
           )}
 
-          <p className="text-xs text-[#2D332E] pt-0.5 leading-relaxed">
-            {product.shortDescription}
-          </p>
+          {product.shortDescription && (
+            <p className="text-[11.5px] text-[#2D332E]/90 leading-relaxed line-clamp-2 pt-0.5">
+              {product.shortDescription}
+            </p>
+          )}
+
+          {product.volume && (
+            <p className="text-[10px] font-mono-spec text-[#4A504B] tracking-wide pt-0.5">
+              {product.volume.split('/')[0].trim()}
+            </p>
+          )}
         </div>
       </div>
 
       {/* Purchase Plan Toggle */}
-      <div className="mt-4 pt-3.5 border-t border-[#9E9788] space-y-2.5">
+      <div className="relative z-10 mt-4 pt-3.5 border-t border-[#9E9788] space-y-2.5">
         <div
           onClick={(e) => e.stopPropagation()}
           className="bg-[#EAE5D9] border border-[#9E9788] rounded-[3px] p-1.5 space-y-1.5"
@@ -278,7 +277,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             onClick={handleQuickAdd}
             className={`btn-liquid-olive px-3.5 sm:px-4 py-2.5 rounded-[3px] font-mono-spec text-[11px] uppercase tracking-wider font-semibold transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap min-h-[38px] ${
               isJustAdded
-                ? "bg-[#181A19] text-[#F7F5F0]"
+                ? "bg-[#2B3821] text-[#F7F5F0]"
                 : "bg-[#3A4A2E] hover:bg-[#2B3821] text-[#F7F5F0]"
             }`}
           >
@@ -296,6 +295,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </button>
         </div>
       </div>
-    </motion.div>
+    </motion.article>
   );
 };

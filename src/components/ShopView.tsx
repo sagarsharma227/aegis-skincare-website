@@ -4,7 +4,12 @@ import { PRODUCTS } from '../data/products';
 import { ProductCard } from './ProductCard';
 import { RecentlyViewed } from './RecentlyViewed';
 import { ProductComparisonModal } from './ProductComparisonModal';
-import { ShopFilters } from './ShopFilters';
+import {
+  ShopFilters,
+  IngredientFilterId,
+  SizeFilterId,
+  PriceFilterId
+} from './ShopFilters';
 import { ArrowUpDown, X, Layers } from 'lucide-react';
 import { AegisMonogram } from './AegisMonogram';
 import { motion, useReducedMotion } from 'motion/react';
@@ -22,7 +27,64 @@ interface ShopViewProps {
   recentlyViewedIds: string[];
 }
 
-const EDITORIAL_EASE = [0.16, 1, 0.3, 1] as const;
+const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
+
+const DAILY_MAINTENANCE_IDS = new Set([
+  'aegis-starter-bundle',
+  'aegis-wash',
+  'aegis-calm',
+  'aegis-hydra',
+  'aegis-recover',
+  'aegis-shield',
+  'aegis-shield-matte',
+  'aegis-shield-hydrate',
+  'aegis-after'
+]);
+
+const INGREDIENT_MATCHERS: Record<Exclude<IngredientFilterId, 'all'>, RegExp> = {
+  salicylic: /salicylic|bha/i,
+  niacinamide: /niacinamide|vitamin b3/i,
+  ceramides: /ceramide/i,
+  hyaluronic: /hyaluronic/i,
+  zinc: /zinc/i,
+  panthenol: /panthenol|pro-vitamin b5/i,
+  peptides: /peptide|matrixyl|eyeseryl/i,
+  azelaic: /azelaic|azeloyl|\bpad\b/i,
+  spf: /spf|uv filter|uv complex|broad[- ]spectrum/i
+};
+
+function matchesIngredient(product: Product, ingredient: IngredientFilterId): boolean {
+  if (ingredient === 'all') return true;
+  const regex = INGREDIENT_MATCHERS[ingredient];
+  const combined = [
+    product.formulaSpec,
+    product.fullIngredients,
+    ...(product.keyActives?.map((a) => `${a.name} ${a.role}`) || [])
+  ].join(' ');
+  return regex.test(combined);
+}
+
+function matchesSize(product: Product, size: SizeFilterId): boolean {
+  if (size === 'all') return true;
+  if (size === 'kit') return Boolean(product.isBundle || product.category === 'bundles');
+  const volMatch = product.volume?.match(/(\d+)\s*ml/i);
+  if (!volMatch) return false;
+  const ml = Number(volMatch[1]);
+  if (size === '15-30') return ml >= 15 && ml <= 30;
+  if (size === '50') return ml === 50;
+  if (size === '150') return ml === 150;
+  if (size === '250') return ml >= 200;
+  return true;
+}
+
+function matchesPrice(product: Product, priceFilter: PriceFilterId): boolean {
+  if (priceFilter === 'all') return true;
+  if (priceFilter === 'under-500') return product.price < 500;
+  if (priceFilter === '500-700') return product.price >= 500 && product.price <= 700;
+  if (priceFilter === '700-1000') return product.price > 700 && product.price <= 1000;
+  if (priceFilter === 'over-1500') return product.price > 1500;
+  return true;
+}
 
 export const ShopView: React.FC<ShopViewProps> = ({
   onSelectProduct,
@@ -35,9 +97,21 @@ export const ShopView: React.FC<ShopViewProps> = ({
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory>('all');
   const [selectedConcern, setSelectedConcern] = useState<SkinConcern>('all');
   const [selectedSkinType, setSelectedSkinType] = useState<string>('all');
+  const [selectedIngredient, setSelectedIngredient] = useState<IngredientFilterId>('all');
+  const [selectedSize, setSelectedSize] = useState<SizeFilterId>('all');
+  const [selectedPrice, setSelectedPrice] = useState<PriceFilterId>('all');
   const [sortBy, setSortBy] = useState<'featured' | 'bestsellers' | 'price-low' | 'price-high'>('featured');
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [isCompareOpen, setIsCompareOpen] = useState(false);
+
+  const resetAllFilters = () => {
+    setSelectedCategory('all');
+    setSelectedConcern('all');
+    setSelectedSkinType('all');
+    setSelectedIngredient('all');
+    setSelectedSize('all');
+    setSelectedPrice('all');
+  };
 
   const toggleCompare = (productId: string) => {
     setCompareIds((prev) => {
@@ -60,14 +134,32 @@ export const ShopView: React.FC<ShopViewProps> = ({
       const matchCat = selectedCategory === 'all' || p.category === selectedCategory;
       const matchCon =
         selectedConcern === 'all' ||
+        (selectedConcern === 'maintenance' && DAILY_MAINTENANCE_IDS.has(p.id)) ||
         p.concerns.includes(selectedConcern) ||
-        (selectedConcern === 'shaving' && (p.concerns.includes('barrier') || p.id.includes('after') || p.id.includes('shaving')));
+        (selectedConcern === 'shaving' &&
+          (p.concerns.includes('barrier') ||
+            p.id.includes('after') ||
+            p.id.includes('shaving')));
 
       const matchSkin =
         selectedSkinType === 'all' ||
-        (p.skinTypes && p.skinTypes.some((t) => t.toLowerCase().includes(selectedSkinType.toLowerCase())));
+        (p.skinTypes &&
+          p.skinTypes.some((t) =>
+            t.toLowerCase().includes(selectedSkinType.toLowerCase())
+          ));
 
-      return matchCat && matchCon && matchSkin;
+      const matchIngredient = matchesIngredient(p, selectedIngredient);
+      const matchSize = matchesSize(p, selectedSize);
+      const matchPrice = matchesPrice(p, selectedPrice);
+
+      return (
+        matchCat &&
+        matchCon &&
+        matchSkin &&
+        matchIngredient &&
+        matchSize &&
+        matchPrice
+      );
     });
 
     if (sortBy === 'price-low') {
@@ -92,54 +184,81 @@ export const ShopView: React.FC<ShopViewProps> = ({
         return b.reviewCount - a.reviewCount;
       });
     } else if (sortBy === 'featured') {
+      const FEATURED_ORDER = [
+        'aegis-clear-routine',
+        'aegis-starter-bundle',
+        'aegis-even-routine',
+        'aegis-purify',
+        'aegis-wash',
+        'aegis-calm',
+        'aegis-clear',
+        'aegis-repair',
+        'aegis-even',
+        'aegis-recover',
+        'aegis-hydra',
+        'aegis-matte',
+        'aegis-shield-matte',
+        'aegis-shield',
+        'aegis-shield-hydrate',
+        'aegis-after',
+        'aegis-eye',
+        'aegis-body-wash'
+      ];
+      const rank = new Map(FEATURED_ORDER.map((id, idx) => [id, idx]));
       result.sort((a, b) => {
-        if (a.id === 'aegis-starter-bundle' && b.id !== 'aegis-starter-bundle') return -1;
-        if (b.id === 'aegis-starter-bundle' && a.id !== 'aegis-starter-bundle') return 1;
-        if (a.id === 'aegis-clear-routine' && b.id !== 'aegis-clear-routine') return -1;
-        if (b.id === 'aegis-clear-routine' && a.id !== 'aegis-clear-routine') return 1;
-        if (a.isBundle && !b.isBundle) return -1;
-        if (!a.isBundle && b.isBundle) return 1;
-        return 0;
+        const ra = rank.get(a.id) ?? 999;
+        const rb = rank.get(b.id) ?? 999;
+        return ra - rb;
       });
     }
 
     return result;
-  }, [selectedCategory, selectedConcern, selectedSkinType, sortBy]);
+  }, [
+    selectedCategory,
+    selectedConcern,
+    selectedSkinType,
+    selectedIngredient,
+    selectedSize,
+    selectedPrice,
+    sortBy
+  ]);
 
   return (
     <div className="relative bg-transparent text-[#121413] min-h-screen py-12 lg:py-20 text-left overflow-hidden">
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+          initial={prefersReducedMotion ? false : { opacity: 0.85, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.3, ease: EDITORIAL_EASE }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.32, ease: EDITORIAL_EASE }}
           className="max-w-2xl text-left space-y-3"
         >
           <div className="inline-flex items-center gap-2 text-[10px] font-mono-spec tracking-[0.2em] uppercase text-[#3A4A2E] font-semibold">
-            <AegisMonogram size={14} showWordmark={false} color="#3A4A2E" />
-            <span>AEGIS FORMULATION INDEX</span>
+            <AegisMonogram size={14} showWordmark={false} decorative={true} color="#3A4A2E" />
+            <span>AEGIS PRODUCT LINEUP</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-serif-editorial font-normal text-[#121413] leading-tight">
-            Shop <span className="italic text-[#3A4A2E]">Formulations</span>
+            Shop <span className="italic text-[#3A4A2E]">Products</span>
           </h1>
           <p className="text-sm sm:text-base text-[#2D332E] leading-relaxed">
-            Purposeful formulas for the skin concerns that matter. Disclosed active concentrations at skin-friendly pH.
+            Simple formulas for daily skin health and targeted concerns—clear ingredient percentages at a gentle, skin-friendly pH.
           </p>
         </motion.div>
 
         <ShopFilters
           selectedCategory={selectedCategory}
-          onSelectCategory={(cat) => setSelectedCategory(cat)}
+          onSelectCategory={setSelectedCategory}
           selectedConcern={selectedConcern}
-          onSelectConcern={(con) => setSelectedConcern(con)}
+          onSelectConcern={setSelectedConcern}
           selectedSkinType={selectedSkinType}
-          onSelectSkinType={(type) => setSelectedSkinType(type)}
+          onSelectSkinType={setSelectedSkinType}
+          selectedIngredient={selectedIngredient}
+          onSelectIngredient={setSelectedIngredient}
+          selectedSize={selectedSize}
+          onSelectSize={setSelectedSize}
+          selectedPrice={selectedPrice}
+          onSelectPrice={setSelectedPrice}
           products={PRODUCTS}
-          onResetAll={() => {
-            setSelectedCategory('all');
-            setSelectedConcern('all');
-            setSelectedSkinType('all');
-          }}
+          onResetAll={resetAllFilters}
         />
 
         <div className="bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
@@ -188,11 +307,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
             </p>
             <button
               type="button"
-              onClick={() => {
-                setSelectedCategory('all');
-                setSelectedConcern('all');
-                setSelectedSkinType('all');
-              }}
+              onClick={resetAllFilters}
               className="btn-liquid-olive px-5 py-2.5 bg-[#3A4A2E] hover:bg-[#2B3821] text-[#F7F5F0] text-xs font-mono-spec uppercase rounded-[3px] cursor-pointer transition-colors"
             >
               CLEAR FILTERS
@@ -209,7 +324,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
                 transition: { staggerChildren: 0.04 }
               }
             }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch"
           >
             {filteredProducts.map((product) => (
               <motion.div
@@ -222,7 +337,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
                     transition: { duration: 0.28, ease: EDITORIAL_EASE }
                   }
                 }}
-                className="relative flex flex-col"
+                className="relative flex flex-col h-full"
               >
                 <ProductCard
                   product={product}

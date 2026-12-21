@@ -21,7 +21,19 @@
   ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/api/(.*)",
+      "destination": "/api/$1"
+    },
+    {
+      "source": "/products/:slug",
+      "destination": "/products/:slug/index.html"
+    },
+    {
+      "source": "/product/:slug",
+      "destination": "/products/:slug/index.html"
+    },
+    {
+      "source": "/((?!api/|assets/|images/|products/|product/|shop$|skin-analysis$|journal$|about$).*)",
       "destination": "/index.html"
     }
   ]

@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 import { CartItem, NavView, Product, PurchaseType, DeliveryFrequency } from '../types';
 import { PRODUCTS } from '../data/products';
 import {
@@ -54,31 +55,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     null
   );
   const [promoError, setPromoError] = useState<string | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
-
-  if (!isOpen) return null;
-
-  const freeShippingThreshold = 999;
-  const totals = calculateCartTotals(
-    items,
-    appliedPromo?.discountPercent || 0,
-    freeShippingThreshold
-  );
-  const hasSubscribedItem = hasSubscriptionItems(items);
-  const freeShippingProgress = totals.qualifiesFreeExpress
-    ? 100
-    : Math.min(100, Math.round((totals.subtotalAfterSubscriptions / freeShippingThreshold) * 100));
-  const amountToFreeShipping = totals.qualifiesFreeExpress
-    ? 0
-    : Math.max(0, freeShippingThreshold - totals.subtotalAfterSubscriptions);
+  useDialogFocus(isOpen, dialogRef, onClose);
 
   const routineUpsells = useMemo(() => {
     if (items.length === 0) return [];
@@ -114,6 +93,22 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     return picked;
   }, [items]);
 
+  if (!isOpen) return null;
+
+  const freeShippingThreshold = 999;
+  const totals = calculateCartTotals(
+    items,
+    appliedPromo?.discountPercent || 0,
+    freeShippingThreshold
+  );
+  const hasSubscribedItem = hasSubscriptionItems(items);
+  const freeShippingProgress = totals.qualifiesFreeExpress
+    ? 100
+    : Math.min(100, Math.round((totals.subtotalAfterSubscriptions / freeShippingThreshold) * 100));
+  const amountToFreeShipping = totals.qualifiesFreeExpress
+    ? 0
+    : Math.max(0, freeShippingThreshold - totals.subtotalAfterSubscriptions);
+
   const handleApplyPromo = (e: React.FormEvent) => {
     e.preventDefault();
     setPromoError(null);
@@ -138,10 +133,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       onClick={onClose}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label="Shopping Bag"
-        className="bg-[#F7F5F0] border-l border-[#9E9788] w-full max-w-md h-full flex flex-col justify-between shadow-2xl relative"
+        className="bg-[#F7F5F0] border-l border-[#8F8879] w-full max-w-md h-full flex flex-col justify-between shadow-2xl relative"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header */}

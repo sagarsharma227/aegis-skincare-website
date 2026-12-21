@@ -56,11 +56,21 @@ export const NewsletterSection: React.FC<NewsletterSectionProps> = ({ onSuccessT
     const cleanEmail = email.trim();
 
     try {
-      await fetch('/api/newsletter/subscribe', {
+      const response = await fetch('/api/newsletter/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: cleanEmail })
       });
+
+      if (!response.ok) {
+        const data = await response.json().catch(() => null);
+        const msg =
+          (data && typeof data.error === 'string' && data.error) ||
+          'Could not subscribe right now. Please try again shortly.';
+        setErrorMessage(msg);
+        setStatus('error');
+        return;
+      }
 
       setDispatchedEmail(cleanEmail);
       setStatus('success');
@@ -77,11 +87,8 @@ export const NewsletterSection: React.FC<NewsletterSectionProps> = ({ onSuccessT
         onSuccessToast(`Enrolled! Welcome dispatch sent to ${cleanEmail}`);
       }
     } catch {
-      setDispatchedEmail(cleanEmail);
-      setStatus('success');
-      if (onSuccessToast) {
-        onSuccessToast(`Enrolled! Welcome dispatch sent to ${cleanEmail}`);
-      }
+      setErrorMessage('Network error. Please check your connection and try again.');
+      setStatus('error');
     }
   };
 
@@ -106,9 +113,9 @@ export const NewsletterSection: React.FC<NewsletterSectionProps> = ({ onSuccessT
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] p-8 sm:p-12 text-center space-y-6 shadow-[0_18px_44px_-24px_rgba(18,20,19,0.22)]">
-          <div className="inline-flex items-center gap-2 text-[#3A4A2E] text-[10px] font-mono-spec tracking-[0.25em] uppercase font-semibold">
-            <AegisMonogram size={14} showWordmark={false} color="#3A4A2E" />
-            <span>DISPATCHES &amp; FORMULATION ARCHIVE</span>
+          <div className="inline-flex items-center gap-2 text-[#314026] text-[10px] font-mono-spec tracking-[0.25em] uppercase font-semibold">
+            <AegisMonogram size={14} showWordmark={false} color="#314026" decorative={true} />
+            <span>MONTHLY SKINCARE NOTES</span>
           </div>
 
           <div className="space-y-3">
@@ -213,6 +220,7 @@ export const NewsletterSection: React.FC<NewsletterSectionProps> = ({ onSuccessT
                 {isInvalid && (
                   <motion.div
                     id="newsletter-email-error"
+                    role="alert"
                     initial={{ opacity: 0, y: -4 }}
                     animate={{ opacity: 1, y: 0 }}
                     className="flex items-center gap-1.5 text-[11px] font-mono-spec text-[#9E382B] pt-1 pl-0.5"

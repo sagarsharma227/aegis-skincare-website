@@ -5,6 +5,7 @@ interface BrandLogoProps {
   size?: number;
   strokeWidth?: number;
   showWordmark?: boolean;
+  compactMobile?: boolean;
   className?: string;
 }
 
@@ -18,13 +19,14 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   size = 34,
   strokeWidth = 1.9,
   showWordmark = true,
+  compactMobile = false,
   className = ''
 }) => {
   const inkColor = variant === 'light' ? '#F7F5F0' : '#0B0D0C';
 
   return (
     <span
-      className={`inline-flex items-center gap-3 select-none group opacity-100 ${className}`}
+      className={`inline-flex items-center ${compactMobile ? 'gap-1.5 sm:gap-3' : 'gap-3'} select-none group opacity-100 ${className}`}
       aria-hidden="true"
     >
       {/* Architectural Chamfered Double-Lined Shield + Geometric 'A' Monogram */}
@@ -35,7 +37,9 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
-        className="shrink-0 transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+        className={`shrink-0 transition-transform duration-300 ease-out group-hover:scale-[1.03] ${
+          compactMobile ? 'w-[24px] h-[24px] sm:w-[30px] sm:h-[30px]' : ''
+        }`}
       >
         <path
           d="M10 4H38L42 8V27.5C42 34.8 34.2 40.4 24 44.5C13.8 40.4 6 34.8 6 27.5V8L10 4Z"
@@ -67,26 +71,34 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       {showWordmark && (
         <span className="flex flex-col items-center justify-center leading-none text-center">
           <span
-            className="font-serif-editorial text-[19px] tracking-[0.26em] mr-[-0.26em] font-bold uppercase leading-none opacity-100"
+            className={`font-serif-editorial font-bold uppercase leading-none opacity-100 ${
+              compactMobile
+                ? 'text-[14px] sm:text-[19px] tracking-[0.18em] sm:tracking-[0.26em] mr-[-0.18em] sm:mr-[-0.26em]'
+                : 'text-[19px] tracking-[0.26em] mr-[-0.26em]'
+            }`}
             style={{ color: inkColor }}
           >
             AEGIS
           </span>
-          <span className="flex items-center justify-center gap-1.5 mt-1">
+          <span className={`flex items-center justify-center ${compactMobile ? 'gap-1 sm:gap-1.5 mt-0.5 sm:mt-1' : 'gap-1.5 mt-1'}`}>
             <span
               aria-hidden="true"
-              className="h-[1.5px] w-3 opacity-100"
+              className={`h-[1.5px] opacity-100 ${compactMobile ? 'w-2 sm:w-3' : 'w-3'}`}
               style={{ backgroundColor: inkColor }}
             />
             <span
-              className="font-mono-spec text-[8.5px] tracking-[0.42em] mr-[-0.42em] font-bold uppercase leading-none opacity-100"
+              className={`font-mono-spec font-bold uppercase leading-none opacity-100 ${
+                compactMobile
+                  ? 'text-[7px] sm:text-[8.5px] tracking-[0.28em] sm:tracking-[0.42em] mr-[-0.28em] sm:mr-[-0.42em]'
+                  : 'text-[8.5px] tracking-[0.42em] mr-[-0.42em]'
+              }`}
               style={{ color: inkColor }}
             >
               MEN
             </span>
             <span
               aria-hidden="true"
-              className="h-[1.5px] w-3 opacity-100"
+              className={`h-[1.5px] opacity-100 ${compactMobile ? 'w-2 sm:w-3' : 'w-3'}`}
               style={{ backgroundColor: inkColor }}
             />
           </span>

@@ -1,11 +1,14 @@
 import { useEffect } from 'react';
 import { PRODUCTS } from '../data/products';
-import { JOURNAL_ARTICLES } from '../data/journal';
 import { resolveProductImage } from '../utils/productImages';
 
-/**
- * Preloads an image into browser cache using new Image()
- */
+const HERO_PRODUCT_IDS = [
+  'aegis-clear-routine',
+  'aegis-purify',
+  'aegis-clear',
+  'aegis-shield-matte'
+] as const;
+
 const preloadImage = (src: string): Promise<void> => {
   return new Promise((resolve) => {
     if (!src) {
@@ -20,18 +23,15 @@ const preloadImage = (src: string): Promise<void> => {
 };
 
 /**
- * Preloads static bundled product and journal images once on mount for instant, zero-lag display.
+ * Eagerly preloads only immediate Home/Hero images on mount.
+ * Below-the-fold, Shop, and Journal images load lazily on demand.
  */
 export const useAssetPreload = () => {
   useEffect(() => {
-    PRODUCTS.forEach((product) => {
-      preloadImage(resolveProductImage(product.id, product.image));
-    });
-
-    JOURNAL_ARTICLES.forEach((article) => {
-      if (article.image) {
-        preloadImage(article.image);
-      }
+    HERO_PRODUCT_IDS.forEach((id) => {
+      const product = PRODUCTS.find((p) => p.id === id);
+      const src = resolveProductImage(id, product?.image);
+      preloadImage(src);
     });
   }, []);
 };

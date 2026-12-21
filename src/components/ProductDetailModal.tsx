@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React, { useRef, useState } from "react";
 import { Product, PurchaseType, DeliveryFrequency } from "../types";
 import { X, Share2, Check, ExternalLink } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { ProductDetailContent } from "./ProductDetailContent";
 import { getProductPath, SITE_ORIGIN } from "../utils/seoRoutes";
+import { useDialogFocus } from "../hooks/useDialogFocus";
 
 interface ProductDetailModalProps {
   product: Product;
@@ -35,14 +36,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 }) => {
   const prefersReducedMotion = !!useReducedMotion();
   const [copiedLink, setCopiedLink] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [onClose]);
+  useDialogFocus(true, dialogRef, onClose);
 
   const handleShareLink = async () => {
     const shareUrl =
@@ -79,6 +75,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
       onClick={onClose}
     >
       <motion.div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label={product.name}

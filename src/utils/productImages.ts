@@ -1,63 +1,64 @@
-// Static product image registry ensuring instant synchronous image availability
+// Only eager-import immediate above-the-fold Home/Hero product images.
+// All other catalog images load lazily from /images/products/<id>.jpg on scroll/navigation/hover.
 import purifyImg from '../assets/products/aegis-purify.jpg';
 import clearImg from '../assets/products/aegis-clear.jpg';
 import shieldMatteImg from '../assets/products/aegis-shield-matte.jpg';
-import shieldImg from '../assets/products/aegis-shield.jpg';
-import repairImg from '../assets/products/aegis-repair.jpg';
-import washImg from '../assets/products/aegis-wash.jpg';
-import recoverImg from '../assets/products/aegis-recover.jpg';
-import brightImg from '../assets/products/aegis-bright.jpg';
-import eyeImg from '../assets/products/aegis-eye.jpg';
-import calmImg from '../assets/products/aegis-calm.jpg';
-import matteImg from '../assets/products/aegis-matte.jpg';
-import hydrateImg from '../assets/products/aegis-hydrate.jpg';
-import hydraImg from '../assets/products/aegis-hydra.jpg';
-import afterImg from '../assets/products/aegis-after.jpg';
-import bodyWashImg from '../assets/products/aegis-body-wash.jpg';
-import barrierImg from '../assets/products/aegis-barrier.jpg';
-import evenImg from '../assets/products/aegis-even.jpg';
-import spotImg from '../assets/products/aegis-spot.jpg';
-import shieldHydrateImg from '../assets/products/aegis-shield-hydrate.jpg';
-import shavingRecoveryImg from '../assets/products/aegis-shaving-recovery.jpg';
 import clearRoutineImg from '../assets/products/aegis-clear-routine.jpg';
-import starterBundleImg from '../assets/products/aegis-starter-bundle.jpg';
-import oilControlSetImg from '../assets/products/aegis-oil-control-set.jpg';
-import barrierResetImg from '../assets/products/aegis-barrier-reset.jpg';
-import brightRoutineImg from '../assets/products/aegis-bright-routine.jpg';
-import evenRoutineImg from '../assets/products/aegis-even-routine.jpg';
 
 export const STATIC_PRODUCT_IMAGES: Record<string, string> = {
   'aegis-purify': purifyImg,
   'aegis-clear': clearImg,
   'aegis-shield-matte': shieldMatteImg,
-  'aegis-shield': shieldMatteImg || shieldImg,
-  'aegis-repair': repairImg,
-  'aegis-wash': washImg,
-  'aegis-recover': recoverImg,
-  'aegis-bright': brightImg,
-  'aegis-eye': eyeImg,
-  'aegis-calm': calmImg,
-  'aegis-matte': matteImg,
-  'aegis-hydrate': hydrateImg,
-  'aegis-hydra': hydraImg,
-  'aegis-after': afterImg,
-  'aegis-body-wash': bodyWashImg,
-  'aegis-barrier': barrierImg,
-  'aegis-even': evenImg,
-  'aegis-spot': spotImg,
-  'aegis-shield-hydrate': shieldHydrateImg,
-  'aegis-shaving-recovery': shavingRecoveryImg,
-  'aegis-clear-routine': clearRoutineImg,
-  'aegis-starter-bundle': starterBundleImg,
-  'aegis-oil-control-set': oilControlSetImg,
-  'aegis-barrier-reset': barrierResetImg,
-  'aegis-bright-routine': brightRoutineImg,
-  'aegis-even-routine': evenRoutineImg,
+  'aegis-clear-routine': clearRoutineImg
 };
+
+const KNOWN_PRODUCT_SLUGS = new Set([
+  'aegis-purify',
+  'aegis-clear',
+  'aegis-shield-matte',
+  'aegis-shield',
+  'aegis-repair',
+  'aegis-wash',
+  'aegis-recover',
+  'aegis-bright',
+  'aegis-eye',
+  'aegis-calm',
+  'aegis-matte',
+  'aegis-hydrate',
+  'aegis-hydra',
+  'aegis-after',
+  'aegis-body-wash',
+  'aegis-barrier',
+  'aegis-even',
+  'aegis-spot',
+  'aegis-shield-hydrate',
+  'aegis-shaving-recovery',
+  'aegis-clear-routine',
+  'aegis-starter-bundle',
+  'aegis-oil-control-set',
+  'aegis-barrier-reset',
+  'aegis-bright-routine',
+  'aegis-even-routine'
+]);
+
+const BUNDLE_SLUGS = new Set([
+  'aegis-clear-routine',
+  'aegis-starter-bundle',
+  'aegis-oil-control-set',
+  'aegis-barrier-reset',
+  'aegis-bright-routine',
+  'aegis-even-routine'
+]);
+
+const preloadedUrls = new Set<string>();
+
+function getCatalogImagePath(slug: string): string {
+  return BUNDLE_SLUGS.has(slug) ? `/images/bundles/${slug}.jpg` : `/images/products/${slug}.jpg`;
+}
 
 /**
  * Synchronous, fail-safe product image resolver.
- * Always returns a valid, immediately accessible image URL.
+ * Hero images use eager bundled assets; non-hero catalog images resolve lazily via /images/products/ or /images/bundles/.
  */
 export function resolveProductImage(productId?: string, currentUrl?: string): string {
   if (productId) {
@@ -65,10 +66,12 @@ export function resolveProductImage(productId?: string, currentUrl?: string): st
     if (STATIC_PRODUCT_IMAGES[cleanId]) {
       return STATIC_PRODUCT_IMAGES[cleanId];
     }
+    if (KNOWN_PRODUCT_SLUGS.has(cleanId)) {
+      return getCatalogImagePath(cleanId);
+    }
   }
 
   if (currentUrl) {
-    // If it's a bundled asset URL or data/blob, use it directly
     if (
       currentUrl.startsWith('data:') ||
       currentUrl.startsWith('blob:') ||
@@ -77,10 +80,12 @@ export function resolveProductImage(productId?: string, currentUrl?: string): st
       return currentUrl;
     }
 
-    // Try matching filename to known static product image
-    const fileName = currentUrl.split('/').pop()?.replace(/\.jpg|\.png/i, '');
+    const fileName = currentUrl.split('/').pop()?.replace(/\.(jpg|jpeg|png|webp)$/i, '').toLowerCase();
     if (fileName && STATIC_PRODUCT_IMAGES[fileName]) {
       return STATIC_PRODUCT_IMAGES[fileName];
+    }
+    if (fileName && KNOWN_PRODUCT_SLUGS.has(fileName)) {
+      return getCatalogImagePath(fileName);
     }
 
     if (!currentUrl.includes('unsplash.com') && !currentUrl.includes('/art-')) {
@@ -89,8 +94,21 @@ export function resolveProductImage(productId?: string, currentUrl?: string): st
   }
 
   if (productId) {
-    return `/${productId}.jpg`;
+    return getCatalogImagePath(productId.toLowerCase().trim());
   }
 
   return purifyImg;
+}
+
+/**
+ * Light on-demand hover/intent preload helper for lazy product images.
+ */
+export function preloadProductImage(productId?: string, currentUrl?: string): void {
+  if (typeof window === 'undefined') return;
+  const resolved = resolveProductImage(productId, currentUrl);
+  if (!resolved || preloadedUrls.has(resolved)) return;
+  preloadedUrls.add(resolved);
+  const img = new Image();
+  img.decoding = 'async';
+  img.src = resolved;
 }

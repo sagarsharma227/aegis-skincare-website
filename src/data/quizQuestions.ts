@@ -207,9 +207,9 @@ export function calculateQuizResults(answers: Record<number, string>): QuizDiagn
   let sensitivityScore = 35;
   let mainIssue = 'Occasional T-zone shine & everyday urban exposure';
   let priorityTitle = 'BALANCE & PROTECT';
-  let priorityDescription = 'Maintain steady hydration while fortifying the acid mantle and shielding skin from daily daytime UV rays.';
+  let priorityDescription = 'Keep skin steadily hydrated while protecting its natural pH balance and shielding it from daily UV rays.';
   let targetActives = ['3:1:1 Ceramides', 'pH 5.5 Amino Acids', 'Broad-Spectrum SPF 50 PA++++'];
-  let recommendedProductIds = ['aegis-starter-bundle', 'aegis-wash', 'aegis-hydra', 'aegis-shield-matte'];
+  let recommendedProductIds = ['aegis-starter-bundle', 'aegis-wash', 'aegis-hydra', 'aegis-shield'];
 
   if (q1 === 'oily-all' || q2 === 'breakouts' || q2 === 'oil-control') {
     skinType = 'Oily + Congestion-Prone';
@@ -218,7 +218,7 @@ export function calculateQuizResults(answers: Record<number, string>): QuizDiagn
     sensitivityScore = 42;
     mainIssue = 'Excess surface oil and clogged pores';
     priorityTitle = 'CONTROL CONGESTION';
-    priorityDescription = 'Dissolve trapped sebum with lipophilic BHA and regulate surface oil appearance with 10% Niacinamide without stripping your moisture barrier.';
+    priorityDescription = 'Clear trapped oil inside pores with oil-soluble BHA and calm excess shine with 10% Niacinamide without drying out your skin barrier.';
     targetActives = ['2.0% Salicylic Acid (BHA)', '10.0% Niacinamide', '1.0% Zinc PCA', 'Apple Amino Acids'];
     recommendedProductIds = ['aegis-clear-routine', 'aegis-clear', 'aegis-purify', 'aegis-shield-matte'];
   } else if (q1 === 'tight-dry' || q2 === 'razor-burn' || q3 === 'shave-daily') {
@@ -228,7 +228,7 @@ export function calculateQuizResults(answers: Record<number, string>): QuizDiagn
     sensitivityScore = 78;
     mainIssue = 'Post-shave sensitivity and low moisture retention';
     priorityTitle = 'RESTORE THE BARRIER';
-    priorityDescription = 'Replenish lost intercellular lipids with biomimetic 3:1:1 Ceramides and soothe shaving friction with Centella and Ectoin.';
+    priorityDescription = 'Refill your skin’s natural protective fats with skin-matching 3:1:1 Ceramides and soothe shaving friction with Centella and Ectoin.';
     targetActives = ['3:1:1 Biomimetic Ceramides', 'Polyglutamic Acid', 'Apple Amino Acids', '1.0% Ectoin'];
     recommendedProductIds = ['aegis-repair', 'aegis-recover', 'aegis-wash', 'aegis-shield-matte'];
   } else if (q2 === 'daily-armor') {
@@ -238,9 +238,9 @@ export function calculateQuizResults(answers: Record<number, string>): QuizDiagn
     sensitivityScore = 30;
     mainIssue = 'Daily sun exposure, blue light, and environmental protection';
     priorityTitle = 'DAILY DEFENSE';
-    priorityDescription = 'Keep skin resilient with broad-spectrum photoprotection, antioxidant green tea, and barrier-conscious cleansing.';
+    priorityDescription = 'Keep skin resilient with daily broad-spectrum sun protection, antioxidant green tea, and gentle cleansing.';
     targetActives = ['Broad-Spectrum SPF 50 PA++++', '1.0% Ectoin', 'Oil-Control Polymer Matrix', 'Zero White Cast'];
-    recommendedProductIds = ['aegis-starter-bundle', 'aegis-shield-matte', 'aegis-clear', 'aegis-wash'];
+    recommendedProductIds = ['aegis-starter-bundle', 'aegis-shield', 'aegis-clear', 'aegis-wash'];
   }
 
   return {

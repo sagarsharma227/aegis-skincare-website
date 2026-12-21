@@ -13,8 +13,8 @@ export const CLEANSERS: Product[] = [
     concerns: ['oil', 'acne', 'redness'],
     skinTypes: ['Oily', 'Combination', 'Normal', 'Sensitive'],
     subcategory: 'Gel-to-Foam Cleanser',
-    price: 499,
-    originalPrice: 599,
+    price: 399,
+    originalPrice: 499,
     rating: 4.8,
     reviewCount: 215,
     volume: '150 ml / 5.1 fl. oz.',
@@ -39,7 +39,7 @@ export const CLEANSERS: Product[] = [
         name: 'Panthenol (Pro-Vitamin B5)',
         concentration: '1.5%',
         role: 'Barrier Protection',
-        mechanism: 'Maintains stratum corneum hydration during cleansing.'
+        mechanism: 'Keeps the outer skin layer hydrated while you wash.'
       },
       {
         name: 'Salicylic Acid (BHA)',
@@ -101,7 +101,7 @@ export const CLEANSERS: Product[] = [
       },
       {
         question: 'Will this cause dry patches?',
-        answer: 'No. Formulated at physiological pH 5.5 with Pro-Vitamin B5 to protect the acid mantle.'
+        answer: 'No. Balanced at skin-friendly pH 5.5 with Pro-Vitamin B5 to protect your natural moisture barrier.'
       }
     ],
     image: '/aegis-wash.jpg',
@@ -124,15 +124,15 @@ export const CLEANSERS: Product[] = [
     concerns: ['acne', 'oil'],
     skinTypes: ['Oily', 'Acne-Prone', 'Combination'],
     subcategory: 'Targeted Gel Cleanser',
-    price: 529,
-    originalPrice: 649,
+    price: 429,
+    originalPrice: 549,
     rating: 4.9,
     reviewCount: 178,
     volume: '150 ml / 5.1 fl. oz.',
     phLevel: 'pH 5.0',
     badges: ['ACNE DEFENSE', 'OIL CONTROL'],
     shortDescription: 'Active clarifying gel wash engineered for breakout-prone and congested skin in humid conditions.',
-    whyItExists: 'Men’s skin produces up to twice the sebum of women’s skin, leading to clogged follicular infundibula. AEGIS PURIFY delivers therapeutic 1.5% salicylic acid inside pores alongside sebum-regulating Zinc PCA.',
+    whyItExists: 'Men’s skin naturally produces more oil, which easily clogs pores. AEGIS PURIFY brings 1.5% salicylic acid inside pores alongside oil-balancing Zinc PCA.',
     whatItDoes: 'Penetrates oil-clogged pores, breaks up dead skin debris, and helps control active blemishes and midday shine.',
     benefits: [
       'Dissolves pore-clogging sebum deep within facial pores and follicles',
@@ -150,7 +150,7 @@ export const CLEANSERS: Product[] = [
         name: 'Zinc PCA',
         concentration: '1.0%',
         role: 'Sebum Regulator & Purifier',
-        mechanism: 'Normalizes sebaceous secretion and balances the follicular microbiome.'
+        mechanism: 'Helps balance excess oil and keeps pores clearer.'
       },
       {
         name: 'Camellia Sinensis (Green Tea)',
@@ -231,8 +231,8 @@ export const CLEANSERS: Product[] = [
     concerns: ['dehydration', 'redness', 'barrier'],
     skinTypes: ['Dry', 'Sensitive', 'Normal'],
     subcategory: 'Lotion Cleanser',
-    price: 549,
-    originalPrice: 649,
+    price: 449,
+    originalPrice: 549,
     rating: 4.9,
     reviewCount: 134,
     volume: '150 ml / 5.1 fl. oz.',
@@ -251,7 +251,7 @@ export const CLEANSERS: Product[] = [
         name: 'Ceramide Complex (NP, AP, EOP)',
         concentration: '1.5%',
         role: 'Lipid Replenishment',
-        mechanism: 'Restores essential intercellular lipids while cleansing.'
+        mechanism: 'Helps replace lost protective moisture fats as you wash.'
       },
       {
         name: 'Colloidal Oat Flour',
@@ -263,7 +263,7 @@ export const CLEANSERS: Product[] = [
         name: 'Panthenol (Pro-Vitamin B5)',
         concentration: '2.0%',
         role: 'Hydrating Humectant',
-        mechanism: 'Retains moisture in the stratum corneum.'
+        mechanism: 'Locks moisture into the outer layer of skin.'
       }
     ],
     beforeYouBuy: {
