@@ -186,16 +186,9 @@ export const FrequentlyAskedQuestions: React.FC<FrequentlyAskedQuestionsProps> =
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-6"
         >
           <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-[10px] font-mono-spec tracking-[0.2em] uppercase text-[#3A4A2E] font-semibold">
-              <HelpCircle className="w-3.5 h-3.5" />
-              <span>FAQ · DIRECT ANSWERS</span>
-            </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif-editorial font-normal text-[#121413] leading-[1.15] tracking-tight">
               FAQ
             </h2>
-            <p className="text-sm sm:text-base text-[#2D332E] leading-relaxed">
-              Straightforward, grounded clarifications on active ingredient percentages, layering order, and daily shave care.
-            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 text-xs font-mono-spec">
@@ -321,11 +314,9 @@ export const FrequentlyAskedQuestions: React.FC<FrequentlyAskedQuestionsProps> =
                       <span className="block text-base sm:text-lg font-serif-editorial text-[#121413] font-normal leading-snug">
                         {faq.question}
                       </span>
-                      {!isOpen && (
-                        <span className="block text-xs text-[#2D332E] pt-0.5 leading-relaxed">
-                          {faq.shortAnswer}
-                        </span>
-                      )}
+                      <span className="block text-xs text-[#2D332E] pt-0.5 leading-relaxed">
+                        {faq.shortAnswer}
+                      </span>
                     </span>
                     <span
                       className={`p-1.5 rounded-[3px] transition-transform duration-200 mt-1 shrink-0 border inline-flex items-center justify-center ${
@@ -349,12 +340,6 @@ export const FrequentlyAskedQuestions: React.FC<FrequentlyAskedQuestionsProps> =
                         className="overflow-hidden"
                       >
                         <div className="px-5 sm:px-6 pb-6 pt-3 border-t border-[#9E9788] space-y-4">
-                          <div className="p-3.5 bg-[#EAE5D9] border border-[#9E9788] rounded-[3px] text-xs text-[#121413] font-normal leading-relaxed">
-                            <strong className="font-mono-spec uppercase text-[10px] text-[#3A4A2E] block mb-1 tracking-wider">
-                              Key Takeaway
-                            </strong>
-                            {faq.shortAnswer}
-                          </div>
 
                           <div className="space-y-3 text-xs sm:text-sm text-[#2D332E] leading-relaxed">
                             {faq.detailedAnswer.map((para, pIdx) => (

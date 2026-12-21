@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
-import { AegisMonogram } from './AegisMonogram';
 import { Check, AlertCircle, ArrowRight } from 'lucide-react';
 
 interface NewsletterSectionProps {
@@ -113,11 +112,6 @@ export const NewsletterSection: React.FC<NewsletterSectionProps> = ({ onSuccessT
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] p-8 sm:p-12 text-center space-y-6 shadow-[0_18px_44px_-24px_rgba(18,20,19,0.22)]">
-          <div className="inline-flex items-center gap-2 text-[#314026] text-[10px] font-mono-spec tracking-[0.25em] uppercase font-semibold">
-            <AegisMonogram size={14} showWordmark={false} color="#314026" decorative={true} />
-            <span>MONTHLY SKINCARE NOTES</span>
-          </div>
-
           <div className="space-y-3">
             <h2 className="text-3xl sm:text-4xl font-serif-editorial font-normal text-[#121413] leading-tight">
               Monthly Field Notes.
@@ -142,13 +136,10 @@ export const NewsletterSection: React.FC<NewsletterSectionProps> = ({ onSuccessT
                 </div>
                 <div className="space-y-1.5">
                   <h3 className="text-base font-serif-editorial text-[#121413] font-medium">
-                    Welcome Dispatch Sent
+                    Subscribed
                   </h3>
                   <p className="text-xs font-mono-spec text-[#3A4A2E] font-semibold break-all">
-                    ✓ Enrolled &amp; dispatched to {dispatchedEmail}
-                  </p>
-                  <p className="text-[11px] text-[#2D332E] pt-1 leading-relaxed">
-                    Vol. 01 (Daily Barrier Care &amp; Simple Routines) has been delivered to your inbox.
+                    {dispatchedEmail}
                   </p>
                 </div>
                 <div className="pt-2">

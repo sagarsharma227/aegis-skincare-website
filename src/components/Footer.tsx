@@ -1,7 +1,6 @@
 import React from 'react';
 import { NavView } from '../types';
 import { BrandLogo } from './BrandLogo';
-import { ShieldCheck, Droplets, Truck } from 'lucide-react';
 
 interface FooterProps {
   setCurrentView: (view: NavView) => void;
@@ -64,20 +63,6 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, onOpenTrustPolic
             <p className="text-xs font-sans text-[#EAE5D9] max-w-sm leading-relaxed font-normal">
               Simple, science-backed skincare made for men&apos;s daily skin needs. Balanced at skin-friendly pH 5.0–5.5 with every ingredient listed and zero added fragrance.
             </p>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] font-mono-spec text-[#9CAF88] font-semibold pt-1">
-              <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#9CAF88]" />
-                <span>100% Ingredient Transparency</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Droplets className="w-3.5 h-3.5 text-[#9CAF88]" />
-                <span>Fragrance-Free</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Truck className="w-3.5 h-3.5 text-[#9CAF88]" />
-                <span>Free Shipping ₹999+</span>
-              </span>
-            </div>
           </div>
 
           <nav aria-label="Footer Shop Navigation" className="space-y-4">
@@ -212,7 +197,7 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, onOpenTrustPolic
         </div>
 
         <div className="pt-8 border-t border-[#525F76]/50 flex flex-col sm:flex-row justify-between items-center gap-4 text-[10px] font-mono-spec text-[#EAE5D9] uppercase tracking-widest">
-          <p>&copy; 2026 AEGIS MEN · SCIENCE × SIMPLICITY. ALL RIGHTS RESERVED.</p>
+          <p>&copy; 2026 AEGIS MEN. ALL RIGHTS RESERVED.</p>
           <div className="flex gap-6 shrink-0">
             <button
               type="button"

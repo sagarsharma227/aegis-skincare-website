@@ -49,7 +49,7 @@ export const BrandPhilosophy: React.FC = () => {
             Built Around The Essentials
           </h2>
           <p className="font-sans text-[#3A4A2E] text-sm sm:text-base font-medium">
-            Science × Simplicity — proven ingredients made easy to understand and use every day.
+            Proven ingredients made easy to understand and use every day.
           </p>
         </div>
 

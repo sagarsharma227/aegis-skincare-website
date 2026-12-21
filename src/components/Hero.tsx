@@ -25,7 +25,7 @@ const CINEMATIC_ORBIT_TRANSITION = {
   duration: 0.28,
   ease: CINEMATIC_ORBIT_EASE
 };
-const HERO_SHUFFLE_INTERVAL_MS = 2000;
+const HERO_SHUFFLE_INTERVAL_MS = 1600;
 const HERO_ENTRANCE_DURATION = 0.24;
 const HERO_ENTRANCE_STAGGER = 0.035;
 
@@ -59,7 +59,6 @@ interface HeroPedestalCardProps {
   prefersReducedMotion: boolean;
   onFocusBottle: (index: number) => void;
   onSelectProduct?: (productId: string) => void;
-  onHoverChange: (hovered: boolean) => void;
 }
 
 const HeroPedestalCard: React.FC<HeroPedestalCardProps> = ({
@@ -71,8 +70,7 @@ const HeroPedestalCard: React.FC<HeroPedestalCardProps> = ({
   product,
   prefersReducedMotion,
   onFocusBottle,
-  onSelectProduct,
-  onHoverChange
+  onSelectProduct
 }) => {
   const image = resolveProductImage(product.id, product.image);
   const pointerStartRef = useRef<{ x: number; y: number } | null>(null);
@@ -114,7 +112,6 @@ const HeroPedestalCard: React.FC<HeroPedestalCardProps> = ({
   };
 
   const handleCardPointerLeave = () => {
-    onHoverChange(false);
     cardPointerX.set(0);
     cardPointerY.set(0);
   };
@@ -160,14 +157,12 @@ const HeroPedestalCard: React.FC<HeroPedestalCardProps> = ({
       animate={targetTransform}
       transition={prefersReducedMotion ? { duration: 0.16 } : CINEMATIC_ORBIT_TRANSITION}
       onMouseEnter={() => {
-        onHoverChange(true);
         if (canHoverPointer && !prefersReducedMotion && isSpotlight) {
           setHoverSheenKey((k) => k + 1);
         }
       }}
       onMouseLeave={handleCardPointerLeave}
       onPointerMove={handleCardPointerMove}
-      onPointerDown={() => onHoverChange(true)}
       className="absolute left-1/2 top-4 sm:top-6 -translate-x-1/2 w-[184px] sm:w-[228px] md:w-[248px] lg:w-[282px] flex flex-col items-center will-change-transform"
     >
       {/* Brisk, subtle 4px vertical breathing float strictly on centered focal bottle */}
@@ -193,7 +188,6 @@ const HeroPedestalCard: React.FC<HeroPedestalCardProps> = ({
           <button
             type="button"
             onPointerDown={(e) => {
-              onHoverChange(true);
               pointerStartRef.current = { x: e.clientX, y: e.clientY };
             }}
             onClick={(e) => {
@@ -312,7 +306,6 @@ export const Hero: React.FC<HeroProps> = ({
 
   const [activeSpotlightIndex, setActiveSpotlightIndex] = useState(1);
   const [manualResetNonce, setManualResetNonce] = useState(0);
-  const [isStageHovered, setIsStageHovered] = useState(false);
   const [isStageFocused, setIsStageFocused] = useState(false);
   const [isDesktop, setIsDesktop] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 768 : true
@@ -342,14 +335,9 @@ export const Hero: React.FC<HeroProps> = ({
     };
   }, []);
 
-  // Auto-advance carousel with clean pause-on-hover, pause-on-focus, pause-while-modal-open, and timer reset on manual selection
+  // Auto-advance carousel continuously even when hovered; only pause on focus, reduced motion, or open modals
   useEffect(() => {
-    if (
-      prefersReducedMotion ||
-      isStageHovered ||
-      isStageFocused ||
-      isCarouselPaused
-    ) {
+    if (prefersReducedMotion || isStageFocused || isCarouselPaused) {
       return;
     }
 
@@ -360,7 +348,6 @@ export const Hero: React.FC<HeroProps> = ({
     return () => window.clearInterval(timer);
   }, [
     prefersReducedMotion,
-    isStageHovered,
     isStageFocused,
     isCarouselPaused,
     activeSpotlightIndex,
@@ -575,8 +562,6 @@ export const Hero: React.FC<HeroProps> = ({
             ease: CINEMATIC_ORBIT_EASE
           }}
           style={prefersReducedMotion ? undefined : { y: stageY }}
-          onMouseEnter={() => setIsStageHovered(true)}
-          onMouseLeave={() => setIsStageHovered(false)}
           onFocusCapture={() => setIsStageFocused(true)}
           onBlurCapture={(e) => {
             if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
@@ -603,11 +588,6 @@ export const Hero: React.FC<HeroProps> = ({
               backgroundSize: '40px 40px'
             }}
           />
-
-          {/* Clean Compact Stage Top Label */}
-          <div className="relative z-20 flex items-center justify-between gap-3 pb-4 border-b border-[#3E453D] text-[10px] font-mono-spec uppercase tracking-[0.2em]">
-            <span className="text-[#9CAF88] font-semibold">THE HERO KIT · CLEAR ROUTINE</span>
-          </div>
 
           {/* Precision Corner Stage Brackets */}
           <span aria-hidden="true" className="pointer-events-none absolute top-2.5 left-2.5 w-3 h-3 border-t border-l border-[#9CAF88]/55 z-20" />
@@ -689,7 +669,6 @@ export const Hero: React.FC<HeroProps> = ({
                 prefersReducedMotion={prefersReducedMotion}
                 onFocusBottle={handleManualSelectIndex}
                 onSelectProduct={onSelectProduct}
-                onHoverChange={setIsStageHovered}
               />
             ))}
           </div>

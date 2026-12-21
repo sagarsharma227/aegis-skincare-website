@@ -495,9 +495,6 @@ export const ProductDetailContent: React.FC<ProductDetailContentProps> = ({
                 <MapPin className="w-3.5 h-3.5 text-[#3A4A2E]" />
                 <span>Check Indian PIN Code Format &amp; Serviceability:</span>
               </span>
-              <span className="text-[10px] text-[#2B3821] font-bold uppercase">
-                Standard Shipping Rules Apply
-              </span>
             </label>
             <div className="flex gap-2">
               <input
@@ -528,9 +525,6 @@ export const ProductDetailContent: React.FC<ProductDetailContentProps> = ({
             <div className="p-5 bg-[#0B0D0C] text-[#F7F5F0] rounded-[4px] space-y-4 border border-[#525F76]/50">
               <div className="flex items-center justify-between pb-2 border-b border-[#525F76]/50">
                 <div>
-                  <span className="text-[9px] font-mono-spec text-[#9CAF88] uppercase tracking-widest block">
-                    COMPLETE THE PROTOCOL
-                  </span>
                   <h4 className="font-serif-editorial text-lg text-[#F7F5F0]">
                     The 3-Step Daily System
                   </h4>
@@ -727,9 +721,6 @@ export const ProductDetailContent: React.FC<ProductDetailContentProps> = ({
           <div className="pt-6 border-t border-[#9E9788] space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-mono-spec text-[#2B3821] font-bold uppercase tracking-widest block">
-                  COMMUNITY FEEDBACK
-                </span>
                 <h4 className="font-serif-editorial text-lg text-[#0B0D0C]">
                   Customer Reviews ({product.reviewCount})
                 </h4>

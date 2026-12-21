@@ -31,7 +31,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   isWishlisted,
 }) => {
   const prefersReducedMotion = !!useReducedMotion();
-  const specCode = product.id.toUpperCase().replace("AEGIS-", "AG-");
   const image = resolveProductImage(product.id, product.image);
   const [isJustAdded, setIsJustAdded] = useState(false);
   const [purchaseType, setPurchaseType] = useState<PurchaseType>("one-time");
@@ -140,15 +139,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             containerClassName="w-full h-full"
             className="w-full h-full object-cover block"
             fallbackSrc={`/${product.id}.jpg`}
-          >
-            <div className="absolute inset-x-0 bottom-0 pt-8 p-3 bg-gradient-to-t from-[#0B0D0C]/94 via-[#0B0D0C]/68 to-transparent pointer-events-none z-20">
-              <div className="flex justify-between items-end">
-                <span className="text-[10px] font-mono-spec font-semibold tracking-[0.12em] text-[#F7F5F0] drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
-                  AEGIS · {specCode}
-                </span>
-              </div>
-            </div>
-          </AegisImage>
+          />
         </button>
 
         {/* Product Details — Title, Actives & Concise Summary */}

@@ -1,6 +1,5 @@
 import React from 'react';
 import { X, Check } from 'lucide-react';
-import { AegisMonogram } from './AegisMonogram';
 import { motion, useReducedMotion } from 'motion/react';
 
 const FAST_SPRING = {
@@ -23,17 +22,10 @@ export const ClinicalComparison: React.FC = () => {
         className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16"
       >
         <div className="max-w-3xl mx-auto text-center space-y-4">
-          <div className="inline-flex items-center gap-2 text-[#3A4A2E] text-[10.5px] font-mono-spec tracking-[0.25em] uppercase font-semibold">
-            <AegisMonogram size={14} showWordmark={false} decorative={true} color="#3A4A2E" />
-            <span>WHY IT MATTERS</span>
-          </div>
           <h2 className="text-3xl sm:text-5xl font-serif-editorial font-normal leading-tight text-[#121413]">
             Why Ordinary Face Washes <br />
             <span className="italic text-[#3A4A2E]">Dry Out Your Skin.</span>
           </h2>
-          <p className="text-xs sm:text-sm text-[#2D332E] max-w-xl mx-auto leading-relaxed">
-            How typical harsh washes compare with our gentle, skin-balanced formulas.
-          </p>
         </div>
 
         {/* 2-Column Comparison Matrix */}

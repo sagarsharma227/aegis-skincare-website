@@ -11,7 +11,6 @@ import {
   PriceFilterId
 } from './ShopFilters';
 import { ArrowUpDown, X, Layers } from 'lucide-react';
-import { AegisMonogram } from './AegisMonogram';
 import { motion, useReducedMotion } from 'motion/react';
 
 interface ShopViewProps {
@@ -232,16 +231,9 @@ export const ShopView: React.FC<ShopViewProps> = ({
           transition={{ duration: prefersReducedMotion ? 0 : 0.32, ease: EDITORIAL_EASE }}
           className="max-w-2xl text-left space-y-3"
         >
-          <div className="inline-flex items-center gap-2 text-[10px] font-mono-spec tracking-[0.2em] uppercase text-[#3A4A2E] font-semibold">
-            <AegisMonogram size={14} showWordmark={false} decorative={true} color="#3A4A2E" />
-            <span>AEGIS PRODUCT LINEUP</span>
-          </div>
           <h1 className="text-3xl sm:text-5xl font-serif-editorial font-normal text-[#121413] leading-tight">
             Shop <span className="italic text-[#3A4A2E]">Products</span>
           </h1>
-          <p className="text-sm sm:text-base text-[#2D332E] leading-relaxed">
-            Simple formulas for daily skin health and targeted concerns—clear ingredient percentages at a gentle, skin-friendly pH.
-          </p>
         </motion.div>
 
         <ShopFilters

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { INGREDIENTS_DATA } from '../data/ingredients';
 import { PRODUCTS } from '../data/products';
 import { NavView } from '../types';
-import { ArrowRight, Dna } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { ProductPackagingView } from './ProductPackagingView';
 
 interface IngredientsViewProps {
@@ -26,10 +26,6 @@ export const IngredientsView: React.FC<IngredientsViewProps> = ({
     <div className="relative z-10 bg-transparent text-[#121413] min-h-screen py-12 lg:py-20 text-left">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#F7F5F0] border border-[#9E9788] rounded-[3px] text-[#3A4A2E] text-[10px] font-mono-spec tracking-[0.2em] uppercase font-semibold">
-            <Dna className="w-3.5 h-3.5" />
-            <span>THE AEGIS INGREDIENT INDEX</span>
-          </div>
           <h1 className="text-3xl sm:text-5xl font-serif-editorial font-normal text-[#121413] leading-tight">
             Active Ingredients, <br />
             <span className="italic text-[#3A4A2E]">100% Disclosed.</span>

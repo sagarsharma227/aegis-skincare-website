@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { REVIEWS, PRODUCTS } from '../data/products';
-import { Star, CheckCircle2 } from 'lucide-react';
+import { Star } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 
 interface CustomerReviewsProps {
@@ -49,15 +49,9 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ onSelectProduc
             transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7 space-y-2.5"
           >
-            <p className="text-[10px] font-mono-spec tracking-[0.2em] uppercase text-[#3A4A2E] font-semibold">
-              VERIFIED CUSTOMER LOGS
-            </p>
             <h2 className="text-3xl sm:text-4xl font-serif-editorial font-normal text-[#121413]">
               Everyday Experiences &amp; Routine Reviews
             </h2>
-            <p className="text-xs sm:text-sm text-[#2D332E] leading-relaxed max-w-xl">
-              Short, verified notes from buyers following our 3-minute AM/PM routine.
-            </p>
           </motion.div>
 
           {/* Compact Right-Hand Ledger */}
@@ -205,38 +199,6 @@ export const CustomerReviews: React.FC<CustomerReviewsProps> = ({ onSelectProduc
             );
           })}
 
-          {(filteredReviews.length % 3 !== 0 || filteredReviews.length % 2 !== 0) && (
-            <div
-              className={`bg-[#181A19] text-[#F7F5F0] border border-[#3E453D] rounded-[4px] p-5 flex flex-col justify-between space-y-4 text-left ${
-                filteredReviews.length % 2 === 1 ? 'md:col-span-1' : 'md:col-span-2'
-              } ${
-                filteredReviews.length % 3 === 1
-                  ? 'lg:col-span-2'
-                  : filteredReviews.length % 3 === 2
-                    ? 'lg:col-span-1'
-                    : 'lg:hidden'
-              }`}
-            >
-              <div className="space-y-2">
-                <span className="text-[10px] font-mono-spec uppercase tracking-[0.18em] text-[#9CAF88] font-semibold block">
-                  EVERYDAY PROTOCOL
-                </span>
-                <h3 className="font-serif-editorial text-lg text-[#F7F5F0] leading-snug">
-                  Consistent in under 3 minutes a day.
-                </h3>
-              </div>
-              <div className="space-y-2 pt-3 border-t border-[#3E453D] text-[11px] font-mono-spec">
-                <div className="flex items-center gap-2 text-[#EAE5D9]">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#9CAF88] shrink-0" />
-                  <span>pH 5.0–5.5 balanced · Zero fragrance</span>
-                </div>
-                <div className="flex items-center gap-2 text-[#EAE5D9]">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#9CAF88] shrink-0" />
-                  <span>Zero white cast in beard stubble</span>
-                </div>
-              </div>
-            </div>
-          )}
         </div>
       </div>
     </section>

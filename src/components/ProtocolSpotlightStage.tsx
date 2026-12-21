@@ -188,9 +188,6 @@ export const ProtocolSpotlightStage: React.FC<ProtocolSpotlightStageProps> = ({
             })}
           </div>
 
-          <span className="text-[10.5px] font-mono-spec text-[#2D332E] uppercase tracking-wider tabular-nums font-medium">
-            AEGIS CLEAR ROUTINE · STAGE 0{cfg.stepIndex + 1} / 03
-          </span>
         </div>
 
         {/* Asymmetric 2-Column 3D Bottle Stage + Spec */}
@@ -207,9 +204,6 @@ export const ProtocolSpotlightStage: React.FC<ProtocolSpotlightStageProps> = ({
               <h2 className="font-serif-editorial text-3xl sm:text-4xl lg:text-[2.65rem] text-[#121413] font-normal leading-[1.1] tracking-tight text-balance">
                 {cfg.headline}
               </h2>
-              <p className="text-xs font-mono-spec uppercase tracking-wider text-[#2D332E] font-medium">
-                {cfg.tagline}
-              </p>
             </div>
 
             <p className="text-sm sm:text-[15px] text-[#2D332E] leading-relaxed max-w-xl">
@@ -316,20 +310,6 @@ export const ProtocolSpotlightStage: React.FC<ProtocolSpotlightStageProps> = ({
                     className="pointer-events-none block absolute inset-y-0 -left-1/3 w-1/2 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/30 to-transparent"
                   />
                 )}
-
-                <span className="pointer-events-none absolute inset-x-0 bottom-0 pt-10 p-4 bg-gradient-to-t from-[#0B0D0C]/95 via-[#0B0D0C]/75 to-transparent flex items-end justify-between text-[#F7F5F0] drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
-                  <span className="block">
-                    <span className="block font-serif-editorial text-lg leading-tight">
-                      {product.name}
-                    </span>
-                    <span className="block text-[10px] font-mono-spec text-[#D6D1C6] uppercase tracking-wider">
-                      {product.formulaSpec.split('+').slice(0, 2).join('+')}
-                    </span>
-                  </span>
-                  <span className="text-xs font-mono-spec font-semibold tabular-nums">
-                    ₹{product.price.toLocaleString('en-IN')}
-                  </span>
-                </span>
               </motion.button>
             </div>
           </div>

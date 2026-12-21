@@ -1,108 +1,218 @@
 # AEGIS MEN
 
-AEGIS MEN is a personal portfolio website exploring a modern men’s skincare shopping experience. It combines guided skin analysis, multilingual chatbot support, and need-based product discovery.
+### Protection, made simple.
 
-The website was created through vibe coding with 100% AI assistance using zero-cost tools.
+AEGIS MEN is a modern men's skincare platform designed around a simple idea: skincare should be effective without being complicated.
 
-## Overview
+The project combines **science-led skincare, personalized skin guidance, product discovery, routines, and a premium D2C shopping experience** in one interface.
 
-AEGIS MEN brings product browsing, skincare guidance, and educational content together in one responsive website. Visitors can explore products and routines, complete a guided skin analysis, check ingredients, or chat with the AEGIS AI guide.
+Built with a clinical yet editorial design language, AEGIS MEN focuses on clarity, usability, and consistency rather than visual clutter.
 
-## Key Features
+---
 
-### Skin Analysis
+## ✦ Overview
 
-A four-question multiple-choice flow gathers information about a visitor’s skin. An optional daylight photo can be added to support tailored routine suggestions.
+AEGIS MEN is designed as a complete digital skincare experience rather than a basic product catalogue.
 
-### Multilingual Chatbot
+The platform brings together:
 
-The AEGIS AI chatbot supports English, Hinglish, and Hindi. Visitors can ask about skincare, ingredients, routines, shaving, sun care, and products.
+* Personalized skin assessment
+* Concern-based product discovery
+* Science-focused ingredient information
+* Curated skincare routines
+* Product detail pages
+* Shopping and cart interactions
+* Educational skincare content
+* Responsive mobile and desktop experiences
+
+The goal is to make choosing skincare feel **simple, informed, and personal**.
+
+---
+
+## ✦ Key Features
+
+### Skin Diagnostic Experience
+
+A guided skin assessment helps users understand their skin concerns and discover a more suitable routine.
 
 ### Product Discovery
 
-Visitors can browse products by concern, skin type, ingredient, size, price, and category. Product details, curated routines, and bundles help connect browsing to individual needs.
+Users can explore products by category, skin concern, ingredient, and routine-based recommendations.
 
-### Shopping Interactions
+### Clinical Product Pages
 
-The storefront includes product comparisons, wishlists, and shopping bag interactions.
+Detailed product views present key actives, benefits, usage information, suitability, pricing, reviews, and supporting information in a structured format.
 
-### Ingredient Checker and Journal
+### Personalised Routines
 
-An ingredient checker, skincare journal, and FAQ offer ways to explore skincare topics and product information.
+Users can discover skincare combinations based on common concerns such as acne, oil control, dryness, dullness, and barrier support.
 
-### Animation and Responsive Design
+### Science & Education
 
-Animated foreground sections, transitions, and pointer- and touch-responsive background effects add motion throughout layouts for desktop and mobile.
+The platform communicates skincare concepts through ingredient information, educational sections, and science-focused content.
 
-## Design System
+### E-Commerce Experience
 
-The visual direction combines editorial typography with warm neutral, charcoal, and olive tones.
+Interactive shopping functionality includes product selection, cart interactions, wishlist functionality, promotional offers, and checkout flows.
 
-- **Playfair Display** for editorial headings
-- **Plus Jakarta Sans** for body copy and interface elements
-- **JetBrains Mono** for technical labels
+### Responsive Design
 
-## Tech Stack
+The interface is designed to adapt across desktop, tablet, and mobile screen sizes.
 
-- React 19 and TypeScript
-- Vite 6
-- Tailwind CSS 4
-- Express
-- Google GenAI
-- Motion
-- Lucide React
-- Vercel Analytics
-- jsPDF
+### Micro-interactions
 
-## Project Structure
+Subtle hover effects, transitions, image scaling, navigation behaviour, and UI feedback are used to create a more refined experience without overwhelming the interface.
+
+---
+
+## ✦ Design System
+
+AEGIS MEN follows a **Laboratory-to-Editorial** visual direction.
+
+The interface combines clinical precision with premium editorial aesthetics.
+
+### Visual Principles
+
+* Modern minimalism
+* Generous whitespace
+* Editorial layouts
+* Restrained colour usage
+* Hairline borders
+* Minimal shadows
+* Subtle motion
+* Strong typographic hierarchy
+* Product-focused visual presentation
+
+### Typography
+
+**Playfair Display**
+Used for major headlines and editorial moments.
+
+**Inter**
+Used for body copy, navigation, labels, and interface elements.
+
+### Colour Direction
+
+* Warm off-white backgrounds
+* Deep charcoal typography
+* Soft sage primary accents
+* Muted blue/lavender scientific accents
+* Low-contrast neutral borders
+
+The design system intentionally avoids excessive shadows, heavy gradients, and overly rounded UI elements.
+
+---
+
+## ✦ Tech Stack
+
+* React
+* TypeScript
+* Vite
+* Tailwind CSS
+* Lucide / icon-based UI components
+* HTML5
+* CSS
+* Responsive design principles
+
+---
+
+## ✦ Project Structure
 
 ```text
-aegis-skincare-website/
-├── api/
+aegis-men-skincare/
+│
 ├── public/
-├── scripts/
+│   ├── images/
+│   └── assets/
+│
 ├── src/
-├── .env.example
-├── .gitignore
-├── bun.lock
+│   ├── components/
+│   ├── pages/
+│   ├── data/
+│   ├── hooks/
+│   ├── styles/
+│   └── App.tsx
+│
 ├── index.html
-├── metadata.json
 ├── package.json
-├── server.ts
-├── tailwind.config.ts
 ├── tsconfig.json
-├── vercel.json
-├── vite-env.d.ts
-└── vite.config.ts
+└── README.md
 ```
 
-## Run Locally
+---
 
-Install dependencies:
+## ✦ Product Experience
 
-```bash
-npm install
-```
+The product experience focuses on reducing decision fatigue.
 
-To enable AI features, add `GEMINI_API_KEY` to a local `.env` file. See `.env.example`.
+Instead of presenting skincare as a large collection of unrelated products, the platform organizes discovery around:
 
-Start the development server:
+**Concern → Ingredient → Product → Routine**
 
-```bash
-npm run dev
-```
+This creates a more intuitive path from identifying a problem to building a daily skincare routine.
 
-Build and start the production version:
+---
 
-```bash
-npm run build
-npm start
-```
+## ✦ Design Philosophy
 
-## Project Goals
+> **Science × Simplicity**
 
-- Make skincare product discovery easier to understand and navigate
-- Connect people’s skincare needs with relevant product and routine information
-- Explore how AI chat and guided, photo-assisted skin analysis can support a more personal website experience
-- Bring responsive layouts and purposeful motion together in a cohesive storefront
-- Explore what can be created through vibe coding with AI assistance at zero cost
+The product experience is intentionally structured to communicate information without making skincare feel technical or intimidating.
+
+Every section is designed to answer a practical question:
+
+**What is it?**
+**Why do I need it?**
+**Who is it for?**
+**How do I use it?**
+
+---
+
+## ✦ Project Goals
+
+The project was created to explore how a modern skincare brand could combine:
+
+* E-commerce
+* Personalization
+* Educational content
+* Product discovery
+* Editorial storytelling
+* Modern UI/UX
+* AI-assisted experiences
+
+The goal is not simply to create a skincare website, but to build a **complete digital brand experience**.
+
+---
+
+## ✦ What I Focused On
+
+This project emphasizes several areas of frontend development:
+
+* Component-based UI architecture
+* Responsive layouts
+* Reusable design patterns
+* Interactive product experiences
+* Information hierarchy
+* UX-focused navigation
+* Visual consistency
+* Accessibility-conscious interface design
+* Performance and responsive behaviour
+
+---
+
+## ✦ Live Website
+
+**Live Demo:**
+https://aegismen.vercel.app/
+
+## ✦ Recognition
+
+AEGIS MEN is featured in the [CSS Light website gallery](https://www.csslight.com/website/75198/AEGIS-MEN-Skincare), which showcases website designs and web design inspiration.
+
+---
+
+## ✦ Disclaimer
+
+AEGIS MEN is a personal portfolio/project concept and does not represent a commercially launched skincare company unless otherwise stated.
+
+Product information, formulations, reviews, clinical claims, and other brand content may be illustrative for demonstration purposes.

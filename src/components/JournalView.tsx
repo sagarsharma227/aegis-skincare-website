@@ -8,7 +8,6 @@ import {
   ArrowLeft,
   BookOpen,
   User,
-  ShieldCheck,
   CheckCircle2,
   Share2,
   Check,
@@ -98,9 +97,6 @@ const RelatedJournalProductCard: React.FC<{
           <span className="font-mono-spec font-bold text-[#121413] text-base tabular-nums">
             ₹{product.price.toLocaleString("en-IN")}
           </span>
-          <span className="text-[10px] font-mono-spec text-[#3A4A2E] font-bold truncate max-w-[140px]">
-            {product.formulaSpec}
-          </span>
         </div>
       </div>
 
@@ -186,10 +182,8 @@ const JournalCard: React.FC<{
 
           {/* Article Summary & Details */}
           <div className="p-6 sm:p-7 space-y-3">
-            <div className="text-[11px] font-mono-spec text-[#2D332E] flex items-center gap-2">
+            <div className="text-[11px] font-mono-spec text-[#2D332E]">
               <span>{article.date}</span>
-              <span>·</span>
-              <span className="text-[#3A4A2E] font-semibold">Everyday Skin Guide</span>
             </div>
 
             <h3 className="font-serif-editorial text-xl sm:text-2xl font-normal text-[#121413] group-hover:text-[#3A4A2E] transition-colors leading-snug">
@@ -305,9 +299,6 @@ export const JournalView: React.FC<JournalViewProps> = ({
               THE AEGIS JOURNAL · CLEAR HABITS. BETTER SKIN.
             </span>
           </div>
-          <span className="hidden sm:inline text-[#D6D1C6] tracking-widest text-[10px]">
-            PRACTICAL DAILY GROOMING GUIDES
-          </span>
         </div>
       </div>
 
@@ -515,20 +506,6 @@ export const JournalView: React.FC<JournalViewProps> = ({
                       </div>
                     );
                   })()}
-
-                  <div className="p-5 bg-[#F7F5F0] border border-[#9E9788] rounded-[4px] space-y-2.5 text-xs font-mono-spec text-[#2D332E] text-left">
-                    <div className="flex items-center gap-2 text-[#121413] font-bold uppercase text-[11px]">
-                      <ShieldCheck className="w-4 h-4 text-[#3A4A2E]" />
-                      <span>PLAIN-ENGLISH PROMISE</span>
-                    </div>
-                    <p className="text-[11px] text-[#2D332E] leading-relaxed">
-                      Every guide is reviewed for practical accuracy so you know exactly what each ingredient does without deciphering lab jargon.
-                    </p>
-                    <div className="pt-2 border-t border-[#9E9788] flex items-center justify-between text-[10px] text-[#3A4A2E] font-bold uppercase">
-                      <span>CLEAR GUIDANCE</span>
-                      <span>ZERO FLUFF</span>
-                    </div>
-                  </div>
                 </div>
               </div>
             </motion.div>
@@ -543,10 +520,6 @@ export const JournalView: React.FC<JournalViewProps> = ({
             >
               {/* Masthead */}
               <div className="text-left space-y-4 max-w-3xl">
-                <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#F7F5F0] border border-[#9E9788] rounded-[3px] text-[10px] font-mono-spec uppercase font-bold text-[#3A4A2E]">
-                  <BookOpen className="w-3.5 h-3.5" />
-                  <span>CLEAR HABITS. BETTER SKIN.</span>
-                </div>
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif-editorial font-normal text-[#121413] leading-[1.08] tracking-tight">
                   THE AEGIS JOURNAL
                 </h1>
@@ -589,14 +562,11 @@ export const JournalView: React.FC<JournalViewProps> = ({
               {/* Personalized Routine Diagnostic Prompt */}
               <div className="p-8 sm:p-10 bg-[#181A19] text-[#F7F5F0] rounded-[4px] border border-[#3E453D] relative overflow-hidden text-left shadow-md">
                 <div className="max-w-2xl space-y-3 relative z-10">
-                  <span className="text-[10px] font-mono-spec uppercase tracking-[0.2em] text-[#A7B69F] block font-bold">
-                    60-SECOND ROUTINE CHECK
-                  </span>
                   <h2 className="text-2xl sm:text-3xl font-serif-editorial text-[#F7F5F0]">
                     Not sure where to start?
                   </h2>
                   <p className="text-xs sm:text-sm text-[#D6D1C6] leading-relaxed">
-                    Answer five quick questions about your oiliness, shaving schedule, and sun exposure to get a tailored 3-step routine.
+                    Answer 4 quick questions about your oiliness, shaving schedule, and sun exposure to get a tailored 3-step routine.
                   </p>
                   <div className="pt-2">
                     <button

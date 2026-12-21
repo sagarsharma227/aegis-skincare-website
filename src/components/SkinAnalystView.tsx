@@ -317,10 +317,6 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
       autoAdvanceTimerRef.current = window.setTimeout(() => {
         setStep(currentStep + 1);
       }, prefersReducedMotion ? 40 : AUTO_ADVANCE_MS);
-    } else {
-      autoAdvanceTimerRef.current = window.setTimeout(() => {
-        void runAnalysis({ fromPhoto: false, inputOverride: nextInput });
-      }, prefersReducedMotion ? 40 : 180);
     }
   };
 
@@ -360,6 +356,11 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
     clearAutoAdvance();
     const fromPhoto = Boolean(options?.fromPhoto);
     const activeInput = options?.inputOverride || input;
+
+    if (!fromPhoto && !selfiePreviewUrl && !selectedChoiceIds[TOTAL_STEPS]) {
+      setValidationError('Please select an option above (or upload a photo) before generating your report.');
+      return;
+    }
 
     if (analysisAbortRef.current) {
       analysisAbortRef.current.abort();
@@ -518,8 +519,8 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
     try {
       const compressed = await compressImageFile(file, 1024, 0.85);
       setSelfiePreviewUrl(compressed);
+      setValidationError(null);
       setInput((prev) => ({ ...prev, hasSelfieReference: true }));
-      void runAnalysis({ imageDataUrl: compressed, fromPhoto: true });
     } catch (err) {
       setSelfieError(
         err instanceof Error ? err.message : 'Could not open this photo. Please try another one.'
@@ -731,9 +732,6 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
               AEGIS SKIN ANALYSIS · GUIDED CHECK &amp; INGREDIENT CHECKER
             </span>
           </div>
-          <span className="hidden sm:inline text-[#EAE5D9] tracking-widest text-[10px] uppercase">
-            NO EMAIL REQUIRED · SAVED LOCALLY
-          </span>
         </div>
       </div>
 
@@ -742,16 +740,11 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
         <div className="space-y-5 border-b border-[#9E9788] pb-6">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
-              <div className="flex items-center gap-2 text-[10px] font-mono-spec uppercase tracking-[0.2em] text-[#2B3821] font-bold">
-                <span>SIMPLE SKIN ANALYSIS</span>
-                <span>·</span>
-                <span>4 QUICK TAPS · NO CONTINUE BUTTON</span>
-              </div>
               <h1 className="text-3xl sm:text-5xl font-serif-editorial font-normal text-[#0B0D0C] leading-[1.1] tracking-tight">
                 Skin Analysis
               </h1>
               <p className="text-sm sm:text-base text-[#232724] leading-relaxed">
-                Tap four quick answers to move straight to your personalized morning and night routine, or add an optional daylight photo anytime.
+                Answer 4 quick questions, optionally add a daylight photo, then click Generate Report.
               </p>
             </div>
 
@@ -1477,7 +1470,7 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                       What&apos;s your current routine?
                     </h2>
                     <p className="text-xs text-[#2D332E]">
-                      Tap one option to get your skin report instantly.
+                      Pick an option, upload an optional daylight photo below if you like, then click Generate Report.
                     </p>
                   </div>
 
@@ -1543,13 +1536,9 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
             <div className="bg-[#EAE5D9] border border-[#9E9788] rounded-[3px] p-3.5 sm:p-4 space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="space-y-0.5">
-                  <div className="flex items-center gap-1.5 text-[10px] font-mono-spec uppercase tracking-[0.16em] text-[#3A4A2E] font-bold">
-                    <Camera className="w-3.5 h-3.5" />
-                    <span>Optional Daylight Photo · Merged With Your Questions</span>
-                  </div>
                   <p className="text-xs text-[#2D332E]">
                     {selfiePreviewUrl
-                      ? 'Photo attached — analysis combines your photo cues and answers.'
+                      ? 'Photo attached — included in your report.'
                       : 'Optional: attach or snap a clear daylight photo to combine with your answers.'}
                   </p>
                 </div>
@@ -1591,12 +1580,9 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                       </p>
                     ) : (
                       <p className="text-xs font-mono-spec text-[#121413] font-semibold">
-                        Photo ready — not stored on our servers.
+                        Ready to generate report. Photos are not stored on our servers.
                       </p>
                     )}
-                    <p className="text-[11px] text-[#2D332E]">
-                      Cosmetic cues only (shine, dryness, redness). Not a medical diagnosis.
-                    </p>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     {isAnalyzing && (
@@ -1620,7 +1606,7 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                   </div>
                 </div>
               ) : (
-                step === 1 && (
+                (step === 1 || step === TOTAL_STEPS) && (
                   <div
                     role="button"
                     tabIndex={0}
@@ -1673,8 +1659,8 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
               </p>
             )}
 
-            {/* Step Footer Navigation (Back only — taps auto-advance & auto-generate) */}
-            {(step > 1 || isAnalyzing) && (
+            {/* Step Footer Navigation (Back + Generate Report below photo upload options) */}
+            {(step > 1 || Boolean(selfiePreviewUrl) || isAnalyzing) && (
               <div className="pt-5 border-t border-[#9E9788] flex flex-wrap items-center justify-between gap-3">
                 <div>
                   {step > 1 && (
@@ -1691,11 +1677,23 @@ export const SkinAnalystView: React.FC<SkinAnalystViewProps> = ({
                   )}
                 </div>
 
-                {isAnalyzing && (
-                  <div className="flex items-center gap-2 text-xs font-mono-spec font-semibold text-[#3A4A2E]">
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Building your skin report...</span>
-                  </div>
+                {(step === TOTAL_STEPS || Boolean(selfiePreviewUrl)) && (
+                  <button
+                    id="skin-analyst-generate-btn"
+                    type="button"
+                    disabled={isAnalyzing || (!selectedChoiceIds[TOTAL_STEPS] && !selfiePreviewUrl)}
+                    onClick={() => runAnalysis({ fromPhoto: Boolean(selfiePreviewUrl) })}
+                    className="btn-liquid-olive px-6 py-3 bg-[#3A4A2E] hover:bg-[#2B3821] disabled:opacity-50 disabled:cursor-not-allowed text-[#F7F5F0] rounded-[3px] text-xs font-mono-spec uppercase font-bold tracking-wider flex items-center gap-2 transition-colors cursor-pointer"
+                  >
+                    {isAnalyzing ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    ) : (
+                      <Sparkles className="w-3.5 h-3.5" />
+                    )}
+                    <span>
+                      {isAnalyzing ? 'Generating Report...' : 'Generate Report'}
+                    </span>
+                  </button>
                 )}
               </div>
             )}

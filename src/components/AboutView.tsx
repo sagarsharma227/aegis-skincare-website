@@ -162,9 +162,6 @@ export const AboutView: React.FC<AboutViewProps> = ({ setCurrentView }) => {
                 <span className="text-[10px] font-mono-spec text-[#3A4A2E] font-bold uppercase tracking-wider block">
                   BACKGROUND &amp; CREDENTIALS
                 </span>
-                <h4 className="font-serif-editorial text-base text-[#121413]">
-                  Cosmetic Chemistry &amp; Skin Formulation
-                </h4>
               </div>
 
               <ul className="space-y-3.5 text-xs text-[#121413]">
@@ -274,15 +271,9 @@ export const AboutView: React.FC<AboutViewProps> = ({ setCurrentView }) => {
         {/* Bottom CTA */}
         <div className="p-8 sm:p-10 bg-[#181A19] text-[#F7F5F0] border border-[#3E453D] rounded-[4px] flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xs">
           <div className="space-y-1.5 text-left">
-            <span className="text-[10px] font-mono-spec text-[#A7B69F] uppercase tracking-widest block font-semibold">
-              BUILT FOR EVERYDAY CONSISTENCY
-            </span>
             <h2 className="text-xl sm:text-2xl font-serif-editorial text-[#F7F5F0]">
-              Engineered for Men's Skin
+              Engineered for Men&apos;s Skin
             </h2>
-            <p className="text-xs text-[#D6D1C6]">
-              Clear ingredient percentages, skin-friendly pH 5.5, and zero added fragrance.
-            </p>
           </div>
           <button
             id="about-explore-shop-btn"
