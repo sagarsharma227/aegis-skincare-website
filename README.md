@@ -2,9 +2,17 @@
 
 AEGIS MEN is a personal portfolio website exploring a modern men’s skincare shopping experience. It combines guided skin analysis, multilingual chatbot support, and need-based product discovery.
 
-Created through vibe coding with 100% AI assistance using zero-cost tools.
+Created through vibe coding using zero-cost tools.
 
 **Live website:** [AEGIS MEN](https://aegismen.vercel.app/)
+
+## Campaign film · Best Skin in a Leading Role 🏆
+
+[**Watch the 37-second AEGIS MEN film**](./campaign/aegis-men-best-skin.mp4?raw=true) · 1080p · 24 MB
+
+A man wakes up worried about his skin, takes the AEGIS AI quiz and follows the recommended Hero Kit routine. Twelve weeks later, he posts a selfie. By breakfast, the paparazzi are in his kitchen and he’s accepting a slice of toast as an award.
+
+I created the film to show how the website’s skin analysis leads to a product recommendation. I used Google Flow for the footage and skin texture, then edited the phone screens for readability, matched the packaging to the storefront and timed the punchline to the music
 
 ## Overview
 
@@ -61,6 +69,8 @@ The visual direction combines editorial typography with warm neutral, charcoal, 
 ```text
 aegis-skincare-website/
 ├── api/
+├── campaign/
+│   └── aegis-men-best-skin.mp4
 ├── public/
 ├── scripts/
 ├── src/
@@ -108,3 +118,4 @@ npm start
 - Explore how AI chat and guided, photo-assisted skin analysis can support a more personal website experience
 - Bring responsive layouts and purposeful motion together in a cohesive storefront
 - Explore what can be created through vibe coding with AI assistance at zero cost
+
