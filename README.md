@@ -8,7 +8,7 @@ Created through vibe coding using zero-cost tools.
 
 ## Campaign film · Best Skin in a Leading Role 🏆
 
-[**Watch the 37-second AEGIS MEN film**](./campaign/aegis-men-best-skin.mp4?raw=true) · 1080p · 24 MB
+[**Watch the AEGIS MEN film**](./campaign/aegis-men-best-skin.mp4?raw=true) · 38.67 seconds · 1080p · 24.8 MB
 
 A man wakes up worried about his skin, takes the AEGIS AI quiz and follows the recommended Hero Kit routine. Twelve weeks later, he posts a selfie. By breakfast, the paparazzi are in his kitchen and he’s accepting a slice of toast as an award.
 
@@ -118,4 +118,3 @@ npm start
 - Explore how AI chat and guided, photo-assisted skin analysis can support a more personal website experience
 - Bring responsive layouts and purposeful motion together in a cohesive storefront
 - Explore what can be created through vibe coding with AI assistance at zero cost
-
